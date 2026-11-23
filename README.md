@@ -11,6 +11,10 @@ This library is designed to be consumed from C# via P/Invoke, but can be used fr
 - **Write KTX2 files** back to disk (`ris_ktxTexture2_WriteToNamedFile`)
 - **Compress textures** with Basis Universal (ETC1S or UASTC) (`ris_ktxTexture2_CompressBasisEx`)
 - **Transcode** Basis Universal compressed textures to GPU-ready formats like BC7, ETC2, ASTC, etc. (`ris_ktxTexture2_TranscodeBasis`)
+- **Load from / write to memory** (`ris_ktxTexture2_CreateFromMemory`, `ris_ktxTexture2_WriteToMemory`)
+- **Compress to ASTC and decode ASTC** (`ris_ktxTexture2_CompressAstcEx`, `ris_ktxTexture2_DecodeAstc`)
+- **Supercompress** with Zstandard or ZLIB (`ris_ktxTexture2_DeflateZstd`, `ris_ktxTexture2_DeflateZLIB`)
+- **Upload to OpenGL** (`ris_ktxTexture2_GLUpload`)
 - **Query texture properties** (width, height, format, mip levels, data size, offsets, etc.)
 - **Load PNG images** via STB Image (`ris_stbi_load`) for use as source data
 
@@ -176,6 +180,54 @@ public static class RisKtx2
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern uint ris_ktxTexture2_NeedsTranscoding(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxTexture2_CreateFromMemory(
+        byte[] bytes,
+        nuint size,
+        uint flags,
+        out IntPtr outTexture);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxTexture2_WriteToMemory(
+        IntPtr tex,
+        out IntPtr outBytes,
+        out nuint outSize);
+
+    // Frees the block returned by ris_ktxTexture2_WriteToMemory (copy it with Marshal.Copy first).
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern void ris_ktxTexture2_FreeMemory(IntPtr bytes);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxTexture2_DecodeAstc(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_GetNumLayers(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_IsArray(IntPtr tex);
+
+    // khr_df_transfer_e: 1 = linear, 2 = sRGB.
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_GetTransferFunction_e(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxGetFormatInfo(uint vkFormat, out ris_ktxFormatInfo outInfo);
+
+    // Pass the proc-address function of the current GL context, e.g. SDL_GL_GetProcAddress.
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxLoadOpenGL(IntPtr pfnGLGetProcAddress);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxTexture2_GLUpload(
+        IntPtr tex,
+        ref uint glTexture,   // 0 to create a new GL texture
+        out uint glTarget,
+        out uint glError);
+
+    // The returned string is static: read it with Marshal.PtrToStringAnsi and do not free it.
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern IntPtr ris_ktxErrorString(int error);
 }
 ```
 
@@ -202,16 +254,39 @@ public struct ris_ktxTextureCreateInfo
 [StructLayout(LayoutKind.Sequential)]
 public struct ris_ktxBasisParams
 {
-    public uint etc1sCompressionLevel;
+    public uint compressionLevel;
     public uint qualityLevel;
     public uint normalMap;      // 0 or 1
     public uint threadCount;
     public uint uastc;          // 0 or 1
+    public uint uastcFlags;     // ktx_pack_uastc_flag_bits_e
     public uint uastcRDO;       // 0 or 1
     public float uastcRDOQualityScalar;
     public uint verbose;        // 0 or 1
     [MarshalAs(UnmanagedType.ByValArray, SizeConst = 4)]
     public char[] inputSwizzle;
+}
+
+[StructLayout(LayoutKind.Sequential)]
+public struct ris_ktxAstcParams
+{
+    public uint qualityLevel;   // ktx_pack_astc_quality_levels_e
+    public uint verbose;        // 0 or 1
+    public uint blockDimension; // ktx_pack_astc_block_dimension_e
+    [MarshalAs(UnmanagedType.ByValArray, SizeConst = 4)]
+    public char[] inputSwizzle;
+    public uint mode;           // ktx_pack_astc_encoder_mode_e
+    public uint normalMap;      // 0 or 1
+    public uint threadCount;    // 0 is treated as 1
+}
+
+[StructLayout(LayoutKind.Sequential)]
+public struct ris_ktxFormatInfo
+{
+    public uint blockWidth;
+    public uint blockHeight;
+    public uint blockDepth;
+    public uint bytesPerBlock;
 }
 ```
 

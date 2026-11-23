@@ -3,6 +3,10 @@
 #include "ris_ktx.hpp"
 #include "ris_ktx_logging.hpp"
 #include <spdlog/spdlog.h>
+#include <cstdlib>
+
+static_assert(sizeof(GLuint) == sizeof(uint32_t), "GLuint must be 32-bit for the C ABI");
+static_assert(sizeof(GLenum) == sizeof(uint32_t), "GLenum must be 32-bit for the C ABI");
 
 // ---------------------------------------------------------------------------
 // Creation & Destruction
@@ -36,11 +40,26 @@ API_EXPORT KTX_error_code ris_ktxTexture2_Create(
 
 API_EXPORT KTX_error_code ris_ktxTexture2_CreateFromNamedFile(
 	const char* filename,
-	ktxTextureCreateFlagBits flags,
+	ktxTextureCreateFlags flags,
 	ktxTexture2** outTexture)
 {
 	ris_ktxLogging_MaybeInitFromEnv();
 	return ktxTexture2_CreateFromNamedFile(filename, flags, outTexture);
+}
+
+API_EXPORT KTX_error_code ris_ktxTexture2_CreateFromMemory(
+	const uint8_t* bytes,
+	size_t size,
+	ktxTextureCreateFlags flags,
+	ktxTexture2** outTexture)
+{
+	ris_ktxLogging_MaybeInitFromEnv();
+	if (bytes == nullptr || size == 0 || outTexture == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_CreateFromMemory: bytes or outTexture is null, or size is 0");
+		return KTX_INVALID_VALUE;
+	}
+	return ktxTexture2_CreateFromMemory(bytes, size, flags, outTexture);
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_CreateCopy( ktxTexture2 *orig, ktxTexture2 **newTex) {
@@ -64,6 +83,25 @@ API_EXPORT KTX_error_code ris_ktxTexture2_WriteToNamedFile(
 	const char* const dstname)
 {
 	return ktxTexture_WriteToNamedFile(ktxTexture(tex), dstname);
+}
+
+API_EXPORT KTX_error_code ris_ktxTexture2_WriteToMemory(
+	const ktxTexture2* tex,
+	uint8_t** outBytes,
+	size_t* outSize)
+{
+	if (tex == nullptr || outBytes == nullptr || outSize == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WriteToMemory: tex, outBytes or outSize is null");
+		return KTX_INVALID_VALUE;
+	}
+	return ktxTexture_WriteToMemory(ktxTexture(tex), outBytes, outSize);
+}
+
+API_EXPORT void ris_ktxTexture2_FreeMemory(uint8_t* bytes)
+{
+	// libktx allocates the WriteToMemory block with malloc.
+	free(bytes);
 }
 
 #pragma endregion
@@ -139,10 +177,10 @@ API_EXPORT KTX_error_code ris_ktxTexture2_CompressAstcEx(ktxTexture2* tex, ris_k
 	ktxParams.structSize = sizeof(ktxParams);
 	ktxParams.qualityLevel = params->qualityLevel;
 	ktxParams.blockDimension = params->blockDimension;
-	ktxParams.mode = KTX_PACK_ASTC_ENCODER_MODE_LDR;
-	ktxParams.normalMap = false;
+	ktxParams.mode = params->mode;
+	ktxParams.normalMap = params->normalMap ? KTX_TRUE : KTX_FALSE;
 	ktxParams.perceptual = false;
-	ktxParams.threadCount = 1;
+	ktxParams.threadCount = params->threadCount > 0 ? params->threadCount : 1;
 	for (int i = 0; i < 4; ++i) {
 		ktxParams.inputSwizzle[i] = params->inputSwizzle[i];
 	}
@@ -164,6 +202,16 @@ API_EXPORT KTX_error_code ris_ktxTexture2_TranscodeBasis(
 	ktx_transcode_flags transcodeFlags)
 {
 	return ktxTexture2_TranscodeBasis(texture, outputFormat, transcodeFlags);
+}
+
+API_EXPORT KTX_error_code ris_ktxTexture2_DecodeAstc(ktxTexture2* tex)
+{
+	if (tex == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_DecodeAstc: tex is null");
+		return KTX_INVALID_VALUE;
+	}
+	return ktxTexture2_DecodeAstc(tex);
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_DeflateZLIB(ktxTexture2* texture, const ktx_uint32_t compressionLevel) {
@@ -229,6 +277,26 @@ API_EXPORT uint32_t ris_ktxTexture2_GetNumLevels(const ktxTexture2* tex)
 		return 0;
 	}
 	return tex->numLevels;
+}
+
+API_EXPORT uint32_t ris_ktxTexture2_GetNumLayers(const ktxTexture2* tex)
+{
+	if (tex == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetNumLayers: tex is null");
+		return 0;
+	}
+	return tex->numLayers;
+}
+
+API_EXPORT uint32_t ris_ktxTexture2_IsArray(const ktxTexture2* tex)
+{
+	if (tex == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_IsArray: tex is null");
+		return 0;
+	}
+	return tex->isArray ? 1 : 0;
 }
 
 API_EXPORT uint32_t ris_ktxTexture2_GetRowPitch(const ktxTexture2* tex, uint32_t level)
@@ -319,6 +387,102 @@ API_EXPORT KTX_error_code ris_ktxTexture2_GetImageOffset(
 
 API_EXPORT khr_df_model_e ris_ktxTexture2_GetColorModel_e(ktxTexture2 *tex) {
 	return ktxTexture2_GetColorModel_e(tex);
+}
+
+API_EXPORT khr_df_transfer_e ris_ktxTexture2_GetTransferFunction_e(ktxTexture2* tex)
+{
+	if (tex == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetTransferFunction_e: tex is null");
+		return KHR_DF_TRANSFER_UNSPECIFIED;
+	}
+	return ktxTexture2_GetTransferFunction_e(tex);
+}
+
+API_EXPORT KTX_error_code ris_ktxGetFormatInfo(VkFormat vkFormat, ris_ktxFormatInfo* outInfo)
+{
+	if (outInfo == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxGetFormatInfo: outInfo is null");
+		return KTX_INVALID_VALUE;
+	}
+	if (vkFormat == VK_FORMAT_UNDEFINED)
+	{
+		// ktxTexture2_Create would read the DFD from createInfo instead, which we don't have.
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxGetFormatInfo: vkFormat is VK_FORMAT_UNDEFINED");
+		return KTX_INVALID_VALUE;
+	}
+
+	// Let libktx build the DFD for the format, then read the block layout from it.
+	ktxTextureCreateInfo createInfo = {};
+	createInfo.vkFormat = vkFormat;
+	createInfo.baseWidth = 1;
+	createInfo.baseHeight = 1;
+	createInfo.baseDepth = 1;
+	createInfo.numDimensions = 2;
+	createInfo.numLevels = 1;
+	createInfo.numLayers = 1;
+	createInfo.numFaces = 1;
+
+	ktxTexture2* tex = nullptr;
+	KTX_error_code result = ktxTexture2_Create(&createInfo, KTX_TEXTURE_CREATE_NO_STORAGE, &tex);
+	if (result != KTX_SUCCESS)
+	{
+		return result;
+	}
+
+	const uint32_t* bdb = tex->pDfd + 1;
+	outInfo->blockWidth = KHR_DFDVAL(bdb, TEXELBLOCKDIMENSION0) + 1;
+	outInfo->blockHeight = KHR_DFDVAL(bdb, TEXELBLOCKDIMENSION1) + 1;
+	outInfo->blockDepth = KHR_DFDVAL(bdb, TEXELBLOCKDIMENSION2) + 1;
+	outInfo->bytesPerBlock = KHR_DFDVAL(bdb, BYTESPLANE0);
+
+	ktxTexture2_Destroy(tex);
+	return KTX_SUCCESS;
+}
+
+#pragma endregion
+
+// ---------------------------------------------------------------------------
+// OpenGL Upload
+// ---------------------------------------------------------------------------
+#pragma region OpenGL_Upload
+
+API_EXPORT KTX_error_code ris_ktxLoadOpenGL(PFNGLGETPROCADDRESS pfnGLGetProcAddress)
+{
+	return ktxLoadOpenGL(pfnGLGetProcAddress);
+}
+
+API_EXPORT KTX_error_code ris_ktxTexture2_GLUpload(
+	ktxTexture2* tex,
+	uint32_t* outTexture,
+	uint32_t* outTarget,
+	uint32_t* outGlError)
+{
+	if (tex == nullptr || outTexture == nullptr || outTarget == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GLUpload: tex, outTexture or outTarget is null");
+		return KTX_INVALID_VALUE;
+	}
+	GLenum glError = 0;
+	KTX_error_code result = ktxTexture_GLUpload(ktxTexture(tex), outTexture, outTarget, &glError);
+	if (outGlError != nullptr)
+	{
+		*outGlError = glError;
+	}
+	return result;
+}
+
+#pragma endregion
+
+// ---------------------------------------------------------------------------
+// Errors
+// ---------------------------------------------------------------------------
+#pragma region Errors
+
+API_EXPORT const char* ris_ktxErrorString(KTX_error_code error)
+{
+	return ktxErrorString(error);
 }
 
 #pragma endregion
