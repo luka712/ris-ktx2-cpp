@@ -15,7 +15,10 @@ This library is designed to be consumed from C# via P/Invoke, but can be used fr
 - **Compress to ASTC and decode ASTC** (`ris_ktxTexture2_CompressAstcEx`, `ris_ktxTexture2_DecodeAstc`)
 - **Supercompress** with Zstandard or ZLIB (`ris_ktxTexture2_DeflateZstd`, `ris_ktxTexture2_DeflateZLIB`)
 - **Upload to OpenGL** (`ris_ktxTexture2_GLUpload`)
-- **Query texture properties** (width, height, format, mip levels, data size, offsets, etc.)
+- **Upload to WebGPU** (`ris_ktxTexture2_WGPUUpload`, header `ris_ktxWebGPU.hpp`), without linking a WebGPU implementation: pass its `wgpuGetProcAddress` to `ris_ktxLoadWebGPU`
+- **Upload to Vulkan** (`ris_ktxTexture2_VkUpload[Ex]`, `ris_ktxVulkanDeviceInfo_*`, `ris_ktxVulkanTexture_Destruct`, header `ris_ktxVulkan.hpp`), libktx's Vulkan loader without linking the Vulkan loader: pass your `vkGetInstanceProcAddr` in `ktxVulkanFunctions` to `ris_ktxVulkanDeviceInfo_CreateEx`
+- **Query texture properties** (width, height, depth, dimensions, format, mip levels, layers, faces, cube maps, compression, generateMipmaps, orientation, data size, offsets, DFD, etc.)
+- **Read and write key-value metadata** (`ris_ktxTexture2_AddKVPair`, `ris_ktxTexture2_AddKVPairString`, `ris_ktxTexture2_FindValue`, `ris_ktxTexture2_DeleteKVPair`, `ris_ktxTexture2_GetKVPair`)
 - **Load PNG images** via STB Image (`ris_stbi_load`) for use as source data
 
 ## Why this wrapper exists
@@ -151,6 +154,32 @@ Tests cover:
 - Writing textures with Basis Universal compression
 - Creating textures with manual mip levels
 
+## Examples
+
+Three small SDL3 programs in `examples/` load a `.ktx2` file (default: `test_files/test_basis_uastc.ktx2`), transcode it to RGBA8 if needed and draw it on a fullscreen quad. They are off by default, so the library build does not need SDL3, Dawn or volk.
+
+| Example | CMake option | vcpkg feature | Uses |
+|---------|--------------|---------------|------|
+| `examples/sdl3_opengl` | `RIS_KTX2_BUILD_EXAMPLES` | `examples` (SDL3, glad) | OpenGL 3.3 core, `ris_ktxLoadOpenGL` + `ris_ktxTexture2_GLUpload` |
+| `examples/sdl3_webgpu` | `RIS_KTX2_BUILD_WEBGPU_EXAMPLE` | `webgpu-example` (SDL3, Dawn) | Dawn, `ris_ktxLoadWebGPU(wgpuGetProcAddress)` + `ris_ktxTexture2_WGPUUpload` |
+| `examples/sdl3_vulkan` | `RIS_KTX2_BUILD_VULKAN_EXAMPLE` | `vulkan-example` (SDL3 with Vulkan, volk) | Vulkan 1.0, `ris_ktxVulkanDeviceInfo_CreateEx(..., vkGetInstanceProcAddr)` + `ris_ktxTexture2_VkUpload` |
+
+The options select the vcpkg features themselves. Dawn is built from source by vcpkg, which takes a while the first time.
+
+```bash
+VCPKG_ROOT=/path/to/vcpkg cmake --preset debug -B cmake-build-examples \
+    -DRIS_KTX2_BUILD_EXAMPLES=ON -DRIS_KTX2_BUILD_WEBGPU_EXAMPLE=ON -DRIS_KTX2_BUILD_VULKAN_EXAMPLE=ON
+cmake --build cmake-build-examples
+
+./cmake-build-examples/examples/sdl3_opengl/sdl3_opengl [file.ktx2]
+./cmake-build-examples/examples/sdl3_webgpu/sdl3_webgpu [file.ktx2]
+./cmake-build-examples/examples/sdl3_vulkan/sdl3_vulkan [file.ktx2]
+```
+
+The WebGPU example includes Dawn's `<dawn/webgpu.h>` before `ris_ktxWebGPU.hpp`, so it compiles against Dawn's header instead of the vendored one. It needs Dawn 20261111.144539 or newer (older vcpkg Dawn ports build without the SPIR-V writer, so Vulkan pipelines fail), which the vcpkg baseline in `vcpkg-configuration.json` provides.
+
+The Vulkan example loads Vulkan through SDL (`SDL_Vulkan_GetVkGetInstanceProcAddr`) and volk, so nothing links the Vulkan loader. Its shaders are precompiled SPIR-V in `examples/sdl3_vulkan/shaders.hpp` (GLSL source and the `glslang` command are in the file). It enables `VK_LAYER_KHRONOS_validation` when the layer is installed.
+
 ## C# P/Invoke Usage
 
 The API is designed to be blittable from C#. Here is a quick example:
@@ -177,6 +206,18 @@ public static class RisKtx2
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern uint ris_ktxTexture2_GetHeight(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_GetDepth(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_GetNumDimensions(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_IsCompressed(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_GetGenerateMipmaps(IntPtr tex);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern uint ris_ktxTexture2_NeedsTranscoding(IntPtr tex);
@@ -207,9 +248,63 @@ public static class RisKtx2
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern uint ris_ktxTexture2_IsArray(IntPtr tex);
 
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_GetNumFaces(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_IsCubemap(IntPtr tex);
+
     // khr_df_transfer_e: 1 = linear, 2 = sRGB.
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern uint ris_ktxTexture2_GetTransferFunction_e(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_GetPrimaries_e(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_GetPremultipliedAlpha(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_GetNumComponents(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxTexture2_GetComponentInfo(IntPtr tex, out uint numComponents, out uint componentByteLength);
+
+    // DFD memory is owned by the texture. The first uint is the total size in bytes.
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern IntPtr ris_ktxTexture2_GetDfd(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_GetDfdSize(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxTexture2_GetOrientation(IntPtr tex, out int x, out int y, out int z);
+
+    // Key and value pointers are owned by the texture. String values include a trailing NUL.
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxTexture2_AddKVPair(IntPtr tex, string key, uint valueLen, IntPtr value);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxTexture2_AddKVPairString(IntPtr tex, string key, string value);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxTexture2_DeleteKVPair(IntPtr tex, string key);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxTexture2_FindValue(IntPtr tex, string key, out uint valueLen, out IntPtr value);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_GetKVPairCount(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxTexture2_GetKVPair(IntPtr tex, uint index, out IntPtr key, out uint keyLen, out IntPtr value, out uint valueLen);
+
+    // Set only when the texture was loaded with KTX_TEXTURE_CREATE_RAW_KVDATA_BIT.
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern IntPtr ris_ktxTexture2_GetKVData(IntPtr tex);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxTexture2_GetKVDataLen(IntPtr tex);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern int ris_ktxGetFormatInfo(uint vkFormat, out ris_ktxFormatInfo outInfo);
@@ -224,6 +319,25 @@ public static class RisKtx2
         ref uint glTexture,   // 0 to create a new GL texture
         out uint glTarget,
         out uint glError);
+
+    // Pass the address of your WebGPU library's wgpuGetProcAddress export, e.g.
+    // NativeLibrary.GetExport(NativeLibrary.Load("wgpu_native"), "wgpuGetProcAddress").
+    // The library must be built against the same webgpu.h as ris_ktx2 (vendor/webgpu/webgpu.h).
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxLoadWebGPU(IntPtr wgpuGetProcAddress);
+
+    // Returns a WGPUTextureFormat, or 0 (Undefined) if the VkFormat has no WebGPU format.
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern uint ris_ktxGetWGPUTextureFormat(uint vkFormat);
+
+    // usage: WGPUTextureUsage flags, 0 = CopyDst | TextureBinding. Release outTexture with wgpuTextureRelease.
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxTexture2_WGPUUpload(
+        IntPtr tex,
+        IntPtr device,        // WGPUDevice
+        IntPtr queue,         // WGPUQueue
+        ulong usage,
+        out IntPtr outTexture); // WGPUTexture
 
     // The returned string is static: read it with Marshal.PtrToStringAnsi and do not free it.
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
@@ -332,6 +446,8 @@ public static extern uint ris_ktxTexture2_IsLoggingEnabled();
 .
 ├── include/                          # Public C headers
 │   ├── ris_ktx.hpp                  # Main API declarations
+│   ├── ris_ktxWebGPU.hpp            # WebGPU upload API
+│   ├── ris_ktxVulkan.hpp            # Vulkan upload API (libktx ktxvulkan.h wrappers)
 │   ├── ris_ktx_logging.hpp          # Logging API
 │   ├── ris_ktxTextureCreateInfo.hpp # Blittable create-info struct
 │   ├── ris_ktxBasisParams.hpp       # Blittable Basis params struct
@@ -339,6 +455,8 @@ public static extern uint ris_ktxTexture2_IsLoggingEnabled();
 │   └── macros.hpp                   # API_EXPORT macro (dllexport / visibility)
 ├── src/                              # Implementation
 │   ├── ris_ktx.cpp                  # KTX wrapper implementation
+│   ├── ris_ktxWebGPU.cpp            # WebGPU upload implementation
+│   ├── ris_ktxVulkan.cpp            # Vulkan upload implementation
 │   ├── ris_ktx_logging.cpp          # Logging implementation
 │   └── ris_stb_image.cpp            # STB Image wrapper implementation
 ├── tests/                            # Catch2 tests
@@ -346,9 +464,10 @@ public static extern uint ris_ktxTexture2_IsLoggingEnabled();
 │   ├── ris_ktx_universal_basis_tests.cpp
 │   ├── ris_ktx_edge_case_tests.cpp
 │   └── test_utilities.cpp           # PNG loading helpers for tests
+├── examples/                         # SDL3 + OpenGL, SDL3 + Dawn (WebGPU) and SDL3 + Vulkan examples
 ├── scripts/                          # Build scripts per platform
 ├── cmake/                            # CMake modules
-├── vendor/                           # Vendored headers (stb_image)
+├── vendor/                           # Vendored headers (stb_image, webgpu)
 ├── CMakeLists.txt
 └── vcpkg.json                        # vcpkg manifest
 ```
@@ -369,4 +488,5 @@ This project uses several open-source libraries. See [`THIRD_PARTY_NOTICES.md`](
 | Vulkan Headers              | Apache-2.0 OR MIT        | Compile time (headers only) |
 | Zstandard (zstd)            | BSD or GPLv2             | Runtime (linked via ktx) |
 | STB Image / STB Resize      | Public Domain / MIT      | Runtime (vendored headers) |
+| WebGPU headers (webgpu.h)   | BSD-3-Clause             | Compile time (vendored header) |
 | Catch2                      | Boost Software License 1.0 | Tests only               |

@@ -1,4 +1,19 @@
 cmake_minimum_required(VERSION 3.30)
+
+# Examples need SDL3 (and Dawn) from vcpkg features, which have to be selected before project().
+option(RIS_KTX2_BUILD_EXAMPLES "Build the SDL3 + OpenGL example (examples/sdl3_opengl)" OFF)
+option(RIS_KTX2_BUILD_WEBGPU_EXAMPLE "Build the SDL3 + Dawn WebGPU example (examples/sdl3_webgpu); Dawn takes long to build" OFF)
+option(RIS_KTX2_BUILD_VULKAN_EXAMPLE "Build the SDL3 + Vulkan example (examples/sdl3_vulkan)" OFF)
+if(RIS_KTX2_BUILD_EXAMPLES)
+    list(APPEND VCPKG_MANIFEST_FEATURES "examples")
+endif()
+if(RIS_KTX2_BUILD_WEBGPU_EXAMPLE)
+    list(APPEND VCPKG_MANIFEST_FEATURES "webgpu-example")
+endif()
+if(RIS_KTX2_BUILD_VULKAN_EXAMPLE)
+    list(APPEND VCPKG_MANIFEST_FEATURES "vulkan-example")
+endif()
+
 project(ris_ktx2
         VERSION 0.1.0
         DESCRIPTION "Thin C ABI wrapper around Khronos KTX-Software (libktx)"
@@ -29,7 +44,7 @@ set(CMAKE_VISIBILITY_INLINES_HIDDEN ON)
 # ---------------------------------------------------------------------------
 find_package(Ktx CONFIG REQUIRED)
 find_package(spdlog CONFIG REQUIRED)
-find_package(VulkanHeaders CONFIG REQUIRED) # only VkFormat is needed, not the loader
+find_package(VulkanHeaders CONFIG REQUIRED) # Vulkan types only, the loader is never linked
 
 # ---------------------------------------------------------------------------
 # Library
@@ -40,6 +55,8 @@ add_library(${TARGET_NAME}
         src/ris_ktx.cpp
         src/ris_ktx_logging.cpp
         src/ris_stb_image.cpp
+        src/ris_ktxWebGPU.cpp
+        src/ris_ktxVulkan.cpp
 )
 add_library(ris_ktx2::ris_ktx2 ALIAS ${TARGET_NAME})
 
@@ -49,8 +66,7 @@ target_include_directories(${TARGET_NAME}
         PUBLIC
             "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
             "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
-        PRIVATE
-            "${CMAKE_CURRENT_SOURCE_DIR}/vendor"
+            "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/vendor>" # webgpu/webgpu.h, included by ris_ktxWebGPU.hpp
 )
 
 target_link_libraries(${TARGET_NAME}
@@ -104,6 +120,13 @@ if(RIS_KTX2_BUILD_TESTS)
 endif()
 
 # ---------------------------------------------------------------------------
+# Examples
+# ---------------------------------------------------------------------------
+if(RIS_KTX2_BUILD_EXAMPLES OR RIS_KTX2_BUILD_WEBGPU_EXAMPLE OR RIS_KTX2_BUILD_VULKAN_EXAMPLE)
+    add_subdirectory(examples)
+endif()
+
+# ---------------------------------------------------------------------------
 # Install
 # ---------------------------------------------------------------------------
 if(RIS_KTX2_INSTALL)
@@ -118,6 +141,9 @@ if(RIS_KTX2_INSTALL)
     install(DIRECTORY include/
             DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/ris_ktx2
             FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp")
+    # ris_ktxWebGPU.hpp includes "webgpu/webgpu.h" next to it.
+    install(FILES vendor/webgpu/webgpu.h vendor/webgpu/LICENSE
+            DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/ris_ktx2/webgpu)
 
     install(EXPORT ris_ktx2Targets
             NAMESPACE ris_ktx2::

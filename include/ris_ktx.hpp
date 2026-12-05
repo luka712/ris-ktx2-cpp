@@ -276,6 +276,57 @@ API_EXPORT
 uint32_t ris_ktxTexture2_GetHeight(const ktxTexture2 *tex);
 
 /**
+ * @brief Get the depth of the texture's base level.
+ *
+ * Wraps libktx's baseDepth. For 2D textures this is 1 when the texture was created with
+ * ris_ktxTexture2_Create(), and may be 0 on a texture loaded from a file whose KTX2 header
+ * pixelDepth is 0.
+ *
+ * @param tex Texture pointer.
+ * @return Base depth in pixels, or 0 if @p tex is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_GetDepth(const ktxTexture2 *tex);
+
+/**
+ * @brief Get the number of dimensions in the texture (1, 2 or 3).
+ *
+ * Wraps libktx's numDimensions.
+ *
+ * @param tex Texture pointer.
+ * @return Number of dimensions, or 0 if @p tex is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_GetNumDimensions(const ktxTexture2 *tex);
+
+/**
+ * @brief Check whether the texture's format is a block-compressed format.
+ *
+ * Wraps libktx's isCompressed.
+ *
+ * @param tex Texture pointer.
+ * @return 1 if the format is block-compressed, 0 otherwise or if @p tex is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_IsCompressed(const ktxTexture2 *tex);
+
+/**
+ * @brief Check whether mipmaps should be generated when the texture is uploaded to a 3D API.
+ *
+ * Wraps libktx's generateMipmaps, which is set from ris_ktxTextureCreateInfo.generateMipmaps
+ * on create, or from the KTX2 file on load. Must be 0 when the texture has more than one mip level.
+ *
+ * @param tex Texture pointer.
+ * @return 1 if mipmaps should be generated on upload, 0 otherwise or if @p tex is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_GetGenerateMipmaps(const ktxTexture2 *tex);
+
+/**
  * @brief Get the total size of the image data, for all levels, layers and faces.
  * @param tex Texture pointer.
  * @return Size of the image data in bytes, or 0 if @p tex is null.
@@ -326,6 +377,30 @@ uint32_t ris_ktxTexture2_GetNumLayers(const ktxTexture2 *tex);
  */
 API_EXPORT
 uint32_t ris_ktxTexture2_IsArray(const ktxTexture2 *tex);
+
+/**
+ * @brief Get the number of faces.
+ *
+ * Wraps libktx's numFaces: 6 for a cube map, 1 otherwise.
+ *
+ * @param tex Texture pointer.
+ * @return Number of faces, or 0 if @p tex is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_GetNumFaces(const ktxTexture2 *tex);
+
+/**
+ * @brief Check whether the texture is a cube map.
+ *
+ * Wraps libktx's isCubemap, which is set when the texture was created or loaded with 6 faces.
+ *
+ * @param tex Texture pointer.
+ * @return 1 if the texture is a cube map, 0 otherwise or if @p tex is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_IsCubemap(const ktxTexture2 *tex);
 
 /**
  * @brief Get the pitch of one row of an image at a mip level.
@@ -433,6 +508,105 @@ API_EXPORT
 khr_df_transfer_e ris_ktxTexture2_GetTransferFunction_e(ktxTexture2 *tex);
 
 /**
+ * @brief Retrieve the color primaries of the images from the DFD.
+ *
+ * Wraps ktxTexture2_GetPrimaries_e().
+ *
+ * @param tex Texture pointer.
+ * @return A khr_df_primaries_e value, or KHR_DF_PRIMARIES_UNSPECIFIED if @p tex is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+khr_df_primaries_e ris_ktxTexture2_GetPrimaries_e(ktxTexture2 *tex);
+
+/**
+ * @brief Check whether the DFD marks the image data as premultiplied alpha.
+ *
+ * Wraps ktxTexture2_GetPremultipliedAlpha().
+ *
+ * @param tex Texture pointer.
+ * @return 1 if the alpha is premultiplied, 0 otherwise or if @p tex is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_GetPremultipliedAlpha(ktxTexture2 *tex);
+
+/**
+ * @brief Get the number of color components in the texture's format.
+ *
+ * Wraps ktxTexture2_GetNumComponents().
+ *
+ * @param tex Texture pointer.
+ * @return Number of components, or 0 if @p tex is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_GetNumComponents(ktxTexture2 *tex);
+
+/**
+ * @brief Get the number of color components and the byte length of one component.
+ *
+ * Wraps ktxTexture2_GetComponentInfo().
+ *
+ * @param tex                  Texture pointer.
+ * @param numComponents        Receives the number of components. May be null.
+ * @param componentByteLength  Receives the size of one component in bytes. May be null.
+ * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p tex is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_GetComponentInfo(
+    ktxTexture2 *tex,
+    uint32_t *numComponents,
+    uint32_t *componentByteLength);
+
+/**
+ * @brief Get a pointer to the texture's Khronos Data Format descriptor.
+ *
+ * The memory is owned by the texture: do not free it, and do not use it after
+ * ris_ktxTexture2_Destroy(). The first uint32_t is the total size of the DFD in bytes,
+ * including that size word, and is the same value as ris_ktxTexture2_GetDfdSize().
+ *
+ * @param tex Texture pointer.
+ * @return Pointer to the DFD, or null if @p tex is null or has no DFD.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t *ris_ktxTexture2_GetDfd(const ktxTexture2 *tex);
+
+/**
+ * @brief Get the size in bytes of the texture's Khronos Data Format descriptor.
+ *
+ * @param tex Texture pointer.
+ * @return Size of the DFD in bytes, or 0 if @p tex is null or has no DFD.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_GetDfdSize(const ktxTexture2 *tex);
+
+/**
+ * @brief Get the logical orientation of the images in each dimension.
+ *
+ * Wraps libktx's orientation, which is filled from the KTXorientation key-value pair when a
+ * texture is loaded. A newly created texture has no orientation metadata, so the values are 0
+ * until the texture is written and loaded, or until KTXorientation is added and the texture is
+ * reloaded.
+ *
+ * @param tex Texture pointer.
+ * @param x   Receives the X orientation (KTX_ORIENT_X_LEFT or KTX_ORIENT_X_RIGHT). May be null.
+ * @param y   Receives the Y orientation (KTX_ORIENT_Y_UP or KTX_ORIENT_Y_DOWN). May be null.
+ * @param z   Receives the Z orientation (KTX_ORIENT_Z_IN or KTX_ORIENT_Z_OUT). May be null.
+ * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p tex is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_GetOrientation(
+    const ktxTexture2 *tex,
+    ktxOrientationX *x,
+    ktxOrientationY *y,
+    ktxOrientationZ *z);
+
+/**
  * @brief Get the block layout of a Vulkan format.
  *
  * The layout is read from the data format descriptor libktx generates for @p vkFormat, so every
@@ -446,6 +620,149 @@ khr_df_transfer_e ris_ktxTexture2_GetTransferFunction_e(ktxTexture2 *tex);
  */
 API_EXPORT
 KTX_error_code ris_ktxGetFormatInfo(VkFormat vkFormat, ris_ktxFormatInfo *outInfo);
+
+// ---------------------------------------------------------------------------
+// Key-Value Metadata
+// ---------------------------------------------------------------------------
+
+/**
+ * @brief Add a key-value pair to the texture's KTX2 metadata.
+ *
+ * Wraps ktxHashList_AddKVPair() on the texture's kvDataHead. KTX2 requires unique keys: call
+ * ris_ktxTexture2_DeleteKVPair() first if @p key may already be present. The pair is included in
+ * the next ris_ktxTexture2_WriteToMemory() or ris_ktxTexture2_WriteToNamedFile().
+ *
+ * @param tex      Texture pointer.
+ * @param key      UTF-8, NUL-terminated metadata key.
+ * @param valueLen Number of bytes in @p value.
+ * @param value    Value bytes. May be null if @p valueLen is 0.
+ * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p tex or @p key is null or @p key is empty.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_AddKVPair(
+    ktxTexture2 *tex,
+    const char *key,
+    uint32_t valueLen,
+    const void *value);
+
+/**
+ * @brief Add a string key-value pair to the texture's KTX2 metadata.
+ *
+ * Convenience wrapper around ris_ktxTexture2_AddKVPair(). The stored value includes the trailing
+ * NUL, as required for KTX2 string metadata (for example KTXwriter, KTXorientation, KTXswizzle).
+ *
+ * @param tex   Texture pointer.
+ * @param key   UTF-8, NUL-terminated metadata key.
+ * @param value UTF-8, NUL-terminated string value.
+ * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p tex, @p key or @p value is null or
+ *         @p key is empty.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_AddKVPairString(
+    ktxTexture2 *tex,
+    const char *key,
+    const char *value);
+
+/**
+ * @brief Delete a key-value pair from the texture's KTX2 metadata.
+ *
+ * Wraps ktxHashList_DeleteKVPair(). Has no effect when @p key is not present.
+ *
+ * @param tex Texture pointer.
+ * @param key UTF-8, NUL-terminated metadata key to remove.
+ * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p tex or @p key is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_DeleteKVPair(ktxTexture2 *tex, const char *key);
+
+/**
+ * @brief Look up a key in the texture's KTX2 metadata and return the value.
+ *
+ * Wraps ktxHashList_FindValue(). The returned pointer is owned by the texture: do not free it,
+ * and do not use it after ris_ktxTexture2_DeleteKVPair() for the same key or after
+ * ris_ktxTexture2_Destroy().
+ *
+ * @param tex      Texture pointer.
+ * @param key      UTF-8, NUL-terminated metadata key to find.
+ * @param valueLen Receives the number of bytes in the value.
+ * @param value    Receives a pointer to the value bytes.
+ * @return KTX_SUCCESS on success, KTX_NOT_FOUND if @p key is not present, or KTX_INVALID_VALUE
+ *         if @p tex, @p key, @p valueLen or @p value is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_FindValue(
+    ktxTexture2 *tex,
+    const char *key,
+    uint32_t *valueLen,
+    void **value);
+
+/**
+ * @brief Get the number of key-value pairs in the texture's KTX2 metadata.
+ *
+ * @param tex Texture pointer.
+ * @return Number of pairs, or 0 if @p tex is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_GetKVPairCount(const ktxTexture2 *tex);
+
+/**
+ * @brief Get the key and value of a metadata pair by index.
+ *
+ * Indices run from 0 to ris_ktxTexture2_GetKVPairCount() - 1. The order is the order of the
+ * libktx hash list, not necessarily sorted. The returned pointers are owned by the texture:
+ * do not free them, and do not use them after ris_ktxTexture2_DeleteKVPair() or
+ * ris_ktxTexture2_Destroy().
+ *
+ * @param tex      Texture pointer.
+ * @param index    Zero-based index of the pair.
+ * @param key      Receives a pointer to the UTF-8, NUL-terminated key. May be null.
+ * @param keyLen   Receives the key length in bytes, including the trailing NUL. May be null.
+ * @param value    Receives a pointer to the value bytes. May be null.
+ * @param valueLen Receives the number of bytes in the value. May be null.
+ * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p tex is null or @p index is out of range.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_GetKVPair(
+    const ktxTexture2 *tex,
+    uint32_t index,
+    const char **key,
+    uint32_t *keyLen,
+    const void **value,
+    uint32_t *valueLen);
+
+/**
+ * @brief Get a pointer to the raw key-value data block of a loaded texture.
+ *
+ * This is libktx's kvData field. It is set only when the texture was loaded with
+ * KTX_TEXTURE_CREATE_RAW_KVDATA_BIT; otherwise it is null and the metadata is in the hash list
+ * (see ris_ktxTexture2_FindValue() and ris_ktxTexture2_GetKVPair()). The memory is owned by the
+ * texture: do not free it, and do not use it after ris_ktxTexture2_Destroy().
+ *
+ * @param tex Texture pointer.
+ * @return Pointer to the raw key-value block, or null if @p tex is null or no raw block is present.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint8_t *ris_ktxTexture2_GetKVData(const ktxTexture2 *tex);
+
+/**
+ * @brief Get the length of the raw key-value data block of a loaded texture.
+ *
+ * This is libktx's kvDataLen field. It is 0 unless the texture was loaded with
+ * KTX_TEXTURE_CREATE_RAW_KVDATA_BIT.
+ *
+ * @param tex Texture pointer.
+ * @return Length of the raw key-value block in bytes, or 0 if @p tex is null or no raw block is present.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_GetKVDataLen(const ktxTexture2 *tex);
 
 // ---------------------------------------------------------------------------
 // OpenGL Upload

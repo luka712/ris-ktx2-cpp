@@ -166,6 +166,55 @@ TEST_CASE("ktx ai - GetNumLayers and IsArray",
     REQUIRE(ris_ktxTexture2_IsArray(nullptr) == 0);
 }
 
+TEST_CASE("ktx ai - GetNumFaces and IsCubemap, including write and load",
+          "[ris_ktxTexture2_GetNumFaces][ris_ktxTexture2_IsCubemap]")
+{
+    ktxTexture2* flat = createTestTexture(VK_FORMAT_R8G8B8A8_UNORM, 1, 0);
+    REQUIRE(ris_ktxTexture2_GetNumFaces(flat) == 1);
+    REQUIRE(ris_ktxTexture2_IsCubemap(flat) == 0);
+    ris_ktxTexture2_Destroy(flat);
+
+    ris_ktxTextureCreateInfo createInfo = ris_ktxTextureCreateInfo_InitDefaults();
+    createInfo.vkFormat = VK_FORMAT_R8G8B8A8_UNORM;
+    createInfo.baseWidth = 4;
+    createInfo.baseHeight = 4;
+    createInfo.numFaces = 6;
+
+    ktxTexture2* cube = nullptr;
+    REQUIRE(ris_ktxTexture2_Create(&createInfo, KTX_TEXTURE_CREATE_ALLOC_STORAGE, &cube) == KTX_SUCCESS);
+    REQUIRE(ris_ktxTexture2_GetNumFaces(cube) == 6);
+    REQUIRE(ris_ktxTexture2_IsCubemap(cube) == 1);
+
+    // Face order is +X, -X, +Y, -Y, +Z, -Z (face index 0..5), same as GL and WebGPU.
+    for (uint32_t face = 0; face < 6; ++face)
+    {
+        std::vector<uint8_t> pixels(4 * 4 * 4, static_cast<uint8_t>(face + 1));
+        REQUIRE(ris_ktxTexture2_SetImageFromMemory(cube, 0, 0, face, pixels.data(), pixels.size()) == KTX_SUCCESS);
+    }
+
+    uint8_t* bytes = nullptr;
+    size_t size = 0;
+    REQUIRE(ris_ktxTexture2_WriteToMemory(cube, &bytes, &size) == KTX_SUCCESS);
+    ris_ktxTexture2_Destroy(cube);
+
+    ktxTexture2* loaded = nullptr;
+    REQUIRE(ris_ktxTexture2_CreateFromMemory(bytes, size, KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT, &loaded) == KTX_SUCCESS);
+    ris_ktxTexture2_FreeMemory(bytes);
+    REQUIRE(ris_ktxTexture2_GetNumFaces(loaded) == 6);
+    REQUIRE(ris_ktxTexture2_IsCubemap(loaded) == 1);
+    REQUIRE(ris_ktxTexture2_GetWidth(loaded) == 4);
+    REQUIRE(ris_ktxTexture2_GetHeight(loaded) == 4);
+
+    size_t offset = 0;
+    REQUIRE(ris_ktxTexture2_GetImageOffset(loaded, 0, 0, 5, &offset) == KTX_SUCCESS);
+    REQUIRE(ris_ktxTexture2_GetPData(loaded)[offset] == 6); // face 5 filled with 6
+    REQUIRE(ris_ktxTexture2_GetPData(loaded)[0] == 1); // face 0 filled with 1
+    ris_ktxTexture2_Destroy(loaded);
+
+    REQUIRE(ris_ktxTexture2_GetNumFaces(nullptr) == 0);
+    REQUIRE(ris_ktxTexture2_IsCubemap(nullptr) == 0);
+}
+
 TEST_CASE("ktx ai - GetTransferFunction_e follows the vkFormat",
           "[ris_ktxTexture2_GetTransferFunction_e]")
 {
