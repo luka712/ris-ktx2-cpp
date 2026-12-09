@@ -55,7 +55,7 @@ add_library(${TARGET_NAME}
         src/ris_ktx.cpp
         src/ris_ktx_logging.cpp
         src/ris_stb_image.cpp
-        src/ris_ktxWebGPU.cpp
+        src/ris_ktxWGPU.cpp
         src/ris_ktxVulkan.cpp
 )
 add_library(ris_ktx2::ris_ktx2 ALIAS ${TARGET_NAME})
@@ -66,7 +66,7 @@ target_include_directories(${TARGET_NAME}
         PUBLIC
             "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
             "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
-            "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/vendor>" # webgpu/webgpu.h, included by ris_ktxWebGPU.hpp
+            "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/vendor>" # webgpu/webgpu.h, included by ris_ktxWGPU.hpp
 )
 
 target_link_libraries(${TARGET_NAME}
@@ -141,7 +141,7 @@ if(RIS_KTX2_INSTALL)
     install(DIRECTORY include/
             DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/ris_ktx2
             FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp")
-    # ris_ktxWebGPU.hpp includes "webgpu/webgpu.h" next to it.
+    # ris_ktxWGPU.hpp includes "webgpu/webgpu.h" next to it.
     install(FILES vendor/webgpu/webgpu.h vendor/webgpu/LICENSE
             DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/ris_ktx2/webgpu)
 

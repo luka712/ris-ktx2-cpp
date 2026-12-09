@@ -17,7 +17,7 @@ static_assert(sizeof(GLenum) == sizeof(uint32_t), "GLenum must be 32-bit for the
 API_EXPORT KTX_error_code ris_ktxTexture2_Create(
 	const ris_ktxTextureCreateInfo* createInfo,
 	uint32_t storageAllocation,
-	ktxTexture2** outTexture)
+	ktxTexture2** newTex)
 {
 	ris_ktxLogging_MaybeInitFromEnv();
 
@@ -36,40 +36,40 @@ API_EXPORT KTX_error_code ris_ktxTexture2_Create(
 	ktxCreateInfo.glInternalformat = 0; // Ignored when creating a ktxTexture2, as it's used by ktxTexture1, but must be set to 0 to avoid validation errors in ktxTexture2_Create().
 
 	ktxTextureCreateStorageEnum storageAllocationEnum = static_cast<ktxTextureCreateStorageEnum>(storageAllocation);
-	return ktxTexture2_Create(&ktxCreateInfo, storageAllocationEnum, outTexture);
+	return ktxTexture2_Create(&ktxCreateInfo, storageAllocationEnum, newTex);
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_CreateFromNamedFile(
 	const char* filename,
-	ktxTextureCreateFlags flags,
-	ktxTexture2** outTexture)
+	ktxTextureCreateFlags createFlags,
+	ktxTexture2** newTex)
 {
 	ris_ktxLogging_MaybeInitFromEnv();
-	return ktxTexture2_CreateFromNamedFile(filename, flags, outTexture);
+	return ktxTexture2_CreateFromNamedFile(filename, createFlags, newTex);
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_CreateFromMemory(
 	const uint8_t* bytes,
 	size_t size,
-	ktxTextureCreateFlags flags,
-	ktxTexture2** outTexture)
+	ktxTextureCreateFlags createFlags,
+	ktxTexture2** newTex)
 {
 	ris_ktxLogging_MaybeInitFromEnv();
-	if (bytes == nullptr || size == 0 || outTexture == nullptr)
+	if (bytes == nullptr || size == 0 || newTex == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_CreateFromMemory: bytes or outTexture is null, or size is 0");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_CreateFromMemory: bytes or newTex is null, or size is 0");
 		return KTX_INVALID_VALUE;
 	}
-	return ktxTexture2_CreateFromMemory(bytes, size, flags, outTexture);
+	return ktxTexture2_CreateFromMemory(bytes, size, createFlags, newTex);
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_CreateCopy( ktxTexture2 *orig, ktxTexture2 **newTex) {
 	return ktxTexture2_CreateCopy(orig, newTex);
 }
 
-API_EXPORT void ris_ktxTexture2_Destroy(const ktxTexture2* tex)
+API_EXPORT void ris_ktxTexture2_Destroy(const ktxTexture2* This)
 {
-	ktxTexture_Destroy(ktxTexture(tex));
+	ktxTexture_Destroy(ktxTexture(This));
 }
 
 #pragma endregion
@@ -80,23 +80,23 @@ API_EXPORT void ris_ktxTexture2_Destroy(const ktxTexture2* tex)
 #pragma region File_IO
 
 API_EXPORT KTX_error_code ris_ktxTexture2_WriteToNamedFile(
-	const ktxTexture2* tex,
+	const ktxTexture2* This,
 	const char* const dstname)
 {
-	return ktxTexture_WriteToNamedFile(ktxTexture(tex), dstname);
+	return ktxTexture_WriteToNamedFile(ktxTexture(This), dstname);
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_WriteToMemory(
-	const ktxTexture2* tex,
-	uint8_t** outBytes,
-	size_t* outSize)
+	const ktxTexture2* This,
+	uint8_t** bytes,
+	size_t* size)
 {
-	if (tex == nullptr || outBytes == nullptr || outSize == nullptr)
+	if (This == nullptr || bytes == nullptr || size == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WriteToMemory: tex, outBytes or outSize is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WriteToMemory: This, bytes or size is null");
 		return KTX_INVALID_VALUE;
 	}
-	return ktxTexture_WriteToMemory(ktxTexture(tex), outBytes, outSize);
+	return ktxTexture_WriteToMemory(ktxTexture(This), bytes, size);
 }
 
 API_EXPORT void ris_ktxTexture2_FreeMemory(uint8_t* bytes)
@@ -113,16 +113,16 @@ API_EXPORT void ris_ktxTexture2_FreeMemory(uint8_t* bytes)
 #pragma region Image_Data_Manipulation
 
 API_EXPORT KTX_error_code ris_ktxTexture2_SetImageFromMemory(
-	ktxTexture2* tex,
+	ktxTexture2* This,
 	uint32_t level,
 	uint32_t layer,
 	uint32_t faceSlice,
 	const uint8_t* src,
 	size_t srcSize)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_SetImageFromMemory: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_SetImageFromMemory: This is null");
 		return KTX_INVALID_VALUE;
 	}
 
@@ -131,16 +131,16 @@ API_EXPORT KTX_error_code ris_ktxTexture2_SetImageFromMemory(
 			level, layer, faceSlice, static_cast<const void*>(src), srcSize);
 	}
 
-	return ktxTexture_SetImageFromMemory(ktxTexture(tex), level, layer, faceSlice, src, srcSize);
+	return ktxTexture_SetImageFromMemory(ktxTexture(This), level, layer, faceSlice, src, srcSize);
 }
 
-API_EXPORT KTX_error_code ris_ktxTexture2_CompressBasis(ktxTexture2* tex, uint32_t quality)
+API_EXPORT KTX_error_code ris_ktxTexture2_CompressBasis(ktxTexture2* This, uint32_t quality)
 {
-	return ktxTexture2_CompressBasis(tex, quality);	
+	return ktxTexture2_CompressBasis(This, quality);	
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_CompressBasisEx(
-	ktxTexture2* tex,
+	ktxTexture2* This,
 	const ris_ktxBasisParams* params)
 {
 	ktxBasisParams ktxParams = {};
@@ -166,14 +166,14 @@ API_EXPORT KTX_error_code ris_ktxTexture2_CompressBasisEx(
 			params->uastcRDO, params->uastcRDOQualityScalar, swizzle, params->verbose);
 	}
 
-	return ktxTexture2_CompressBasisEx(tex, &ktxParams);
+	return ktxTexture2_CompressBasisEx(This, &ktxParams);
 }
 
-API_EXPORT KTX_error_code ris_ktxTexture2_CompressAstc(ktxTexture2* tex, uint32_t quality) {
-	return ktxTexture2_CompressAstc(tex, quality);
+API_EXPORT KTX_error_code ris_ktxTexture2_CompressAstc(ktxTexture2* This, uint32_t quality) {
+	return ktxTexture2_CompressAstc(This, quality);
 }
 
-API_EXPORT KTX_error_code ris_ktxTexture2_CompressAstcEx(ktxTexture2* tex, ris_ktxAstcParams* params) {
+API_EXPORT KTX_error_code ris_ktxTexture2_CompressAstcEx(ktxTexture2* This, ris_ktxAstcParams* params) {
 	ktxAstcParams ktxParams = {0};
 	ktxParams.structSize = sizeof(ktxParams);
 	ktxParams.qualityLevel = params->qualityLevel;
@@ -194,33 +194,33 @@ API_EXPORT KTX_error_code ris_ktxTexture2_CompressAstcEx(ktxTexture2* tex, ris_k
 		 std::to_string(params->qualityLevel), std::to_string(params->blockDimension), swizzle, params->verbose);
 	}
 
-	return ktxTexture2_CompressAstcEx(tex, &ktxParams);
+	return ktxTexture2_CompressAstcEx(This, &ktxParams);
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_TranscodeBasis(
-	ktxTexture2* texture,
-	ktx_transcode_fmt_e outputFormat,
+	ktxTexture2* This,
+	ktx_transcode_fmt_e fmt,
 	ktx_transcode_flags transcodeFlags)
 {
-	return ktxTexture2_TranscodeBasis(texture, outputFormat, transcodeFlags);
+	return ktxTexture2_TranscodeBasis(This, fmt, transcodeFlags);
 }
 
-API_EXPORT KTX_error_code ris_ktxTexture2_DecodeAstc(ktxTexture2* tex)
+API_EXPORT KTX_error_code ris_ktxTexture2_DecodeAstc(ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_DecodeAstc: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_DecodeAstc: This is null");
 		return KTX_INVALID_VALUE;
 	}
-	return ktxTexture2_DecodeAstc(tex);
+	return ktxTexture2_DecodeAstc(This);
 }
 
-API_EXPORT KTX_error_code ris_ktxTexture2_DeflateZLIB(ktxTexture2* texture, const ktx_uint32_t compressionLevel) {
-	return ktxTexture2_DeflateZLIB(texture, compressionLevel);
+API_EXPORT KTX_error_code ris_ktxTexture2_DeflateZLIB(ktxTexture2* This, const ktx_uint32_t level) {
+	return ktxTexture2_DeflateZLIB(This, level);
 }
 
-API_EXPORT KTX_error_code ris_ktxTexture2_DeflateZstd(ktxTexture2* texture, const ktx_uint32_t compressionLevel) {
-	return ktxTexture2_DeflateZstd(texture, compressionLevel);
+API_EXPORT KTX_error_code ris_ktxTexture2_DeflateZstd(ktxTexture2* This, const ktx_uint32_t level) {
+	return ktxTexture2_DeflateZstd(This, level);
 }
 
 #pragma endregion
@@ -230,279 +230,279 @@ API_EXPORT KTX_error_code ris_ktxTexture2_DeflateZstd(ktxTexture2* texture, cons
 // ---------------------------------------------------------------------------
 #pragma region Query_Helpers
 
-API_EXPORT uint32_t ris_ktxTexture2_GetWidth(const ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_GetWidth(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetWidth: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetWidth: This is null");
 		return 0;
 	}
-	return tex->baseWidth;
+	return This->baseWidth;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_GetHeight(const ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_GetHeight(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetHeight: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetHeight: This is null");
 		return 0;
 	}
-	return tex->baseHeight;
+	return This->baseHeight;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_GetDepth(const ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_GetDepth(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetDepth: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetDepth: This is null");
 		return 0;
 	}
-	return tex->baseDepth;
+	return This->baseDepth;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_GetNumDimensions(const ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_GetNumDimensions(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetNumDimensions: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetNumDimensions: This is null");
 		return 0;
 	}
-	return tex->numDimensions;
+	return This->numDimensions;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_IsCompressed(const ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_IsCompressed(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_IsCompressed: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_IsCompressed: This is null");
 		return 0;
 	}
-	return tex->isCompressed ? 1 : 0;
+	return This->isCompressed ? 1 : 0;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_GetGenerateMipmaps(const ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_GetGenerateMipmaps(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetGenerateMipmaps: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetGenerateMipmaps: This is null");
 		return 0;
 	}
-	return tex->generateMipmaps ? 1 : 0;
+	return This->generateMipmaps ? 1 : 0;
 }
 
-API_EXPORT size_t ris_ktxTexture2_GetDataSize(const ktxTexture2* tex)
+API_EXPORT size_t ris_ktxTexture2_GetDataSize(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetDataSize: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetDataSize: This is null");
 		return 0;
 	}
-	return tex->dataSize;
+	return This->dataSize;
 }
 
-API_EXPORT unsigned char* ris_ktxTexture2_GetPData(const ktxTexture2* tex)
+API_EXPORT unsigned char* ris_ktxTexture2_GetPData(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetPData: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetPData: This is null");
 		return nullptr;
 	}
-	return tex->pData;
+	return This->pData;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_GetNumLevels(const ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_GetNumLevels(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetNumLevels: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetNumLevels: This is null");
 		return 0;
 	}
-	return tex->numLevels;
+	return This->numLevels;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_GetNumLayers(const ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_GetNumLayers(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetNumLayers: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetNumLayers: This is null");
 		return 0;
 	}
-	return tex->numLayers;
+	return This->numLayers;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_IsArray(const ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_IsArray(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_IsArray: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_IsArray: This is null");
 		return 0;
 	}
-	return tex->isArray ? 1 : 0;
+	return This->isArray ? 1 : 0;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_GetNumFaces(const ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_GetNumFaces(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetNumFaces: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetNumFaces: This is null");
 		return 0;
 	}
-	return tex->numFaces;
+	return This->numFaces;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_IsCubemap(const ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_IsCubemap(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_IsCubemap: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_IsCubemap: This is null");
 		return 0;
 	}
-	return tex->isCubemap ? 1 : 0;
+	return This->isCubemap ? 1 : 0;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_GetRowPitch(const ktxTexture2* tex, uint32_t level)
+API_EXPORT uint32_t ris_ktxTexture2_GetRowPitch(const ktxTexture2* This, uint32_t level)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetRowPitch: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetRowPitch: This is null");
 		return 0;
 	}
-	return ktxTexture_GetRowPitch(ktxTexture(tex), level);
+	return ktxTexture_GetRowPitch(ktxTexture(This), level);
 }
 
 API_EXPORT
-uint32_t ris_ktxTexture2_GetElementSize(const ktxTexture2* tex)
+uint32_t ris_ktxTexture2_GetElementSize(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetElementSize: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetElementSize: This is null");
 		return 0;
 	}
-	return ktxTexture_GetElementSize(ktxTexture(tex));
+	return ktxTexture_GetElementSize(ktxTexture(This));
 }
 
-API_EXPORT VkFormat ris_ktxTexture2_GetVkFormat(const ktxTexture2* tex)
+API_EXPORT VkFormat ris_ktxTexture2_GetVkFormat(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetVkFormat: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetVkFormat: This is null");
 		return VK_FORMAT_UNDEFINED;
 	}
-	return static_cast<VkFormat>(tex->vkFormat);
+	return static_cast<VkFormat>(This->vkFormat);
 }
 
-API_EXPORT uint8_t* ris_ktxTexture2_GetData(const ktxTexture2* tex)
+API_EXPORT uint8_t* ris_ktxTexture2_GetData(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetData: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetData: This is null");
 		return nullptr;
 	}
-	return ktxTexture_GetData(ktxTexture(tex));
+	return ktxTexture_GetData(ktxTexture(This));
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_NeedsTranscoding(ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_NeedsTranscoding(ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_NeedsTranscoding: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_NeedsTranscoding: This is null");
 		return 0;
 	}
-	return ktxTexture2_NeedsTranscoding(tex) == KTX_TRUE ? 1 : 0;
+	return ktxTexture2_NeedsTranscoding(This) == KTX_TRUE ? 1 : 0;
 }
 
-API_EXPORT size_t ris_ktxTexture2_GetImageSize(const ktxTexture2* tex, uint32_t level)
+API_EXPORT size_t ris_ktxTexture2_GetImageSize(const ktxTexture2* This, uint32_t level)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetImageSize: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetImageSize: This is null");
 		return 0;
 	}
-	return ktxTexture_GetImageSize(ktxTexture(tex), level);
+	return ktxTexture_GetImageSize(ktxTexture(This), level);
 }
 
-API_EXPORT ktxSupercmpScheme ris_ktxTexture2_GetSupercompressionScheme(ktxTexture2* tex)
+API_EXPORT ktxSupercmpScheme ris_ktxTexture2_GetSupercompressionScheme(ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetSupercompressionScheme: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetSupercompressionScheme: This is null");
 		return KTX_SS_NONE;
 	}
-	return tex->supercompressionScheme;
+	return This->supercompressionScheme;
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_GetImageOffset(
-	const ktxTexture2* tex,
+	const ktxTexture2* This,
 	uint32_t level,
 	uint32_t layer,
 	uint32_t faceSlice,
 	size_t* pOffset)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetImageOffset: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetImageOffset: This is null");
 		return KTX_INVALID_VALUE;
 	}
-	return ktxTexture_GetImageOffset(ktxTexture(tex), level, layer, faceSlice, pOffset);
+	return ktxTexture_GetImageOffset(ktxTexture(This), level, layer, faceSlice, pOffset);
 }
 
-API_EXPORT khr_df_model_e ris_ktxTexture2_GetColorModel_e(ktxTexture2 *tex) {
-	return ktxTexture2_GetColorModel_e(tex);
+API_EXPORT khr_df_model_e ris_ktxTexture2_GetColorModel_e(ktxTexture2 *This) {
+	return ktxTexture2_GetColorModel_e(This);
 }
 
-API_EXPORT khr_df_transfer_e ris_ktxTexture2_GetTransferFunction_e(ktxTexture2* tex)
+API_EXPORT khr_df_transfer_e ris_ktxTexture2_GetTransferFunction_e(ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetTransferFunction_e: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetTransferFunction_e: This is null");
 		return KHR_DF_TRANSFER_UNSPECIFIED;
 	}
-	return ktxTexture2_GetTransferFunction_e(tex);
+	return ktxTexture2_GetTransferFunction_e(This);
 }
 
-API_EXPORT khr_df_primaries_e ris_ktxTexture2_GetPrimaries_e(ktxTexture2* tex)
+API_EXPORT khr_df_primaries_e ris_ktxTexture2_GetPrimaries_e(ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetPrimaries_e: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetPrimaries_e: This is null");
 		return KHR_DF_PRIMARIES_UNSPECIFIED;
 	}
-	return ktxTexture2_GetPrimaries_e(tex);
+	return ktxTexture2_GetPrimaries_e(This);
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_GetPremultipliedAlpha(ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_GetPremultipliedAlpha(ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetPremultipliedAlpha: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetPremultipliedAlpha: This is null");
 		return 0;
 	}
-	return ktxTexture2_GetPremultipliedAlpha(tex) ? 1 : 0;
+	return ktxTexture2_GetPremultipliedAlpha(This) ? 1 : 0;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_GetNumComponents(ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_GetNumComponents(ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetNumComponents: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetNumComponents: This is null");
 		return 0;
 	}
-	return ktxTexture2_GetNumComponents(tex);
+	return ktxTexture2_GetNumComponents(This);
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_GetComponentInfo(
-	ktxTexture2* tex,
+	ktxTexture2* This,
 	uint32_t* numComponents,
 	uint32_t* componentByteLength)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetComponentInfo: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetComponentInfo: This is null");
 		return KTX_INVALID_VALUE;
 	}
 	ktx_uint32_t nc = 0;
 	ktx_uint32_t cbl = 0;
-	ktxTexture2_GetComponentInfo(tex, &nc, &cbl);
+	ktxTexture2_GetComponentInfo(This, &nc, &cbl);
 	if (numComponents != nullptr)
 	{
 		*numComponents = nc;
@@ -514,48 +514,48 @@ API_EXPORT KTX_error_code ris_ktxTexture2_GetComponentInfo(
 	return KTX_SUCCESS;
 }
 
-API_EXPORT uint32_t* ris_ktxTexture2_GetDfd(const ktxTexture2* tex)
+API_EXPORT uint32_t* ris_ktxTexture2_GetDfd(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetDfd: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetDfd: This is null");
 		return nullptr;
 	}
-	return tex->pDfd;
+	return This->pDfd;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_GetDfdSize(const ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_GetDfdSize(const ktxTexture2* This)
 {
-	if (tex == nullptr || tex->pDfd == nullptr)
+	if (This == nullptr || This->pDfd == nullptr)
 	{
-		if (tex == nullptr && ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetDfdSize: tex is null");
+		if (This == nullptr && ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetDfdSize: This is null");
 		return 0;
 	}
-	return tex->pDfd[0];
+	return This->pDfd[0];
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_GetOrientation(
-	const ktxTexture2* tex,
+	const ktxTexture2* This,
 	ktxOrientationX* x,
 	ktxOrientationY* y,
 	ktxOrientationZ* z)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetOrientation: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetOrientation: This is null");
 		return KTX_INVALID_VALUE;
 	}
 	if (x != nullptr)
 	{
-		*x = tex->orientation.x;
+		*x = This->orientation.x;
 	}
 	if (y != nullptr)
 	{
-		*y = tex->orientation.y;
+		*y = This->orientation.y;
 	}
 	if (z != nullptr)
 	{
-		*z = tex->orientation.z;
+		*z = This->orientation.z;
 	}
 	return KTX_SUCCESS;
 }
@@ -610,75 +610,75 @@ API_EXPORT KTX_error_code ris_ktxGetFormatInfo(VkFormat vkFormat, ris_ktxFormatI
 #pragma region Key_Value_Metadata
 
 API_EXPORT KTX_error_code ris_ktxTexture2_AddKVPair(
-	ktxTexture2* tex,
+	ktxTexture2* This,
 	const char* key,
 	uint32_t valueLen,
 	const void* value)
 {
-	if (tex == nullptr || key == nullptr)
+	if (This == nullptr || key == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_AddKVPair: tex or key is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_AddKVPair: This or key is null");
 		return KTX_INVALID_VALUE;
 	}
-	return ktxHashList_AddKVPair(&tex->kvDataHead, key, valueLen, value);
+	return ktxHashList_AddKVPair(&This->kvDataHead, key, valueLen, value);
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_AddKVPairString(
-	ktxTexture2* tex,
+	ktxTexture2* This,
 	const char* key,
 	const char* value)
 {
-	if (tex == nullptr || key == nullptr || value == nullptr)
+	if (This == nullptr || key == nullptr || value == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_AddKVPairString: tex, key or value is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_AddKVPairString: This, key or value is null");
 		return KTX_INVALID_VALUE;
 	}
 	// KTX2 string values include the trailing NUL.
 	const uint32_t valueLen = static_cast<uint32_t>(strlen(value) + 1);
-	return ktxHashList_AddKVPair(&tex->kvDataHead, key, valueLen, value);
+	return ktxHashList_AddKVPair(&This->kvDataHead, key, valueLen, value);
 }
 
-API_EXPORT KTX_error_code ris_ktxTexture2_DeleteKVPair(ktxTexture2* tex, const char* key)
+API_EXPORT KTX_error_code ris_ktxTexture2_DeleteKVPair(ktxTexture2* This, const char* key)
 {
-	if (tex == nullptr || key == nullptr)
+	if (This == nullptr || key == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_DeleteKVPair: tex or key is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_DeleteKVPair: This or key is null");
 		return KTX_INVALID_VALUE;
 	}
-	return ktxHashList_DeleteKVPair(&tex->kvDataHead, key);
+	return ktxHashList_DeleteKVPair(&This->kvDataHead, key);
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_FindValue(
-	ktxTexture2* tex,
+	ktxTexture2* This,
 	const char* key,
-	uint32_t* valueLen,
-	void** value)
+	uint32_t* pValueLen,
+	void** pValue)
 {
-	if (tex == nullptr || key == nullptr || valueLen == nullptr || value == nullptr)
+	if (This == nullptr || key == nullptr || pValueLen == nullptr || pValue == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_FindValue: tex, key, valueLen or value is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null");
 		return KTX_INVALID_VALUE;
 	}
 	unsigned int len = 0;
 	void* ptr = nullptr;
-	const KTX_error_code result = ktxHashList_FindValue(&tex->kvDataHead, key, &len, &ptr);
+	const KTX_error_code result = ktxHashList_FindValue(&This->kvDataHead, key, &len, &ptr);
 	if (result == KTX_SUCCESS)
 	{
-		*valueLen = len;
-		*value = ptr;
+		*pValueLen = len;
+		*pValue = ptr;
 	}
 	return result;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_GetKVPairCount(const ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_GetKVPairCount(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetKVPairCount: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetKVPairCount: This is null");
 		return 0;
 	}
 	uint32_t count = 0;
-	for (ktxHashListEntry* entry = tex->kvDataHead; entry != nullptr; entry = ktxHashList_Next(entry))
+	for (ktxHashListEntry* entry = This->kvDataHead; entry != nullptr; entry = ktxHashList_Next(entry))
 	{
 		++count;
 	}
@@ -686,20 +686,20 @@ API_EXPORT uint32_t ris_ktxTexture2_GetKVPairCount(const ktxTexture2* tex)
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_GetKVPair(
-	const ktxTexture2* tex,
+	const ktxTexture2* This,
 	uint32_t index,
 	const char** key,
 	uint32_t* keyLen,
 	const void** value,
 	uint32_t* valueLen)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetKVPair: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetKVPair: This is null");
 		return KTX_INVALID_VALUE;
 	}
 	uint32_t i = 0;
-	for (ktxHashListEntry* entry = tex->kvDataHead; entry != nullptr; entry = ktxHashList_Next(entry), ++i)
+	for (ktxHashListEntry* entry = This->kvDataHead; entry != nullptr; entry = ktxHashList_Next(entry), ++i)
 	{
 		if (i != index)
 		{
@@ -740,24 +740,24 @@ API_EXPORT KTX_error_code ris_ktxTexture2_GetKVPair(
 	return KTX_INVALID_VALUE;
 }
 
-API_EXPORT uint8_t* ris_ktxTexture2_GetKVData(const ktxTexture2* tex)
+API_EXPORT uint8_t* ris_ktxTexture2_GetKVData(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetKVData: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetKVData: This is null");
 		return nullptr;
 	}
-	return tex->kvData;
+	return This->kvData;
 }
 
-API_EXPORT uint32_t ris_ktxTexture2_GetKVDataLen(const ktxTexture2* tex)
+API_EXPORT uint32_t ris_ktxTexture2_GetKVDataLen(const ktxTexture2* This)
 {
-	if (tex == nullptr)
+	if (This == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetKVDataLen: tex is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetKVDataLen: This is null");
 		return 0;
 	}
-	return tex->kvDataLen;
+	return This->kvDataLen;
 }
 
 #pragma endregion
@@ -773,23 +773,17 @@ API_EXPORT KTX_error_code ris_ktxLoadOpenGL(PFNGLGETPROCADDRESS pfnGLGetProcAddr
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_GLUpload(
-	ktxTexture2* tex,
-	uint32_t* outTexture,
-	uint32_t* outTarget,
-	uint32_t* outGlError)
+	ktxTexture2* This,
+	GLuint* pTexture,
+	GLenum* pTarget,
+	GLenum* pGlerror)
 {
-	if (tex == nullptr || outTexture == nullptr || outTarget == nullptr)
+	if (This == nullptr || pTexture == nullptr || pTarget == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GLUpload: tex, outTexture or outTarget is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GLUpload: This, pTexture or pTarget is null");
 		return KTX_INVALID_VALUE;
 	}
-	GLenum glError = 0;
-	KTX_error_code result = ktxTexture_GLUpload(ktxTexture(tex), outTexture, outTarget, &glError);
-	if (outGlError != nullptr)
-	{
-		*outGlError = glError;
-	}
-	return result;
+	return ktxTexture_GLUpload(ktxTexture(This), pTexture, pTarget, pGlerror);
 }
 
 #pragma endregion

@@ -1,6 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 #include <ris_ktx.hpp>
-#include <ris_ktxWebGPU.hpp>
+#include <ris_ktxWGPU.hpp>
 #include <cstring>
 #include <vector>
 
@@ -91,11 +91,11 @@ TEST_CASE("ktx ai - GetWGPUTextureFormat maps Vulkan formats",
     REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_ASTC_4x4_SFLOAT_BLOCK) == WGPUTextureFormat_Undefined);
 }
 
-TEST_CASE("ktx ai - LoadWebGPU rejects a null getter and missing functions",
-          "[ris_ktxLoadWebGPU]")
+TEST_CASE("ktx ai - LoadWGPU rejects a null getter and missing functions",
+          "[ris_ktxLoadWGPU]")
 {
-    REQUIRE(ris_ktxLoadWebGPU(nullptr) == KTX_INVALID_VALUE);
-    REQUIRE(ris_ktxLoadWebGPU(&emptyGetProcAddress) == KTX_NOT_FOUND);
+    REQUIRE(ris_ktxLoadWGPU(nullptr) == KTX_INVALID_VALUE);
+    REQUIRE(ris_ktxLoadWGPU(&emptyGetProcAddress) == KTX_NOT_FOUND);
 
     // Nothing is loaded after a failed load.
     ktxTexture2* texture = createTexture(VK_FORMAT_R8G8B8A8_UNORM, 4, 4, 1, 1);
@@ -120,7 +120,7 @@ TEST_CASE("ktx ai - WGPUUpload rejects null arguments",
 TEST_CASE("ktx ai - WGPUUpload creates a 2D array texture and writes every level",
           "[ris_ktxTexture2_WGPUUpload]")
 {
-    REQUIRE(ris_ktxLoadWebGPU(&fakeGetProcAddress) == KTX_SUCCESS);
+    REQUIRE(ris_ktxLoadWGPU(&fakeGetProcAddress) == KTX_SUCCESS);
     resetFake();
 
     ktxTexture2* texture = createTexture(VK_FORMAT_R8G8B8A8_SRGB, 8, 4, 3, 2);
@@ -152,7 +152,7 @@ TEST_CASE("ktx ai - WGPUUpload creates a 2D array texture and writes every level
 TEST_CASE("ktx ai - WGPUUpload writes block-compressed levels in whole blocks",
           "[ris_ktxTexture2_WGPUUpload]")
 {
-    REQUIRE(ris_ktxLoadWebGPU(&fakeGetProcAddress) == KTX_SUCCESS);
+    REQUIRE(ris_ktxLoadWGPU(&fakeGetProcAddress) == KTX_SUCCESS);
     resetFake();
 
     // 8x8 BC7 with 4 levels: 8x8, 4x4, 2x2 and 1x1, the last two still one 4x4 block.
@@ -178,7 +178,7 @@ TEST_CASE("ktx ai - WGPUUpload writes block-compressed levels in whole blocks",
 TEST_CASE("ktx ai - WGPUUpload rejects textures WebGPU cannot take",
           "[ris_ktxTexture2_WGPUUpload]")
 {
-    REQUIRE(ris_ktxLoadWebGPU(&fakeGetProcAddress) == KTX_SUCCESS);
+    REQUIRE(ris_ktxLoadWGPU(&fakeGetProcAddress) == KTX_SUCCESS);
     WGPUTexture wgpuTexture = nullptr;
 
     // No WebGPU equivalent.
@@ -203,7 +203,7 @@ TEST_CASE("ktx ai - WGPUUpload rejects textures WebGPU cannot take",
 TEST_CASE("ktx ai - WGPUUpload creates a cube texture and writes every face of every level",
           "[ris_ktxTexture2_WGPUUpload]")
 {
-    REQUIRE(ris_ktxLoadWebGPU(&fakeGetProcAddress) == KTX_SUCCESS);
+    REQUIRE(ris_ktxLoadWGPU(&fakeGetProcAddress) == KTX_SUCCESS);
     resetFake();
 
     ris_ktxTextureCreateInfo createInfo = ris_ktxTextureCreateInfo_InitDefaults();
@@ -261,7 +261,7 @@ TEST_CASE("ktx ai - WGPUUpload creates a cube texture and writes every face of e
 TEST_CASE("ktx ai - WGPUUpload rejects cube arrays",
           "[ris_ktxTexture2_WGPUUpload]")
 {
-    REQUIRE(ris_ktxLoadWebGPU(&fakeGetProcAddress) == KTX_SUCCESS);
+    REQUIRE(ris_ktxLoadWGPU(&fakeGetProcAddress) == KTX_SUCCESS);
 
     ris_ktxTextureCreateInfo createInfo = ris_ktxTextureCreateInfo_InitDefaults();
     createInfo.vkFormat = VK_FORMAT_R8G8B8A8_UNORM;

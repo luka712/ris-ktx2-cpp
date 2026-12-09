@@ -28,27 +28,27 @@ extern "C" {
  * @brief Create a new KTX2 texture.
  * @param createInfo      Texture creation parameters.
  * @param storageAllocation Storage allocation mode.
- * @param outTexture      Receives the created texture pointer.
+ * @param newTex          Receives the created texture pointer.
  * @return KTX_SUCCESS on success, or a KTX_error_code.
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_Create(
     const ris_ktxTextureCreateInfo *createInfo,
     uint32_t storageAllocation,
-    ktxTexture2 **outTexture);
+    ktxTexture2 **newTex);
 
 /**
  * @brief Load a KTX2 texture from a file.
  * @param filename   Path to the .ktx2 file.
- * @param flags      Creation flags (e.g. KTX_TEXTURE_CREATE_NO_FLAGS).
- * @param outTexture Receives the created texture pointer.
+ * @param createFlags Creation flags (e.g. KTX_TEXTURE_CREATE_NO_FLAGS).
+ * @param newTex     Receives the created texture pointer.
  * @return KTX_SUCCESS on success, or a KTX_error_code.
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_CreateFromNamedFile(
     const char *filename,
-    ktxTextureCreateFlags flags,
-    ktxTexture2 **outTexture);
+    ktxTextureCreateFlags createFlags,
+    ktxTexture2 **newTex);
 
 /**
  * @brief Load a KTX2 texture from KTX2 file bytes already in memory.
@@ -58,9 +58,9 @@ KTX_error_code ris_ktxTexture2_CreateFromNamedFile(
  *
  * @param bytes      Pointer to the KTX2 file bytes.
  * @param size       Number of bytes in @p bytes.
- * @param flags      Creation flags (e.g. KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT).
- * @param outTexture Receives the created texture pointer. Destroy it with ris_ktxTexture2_Destroy().
- * @return KTX_SUCCESS on success, KTX_INVALID_VALUE if @p bytes or @p outTexture is null or @p size is 0,
+ * @param createFlags Creation flags (e.g. KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT).
+ * @param newTex     Receives the created texture pointer. Destroy it with ris_ktxTexture2_Destroy().
+ * @return KTX_SUCCESS on success, KTX_INVALID_VALUE if @p bytes or @p newTex is null or @p size is 0,
  *         or another KTX_error_code if the data is not valid KTX2.
  * @note AI-generated documentation.
  */
@@ -68,15 +68,15 @@ API_EXPORT
 KTX_error_code ris_ktxTexture2_CreateFromMemory(
     const uint8_t *bytes,
     size_t size,
-    ktxTextureCreateFlags flags,
-    ktxTexture2 **outTexture);
+    ktxTextureCreateFlags createFlags,
+    ktxTexture2 **newTex);
 
 /**
  * @brief Destroy a KTX2 texture.
- * @param tex Texture to destroy.
+ * @param This Texture to destroy.
  */
 API_EXPORT
-void ris_ktxTexture2_Destroy(const ktxTexture2 *tex);
+void ris_ktxTexture2_Destroy(const ktxTexture2 *This);
 
 // ---------------------------------------------------------------------------
 // File I/O
@@ -84,13 +84,13 @@ void ris_ktxTexture2_Destroy(const ktxTexture2 *tex);
 
 /**
  * @brief Write a KTX2 texture to a file.
- * @param tex     Texture to write.
+ * @param This    Texture to write.
  * @param dstname Destination file path.
  * @return KTX_SUCCESS on success, or a KTX_error_code.
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_WriteToNamedFile(
-    const ktxTexture2 *tex,
+    const ktxTexture2 *This,
     const char *const dstname);
 
 /**
@@ -99,17 +99,17 @@ KTX_error_code ris_ktxTexture2_WriteToNamedFile(
  * Wraps ktxTexture2_WriteToMemory(). The returned block is owned by the caller and must be
  * released with ris_ktxTexture2_FreeMemory().
  *
- * @param tex      Texture to write.
- * @param outBytes Receives a pointer to the allocated KTX2 file bytes.
- * @param outSize  Receives the number of bytes written to @p outBytes.
+ * @param This   Texture to write.
+ * @param bytes  Receives a pointer to the allocated KTX2 file bytes.
+ * @param size   Receives the number of bytes written to @p bytes.
  * @return KTX_SUCCESS on success, KTX_INVALID_VALUE if any pointer is null, or another KTX_error_code.
  * @note AI-generated documentation.
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_WriteToMemory(
-    const ktxTexture2 *tex,
-    uint8_t **outBytes,
-    size_t *outSize);
+    const ktxTexture2 *This,
+    uint8_t **bytes,
+    size_t *size);
 
 /**
  * @brief Free a memory block returned by ris_ktxTexture2_WriteToMemory().
@@ -117,7 +117,7 @@ KTX_error_code ris_ktxTexture2_WriteToMemory(
  * The block must be freed by this library because it was allocated by it (the C# side cannot
  * free it with its own allocator).
  *
- * @param bytes Pointer returned in outBytes by ris_ktxTexture2_WriteToMemory(). Null is ignored.
+ * @param bytes Pointer returned in bytes by ris_ktxTexture2_WriteToMemory(). Null is ignored.
  * @note AI-generated documentation.
  */
 API_EXPORT
@@ -129,7 +129,7 @@ void ris_ktxTexture2_FreeMemory(uint8_t *bytes);
 
 /**
  * @brief Set image data from memory for a specific mip/array/face.
- * @param tex      Target texture.
+ * @param This     Target texture.
  * @param level    Mipmap level.
  * @param layer    Array layer.
  * @param faceSlice Face or slice index.
@@ -139,7 +139,7 @@ void ris_ktxTexture2_FreeMemory(uint8_t *bytes);
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_SetImageFromMemory(
-    ktxTexture2 *tex,
+    ktxTexture2 *This,
     uint32_t level,
     uint32_t layer,
     uint32_t faceSlice,
@@ -153,24 +153,24 @@ KTX_error_code ris_ktxTexture2_SetImageFromMemory(
  * transcoding (see ris_ktxTexture2_TranscodeBasis()). Use ris_ktxTexture2_CompressBasisEx() for UASTC or
  * other settings.
  *
- * @param tex     Texture with uncompressed images to compress.
+ * @param This    Texture with uncompressed images to compress.
  * @param quality ETC1S quality level, range [1,255]. 0 selects the libktx default (128).
  * @return KTX_SUCCESS on success, or a KTX_error_code (e.g. KTX_INVALID_OPERATION if the texture is
  *         already compressed or supercompressed).
  * @note AI-generated documentation.
  */
 API_EXPORT
-KTX_error_code ris_ktxTexture2_CompressBasis(ktxTexture2 *tex, uint32_t quality);
+KTX_error_code ris_ktxTexture2_CompressBasis(ktxTexture2 *This, uint32_t quality);
 
 /**
  * @brief Compress a KTX2 texture using Basis Universal.
- * @param tex    Texture to compress.
+ * @param This   Texture to compress.
  * @param params Compression parameters.
  * @return KTX_SUCCESS on success, or a KTX_error_code.
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_CompressBasisEx(
-    ktxTexture2 *tex,
+    ktxTexture2 *This,
     const ris_ktxBasisParams *params);
 
 /**
@@ -178,12 +178,12 @@ KTX_error_code ris_ktxTexture2_CompressBasisEx(
     * The images are either encoded to ASTC block-compressed format.
     * The encoded images replace the original images and the texture's fields including the DFD are modified to reflect the new state.
     * Such textures can be directly uploaded to a GPU via a graphics API.
- * @param tex pointer to the ktxTexture2 object of interest.
+ * @param This pointer to the ktxTexture2 object of interest.
  * @param quality Compression quality, a value from 0 - 100. Higher=higher quality/slower speed. Lower=lower quality/faster speed. Negative values for quality are considered > 100.
  * @return KTX_SUCCESS on success, other KTX_* enum values on error.
  */
 API_EXPORT
-KTX_error_code ris_ktxTexture2_CompressAstc(ktxTexture2 *tex, uint32_t quality);
+KTX_error_code ris_ktxTexture2_CompressAstc(ktxTexture2 *This, uint32_t quality);
 
 /**
  * @brief Encode a KTX2 texture with uncompressed images to ASTC, using extended parameters.
@@ -191,25 +191,25 @@ KTX_error_code ris_ktxTexture2_CompressAstc(ktxTexture2 *tex, uint32_t quality);
  * Wraps ktxTexture2_CompressAstcEx(). The images are replaced in place and the texture's vkFormat
  * becomes the matching ASTC format (e.g. VK_FORMAT_ASTC_6x6_SRGB_BLOCK).
  *
- * @param tex    Texture with uncompressed images to compress.
+ * @param This   Texture with uncompressed images to compress.
  * @param params Encoder settings. Start from ris_ktxAstcParams_InitDefaults().
  * @return KTX_SUCCESS on success, or a KTX_error_code.
  * @note AI-generated documentation.
  */
 API_EXPORT
-KTX_error_code ris_ktxTexture2_CompressAstcEx(ktxTexture2 *tex, ris_ktxAstcParams *params);
+KTX_error_code ris_ktxTexture2_CompressAstcEx(ktxTexture2 *This, ris_ktxAstcParams *params);
 
 /**
  * @brief Transcode a Basis Universal compressed KTX2 texture.
- * @param texture        The KTX2 texture (must need transcoding).
- * @param outputFormat   Desired transcode target format (e.g. KTX_TTF_BC7_RGBA).
+ * @param This           The KTX2 texture (must need transcoding).
+ * @param fmt           Desired transcode target format (e.g. KTX_TTF_BC7_RGBA).
  * @param transcodeFlags Transcoding flags (e.g. 0 for default).
  * @return KTX_SUCCESS on success, or a KTX_error_code.
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_TranscodeBasis(
-    ktxTexture2 *texture,
-    ktx_transcode_fmt_e outputFormat,
+    ktxTexture2 *This,
+    ktx_transcode_fmt_e fmt,
     ktx_transcode_flags transcodeFlags);
 
 /**
@@ -218,13 +218,13 @@ KTX_error_code ris_ktxTexture2_TranscodeBasis(
  * Wraps ktxTexture2_DecodeAstc(). On success the images are replaced in place and the texture's
  * vkFormat becomes VK_FORMAT_R8G8B8A8_UNORM or VK_FORMAT_R8G8B8A8_SRGB, matching the transfer function.
  *
- * @param tex Texture holding ASTC data.
- * @return KTX_SUCCESS on success, KTX_INVALID_VALUE if @p tex is null, KTX_INVALID_OPERATION if the
+ * @param This Texture holding ASTC data.
+ * @return KTX_SUCCESS on success, KTX_INVALID_VALUE if @p This is null, KTX_INVALID_OPERATION if the
  *         texture is not ASTC, or another KTX_error_code.
  * @note AI-generated documentation.
  */
 API_EXPORT
-KTX_error_code ris_ktxTexture2_DecodeAstc(ktxTexture2 *tex);
+KTX_error_code ris_ktxTexture2_DecodeAstc(ktxTexture2 *This);
 
 // ---------------------------------------------------------------------------
 // Compression
@@ -234,26 +234,26 @@ KTX_error_code ris_ktxTexture2_DecodeAstc(ktxTexture2 *tex);
  * Deflate the data in a ktxTexture2 object using miniz (ZLIB).
  * The texture's levelIndex, dataSize, DFD, data pointer, and supercompressionScheme
  * will all be updated after successful deflation to reflect the deflated data.
-* @param texture Pointer to the ktxTexture2 object of interest.
- * @param compressionLevel Set speed vs compression ratio trade-off. Values between 1 and 9 are accepted. The lower the level the faster.
+ * @param This Pointer to the ktxTexture2 object of interest.
+ * @param level Set speed vs compression ratio trade-off. Values between 1 and 9 are accepted. The lower the level the faster.
  * @return The ktx error code.
  */
 API_EXPORT
-KTX_error_code ris_ktxTexture2_DeflateZLIB(ktxTexture2 *texture,
-                                           const ktx_uint32_t compressionLevel);
+KTX_error_code ris_ktxTexture2_DeflateZLIB(ktxTexture2 *This,
+                                           const ktx_uint32_t level);
 
 /**
  * Deflate the data in a ktxTexture2 object using Zstandard.
  * The texture's levelIndex, dataSize, DFD, data pointer, and supercompressionScheme will
  * all be updated after successful deflation to reflect the deflated data.
- * @param texture Pointer to the ktxTexture2 object of interest.
- * @param compressionLevel Set speed vs compression ratio trade-off. Values between 1 and 22 are accepted. The lower the level the faster. Values above 20 should be used with caution as they require more memory.
+ * @param This Pointer to the ktxTexture2 object of interest.
+ * @param level Set speed vs compression ratio trade-off. Values between 1 and 22 are accepted. The lower the level the faster. Values above 20 should be used with caution as they require more memory.
  * @return The ktx error code.
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_DeflateZstd(
-    ktxTexture2 *texture,
-    const ktx_uint32_t compressionLevel);
+    ktxTexture2 *This,
+    const ktx_uint32_t level);
 
 // ---------------------------------------------------------------------------
 // Query Helpers
@@ -261,19 +261,19 @@ KTX_error_code ris_ktxTexture2_DeflateZstd(
 
 /**
  * @brief Get the width of the texture.
- * @param tex Texture pointer.
+ * @param This Texture pointer.
  * @return Texture width in pixels.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetWidth(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_GetWidth(const ktxTexture2 *This);
 
 /**
  * @brief Get the height of the texture.
- * @param tex Texture pointer.
+ * @param This Texture pointer.
  * @return Texture height in pixels.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetHeight(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_GetHeight(const ktxTexture2 *This);
 
 /**
  * @brief Get the depth of the texture's base level.
@@ -282,36 +282,36 @@ uint32_t ris_ktxTexture2_GetHeight(const ktxTexture2 *tex);
  * ris_ktxTexture2_Create(), and may be 0 on a texture loaded from a file whose KTX2 header
  * pixelDepth is 0.
  *
- * @param tex Texture pointer.
- * @return Base depth in pixels, or 0 if @p tex is null.
+ * @param This Texture pointer.
+ * @return Base depth in pixels, or 0 if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetDepth(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_GetDepth(const ktxTexture2 *This);
 
 /**
  * @brief Get the number of dimensions in the texture (1, 2 or 3).
  *
  * Wraps libktx's numDimensions.
  *
- * @param tex Texture pointer.
- * @return Number of dimensions, or 0 if @p tex is null.
+ * @param This Texture pointer.
+ * @return Number of dimensions, or 0 if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetNumDimensions(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_GetNumDimensions(const ktxTexture2 *This);
 
 /**
  * @brief Check whether the texture's format is a block-compressed format.
  *
  * Wraps libktx's isCompressed.
  *
- * @param tex Texture pointer.
- * @return 1 if the format is block-compressed, 0 otherwise or if @p tex is null.
+ * @param This Texture pointer.
+ * @return 1 if the format is block-compressed, 0 otherwise or if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_IsCompressed(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_IsCompressed(const ktxTexture2 *This);
 
 /**
  * @brief Check whether mipmaps should be generated when the texture is uploaded to a 3D API.
@@ -319,21 +319,21 @@ uint32_t ris_ktxTexture2_IsCompressed(const ktxTexture2 *tex);
  * Wraps libktx's generateMipmaps, which is set from ris_ktxTextureCreateInfo.generateMipmaps
  * on create, or from the KTX2 file on load. Must be 0 when the texture has more than one mip level.
  *
- * @param tex Texture pointer.
- * @return 1 if mipmaps should be generated on upload, 0 otherwise or if @p tex is null.
+ * @param This Texture pointer.
+ * @return 1 if mipmaps should be generated on upload, 0 otherwise or if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetGenerateMipmaps(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_GetGenerateMipmaps(const ktxTexture2 *This);
 
 /**
  * @brief Get the total size of the image data, for all levels, layers and faces.
- * @param tex Texture pointer.
- * @return Size of the image data in bytes, or 0 if @p tex is null.
+ * @param This Texture pointer.
+ * @return Size of the image data in bytes, or 0 if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-size_t ris_ktxTexture2_GetDataSize(const ktxTexture2 *tex);
+size_t ris_ktxTexture2_GetDataSize(const ktxTexture2 *This);
 
 /**
  * @brief Get the texture's pData pointer to the raw image data.
@@ -341,20 +341,20 @@ size_t ris_ktxTexture2_GetDataSize(const ktxTexture2 *tex);
  * Same data as ris_ktxTexture2_GetData(). The memory is owned by the texture: do not free it,
  * and do not use it after ris_ktxTexture2_Destroy().
  *
- * @param tex Texture pointer.
- * @return Pointer to the image data, or null if @p tex is null or no image data is loaded.
+ * @param This Texture pointer.
+ * @return Pointer to the image data, or null if @p This is null or no image data is loaded.
  * @note AI-generated documentation.
  */
 API_EXPORT
-unsigned char *ris_ktxTexture2_GetPData(const ktxTexture2 *tex);
+unsigned char *ris_ktxTexture2_GetPData(const ktxTexture2 *This);
 
 /**
  * @brief Get the number of mipmap levels.
- * @param tex Texture pointer.
+ * @param This Texture pointer.
  * @return Number of mipmap levels.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetNumLevels(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_GetNumLevels(const ktxTexture2 *This);
 
 /**
  * @brief Get the number of array layers.
@@ -362,58 +362,58 @@ uint32_t ris_ktxTexture2_GetNumLevels(const ktxTexture2 *tex);
  * This is libktx's numLayers, which is 1 for a texture that is not an array (unlike the raw
  * KTX2 header layerCount, which is 0 in that case). Use ris_ktxTexture2_IsArray() to tell them apart.
  *
- * @param tex Texture pointer.
- * @return Number of array layers, or 0 if @p tex is null.
+ * @param This Texture pointer.
+ * @return Number of array layers, or 0 if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetNumLayers(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_GetNumLayers(const ktxTexture2 *This);
 
 /**
  * @brief Check whether the texture is an array texture.
- * @param tex Texture pointer.
- * @return 1 if the texture is an array texture, 0 otherwise or if @p tex is null.
+ * @param This Texture pointer.
+ * @return 1 if the texture is an array texture, 0 otherwise or if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_IsArray(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_IsArray(const ktxTexture2 *This);
 
 /**
  * @brief Get the number of faces.
  *
  * Wraps libktx's numFaces: 6 for a cube map, 1 otherwise.
  *
- * @param tex Texture pointer.
- * @return Number of faces, or 0 if @p tex is null.
+ * @param This Texture pointer.
+ * @return Number of faces, or 0 if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetNumFaces(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_GetNumFaces(const ktxTexture2 *This);
 
 /**
  * @brief Check whether the texture is a cube map.
  *
  * Wraps libktx's isCubemap, which is set when the texture was created or loaded with 6 faces.
  *
- * @param tex Texture pointer.
- * @return 1 if the texture is a cube map, 0 otherwise or if @p tex is null.
+ * @param This Texture pointer.
+ * @return 1 if the texture is a cube map, 0 otherwise or if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_IsCubemap(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_IsCubemap(const ktxTexture2 *This);
 
 /**
  * @brief Get the pitch of one row of an image at a mip level.
  *
  * Wraps ktxTexture_GetRowPitch(). For block-compressed formats a row is one row of blocks.
  *
- * @param tex   Texture pointer.
+ * @param This   Texture pointer.
  * @param level Mipmap level.
- * @return Row pitch in bytes, or 0 if @p tex is null.
+ * @return Row pitch in bytes, or 0 if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetRowPitch(const ktxTexture2 *tex, uint32_t level);
+uint32_t ris_ktxTexture2_GetRowPitch(const ktxTexture2 *This, uint32_t level);
 
 /**
  * @brief Get the size of one element of the texture's images.
@@ -421,56 +421,56 @@ uint32_t ris_ktxTexture2_GetRowPitch(const ktxTexture2 *tex, uint32_t level);
  * Wraps ktxTexture_GetElementSize(). An element is one texel for uncompressed formats and one
  * block for block-compressed formats.
  *
- * @param tex Texture pointer.
- * @return Element size in bytes, or 0 if @p tex is null.
+ * @param This Texture pointer.
+ * @return Element size in bytes, or 0 if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetElementSize(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_GetElementSize(const ktxTexture2 *This);
 
 /**
  * @brief Get the Vulkan format of the texture.
- * @param tex Texture pointer.
+ * @param This Texture pointer.
  * @return VkFormat value.
  */
-API_EXPORT VkFormat ris_ktxTexture2_GetVkFormat(const ktxTexture2 *tex);
+API_EXPORT VkFormat ris_ktxTexture2_GetVkFormat(const ktxTexture2 *This);
 
 /**
  * @brief Get a pointer to the raw texture data.
- * @param tex Texture pointer.
+ * @param This Texture pointer.
  * @return Pointer to texture data.
  */
 API_EXPORT
-uint8_t *ris_ktxTexture2_GetData(const ktxTexture2 *tex);
+uint8_t *ris_ktxTexture2_GetData(const ktxTexture2 *This);
 
 /**
  * @brief Check if the texture needs transcoding.
- * @param tex Texture pointer.
+ * @param This Texture pointer.
  * @return 1 if transcoding is needed, 0 otherwise.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_NeedsTranscoding(ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_NeedsTranscoding(ktxTexture2 *This);
 
 /**
  * @brief Get the size of an image at a specific mip level.
- * @param tex   Texture pointer.
+ * @param This   Texture pointer.
  * @param level Mipmap level.
  * @return Image size in bytes.
  */
 API_EXPORT
-size_t ris_ktxTexture2_GetImageSize(const ktxTexture2 *tex, uint32_t level);
+size_t ris_ktxTexture2_GetImageSize(const ktxTexture2 *This, uint32_t level);
 
 /**
  * @brief Get the supercompression scheme used.
- * @param tex Texture pointer.
+ * @param This Texture pointer.
  * @return ktxSupercmpScheme value.
  */
 API_EXPORT
-ktxSupercmpScheme ris_ktxTexture2_GetSupercompressionScheme(ktxTexture2 *tex);
+ktxSupercmpScheme ris_ktxTexture2_GetSupercompressionScheme(ktxTexture2 *This);
 
 /**
  * @brief Get the offset of an image in the data block.
- * @param tex      Texture pointer.
+ * @param This      Texture pointer.
  * @param level    Mipmap level.
  * @param layer    Array layer.
  * @param faceSlice Face or slice index.
@@ -479,7 +479,7 @@ ktxSupercmpScheme ris_ktxTexture2_GetSupercompressionScheme(ktxTexture2 *tex);
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_GetImageOffset(
-    const ktxTexture2 *tex,
+    const ktxTexture2 *This,
     uint32_t level,
     uint32_t layer,
     uint32_t faceSlice,
@@ -488,11 +488,11 @@ KTX_error_code ris_ktxTexture2_GetImageOffset(
 
 /**
  * Retrieve the DFD color model of the images.
- * @param tex - pointer to the ktxTexture2 object of interest.
+ * @param This - pointer to the ktxTexture2 object of interest.
  * @return A khr_df_transfer enum value specifying the color model.
  */
 API_EXPORT
-khr_df_model_e ris_ktxTexture2_GetColorModel_e(ktxTexture2 *tex);
+khr_df_model_e ris_ktxTexture2_GetColorModel_e(ktxTexture2 *This);
 
 /**
  * @brief Retrieve the transfer function (OETF) of the images from the DFD.
@@ -500,63 +500,63 @@ khr_df_model_e ris_ktxTexture2_GetColorModel_e(ktxTexture2 *tex);
  * Wraps ktxTexture2_GetTransferFunction_e() (libktx 4.4 name of ktxTexture2_GetOETF_e()).
  * KHR_DF_TRANSFER_SRGB means sRGB-encoded color, KHR_DF_TRANSFER_LINEAR means linear.
  *
- * @param tex Texture pointer.
- * @return A khr_df_transfer_e value, or KHR_DF_TRANSFER_UNSPECIFIED if @p tex is null.
+ * @param This Texture pointer.
+ * @return A khr_df_transfer_e value, or KHR_DF_TRANSFER_UNSPECIFIED if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-khr_df_transfer_e ris_ktxTexture2_GetTransferFunction_e(ktxTexture2 *tex);
+khr_df_transfer_e ris_ktxTexture2_GetTransferFunction_e(ktxTexture2 *This);
 
 /**
  * @brief Retrieve the color primaries of the images from the DFD.
  *
  * Wraps ktxTexture2_GetPrimaries_e().
  *
- * @param tex Texture pointer.
- * @return A khr_df_primaries_e value, or KHR_DF_PRIMARIES_UNSPECIFIED if @p tex is null.
+ * @param This Texture pointer.
+ * @return A khr_df_primaries_e value, or KHR_DF_PRIMARIES_UNSPECIFIED if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-khr_df_primaries_e ris_ktxTexture2_GetPrimaries_e(ktxTexture2 *tex);
+khr_df_primaries_e ris_ktxTexture2_GetPrimaries_e(ktxTexture2 *This);
 
 /**
  * @brief Check whether the DFD marks the image data as premultiplied alpha.
  *
  * Wraps ktxTexture2_GetPremultipliedAlpha().
  *
- * @param tex Texture pointer.
- * @return 1 if the alpha is premultiplied, 0 otherwise or if @p tex is null.
+ * @param This Texture pointer.
+ * @return 1 if the alpha is premultiplied, 0 otherwise or if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetPremultipliedAlpha(ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_GetPremultipliedAlpha(ktxTexture2 *This);
 
 /**
  * @brief Get the number of color components in the texture's format.
  *
  * Wraps ktxTexture2_GetNumComponents().
  *
- * @param tex Texture pointer.
- * @return Number of components, or 0 if @p tex is null.
+ * @param This Texture pointer.
+ * @return Number of components, or 0 if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetNumComponents(ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_GetNumComponents(ktxTexture2 *This);
 
 /**
  * @brief Get the number of color components and the byte length of one component.
  *
  * Wraps ktxTexture2_GetComponentInfo().
  *
- * @param tex                  Texture pointer.
+ * @param This                  Texture pointer.
  * @param numComponents        Receives the number of components. May be null.
  * @param componentByteLength  Receives the size of one component in bytes. May be null.
- * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p tex is null.
+ * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_GetComponentInfo(
-    ktxTexture2 *tex,
+    ktxTexture2 *This,
     uint32_t *numComponents,
     uint32_t *componentByteLength);
 
@@ -567,22 +567,22 @@ KTX_error_code ris_ktxTexture2_GetComponentInfo(
  * ris_ktxTexture2_Destroy(). The first uint32_t is the total size of the DFD in bytes,
  * including that size word, and is the same value as ris_ktxTexture2_GetDfdSize().
  *
- * @param tex Texture pointer.
- * @return Pointer to the DFD, or null if @p tex is null or has no DFD.
+ * @param This Texture pointer.
+ * @return Pointer to the DFD, or null if @p This is null or has no DFD.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t *ris_ktxTexture2_GetDfd(const ktxTexture2 *tex);
+uint32_t *ris_ktxTexture2_GetDfd(const ktxTexture2 *This);
 
 /**
  * @brief Get the size in bytes of the texture's Khronos Data Format descriptor.
  *
- * @param tex Texture pointer.
- * @return Size of the DFD in bytes, or 0 if @p tex is null or has no DFD.
+ * @param This Texture pointer.
+ * @return Size of the DFD in bytes, or 0 if @p This is null or has no DFD.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetDfdSize(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_GetDfdSize(const ktxTexture2 *This);
 
 /**
  * @brief Get the logical orientation of the images in each dimension.
@@ -592,16 +592,16 @@ uint32_t ris_ktxTexture2_GetDfdSize(const ktxTexture2 *tex);
  * until the texture is written and loaded, or until KTXorientation is added and the texture is
  * reloaded.
  *
- * @param tex Texture pointer.
+ * @param This Texture pointer.
  * @param x   Receives the X orientation (KTX_ORIENT_X_LEFT or KTX_ORIENT_X_RIGHT). May be null.
  * @param y   Receives the Y orientation (KTX_ORIENT_Y_UP or KTX_ORIENT_Y_DOWN). May be null.
  * @param z   Receives the Z orientation (KTX_ORIENT_Z_IN or KTX_ORIENT_Z_OUT). May be null.
- * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p tex is null.
+ * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_GetOrientation(
-    const ktxTexture2 *tex,
+    const ktxTexture2 *This,
     ktxOrientationX *x,
     ktxOrientationY *y,
     ktxOrientationZ *z);
@@ -632,16 +632,16 @@ KTX_error_code ris_ktxGetFormatInfo(VkFormat vkFormat, ris_ktxFormatInfo *outInf
  * ris_ktxTexture2_DeleteKVPair() first if @p key may already be present. The pair is included in
  * the next ris_ktxTexture2_WriteToMemory() or ris_ktxTexture2_WriteToNamedFile().
  *
- * @param tex      Texture pointer.
+ * @param This      Texture pointer.
  * @param key      UTF-8, NUL-terminated metadata key.
  * @param valueLen Number of bytes in @p value.
  * @param value    Value bytes. May be null if @p valueLen is 0.
- * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p tex or @p key is null or @p key is empty.
+ * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p This or @p key is null or @p key is empty.
  * @note AI-generated documentation.
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_AddKVPair(
-    ktxTexture2 *tex,
+    ktxTexture2 *This,
     const char *key,
     uint32_t valueLen,
     const void *value);
@@ -652,16 +652,16 @@ KTX_error_code ris_ktxTexture2_AddKVPair(
  * Convenience wrapper around ris_ktxTexture2_AddKVPair(). The stored value includes the trailing
  * NUL, as required for KTX2 string metadata (for example KTXwriter, KTXorientation, KTXswizzle).
  *
- * @param tex   Texture pointer.
+ * @param This   Texture pointer.
  * @param key   UTF-8, NUL-terminated metadata key.
  * @param value UTF-8, NUL-terminated string value.
- * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p tex, @p key or @p value is null or
+ * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p This, @p key or @p value is null or
  *         @p key is empty.
  * @note AI-generated documentation.
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_AddKVPairString(
-    ktxTexture2 *tex,
+    ktxTexture2 *This,
     const char *key,
     const char *value);
 
@@ -670,13 +670,13 @@ KTX_error_code ris_ktxTexture2_AddKVPairString(
  *
  * Wraps ktxHashList_DeleteKVPair(). Has no effect when @p key is not present.
  *
- * @param tex Texture pointer.
+ * @param This Texture pointer.
  * @param key UTF-8, NUL-terminated metadata key to remove.
- * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p tex or @p key is null.
+ * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p This or @p key is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-KTX_error_code ris_ktxTexture2_DeleteKVPair(ktxTexture2 *tex, const char *key);
+KTX_error_code ris_ktxTexture2_DeleteKVPair(ktxTexture2 *This, const char *key);
 
 /**
  * @brief Look up a key in the texture's KTX2 metadata and return the value.
@@ -685,30 +685,30 @@ KTX_error_code ris_ktxTexture2_DeleteKVPair(ktxTexture2 *tex, const char *key);
  * and do not use it after ris_ktxTexture2_DeleteKVPair() for the same key or after
  * ris_ktxTexture2_Destroy().
  *
- * @param tex      Texture pointer.
+ * @param This      Texture pointer.
  * @param key      UTF-8, NUL-terminated metadata key to find.
- * @param valueLen Receives the number of bytes in the value.
- * @param value    Receives a pointer to the value bytes.
+ * @param pValueLen Receives the number of bytes in the value.
+ * @param pValue    Receives a pointer to the value bytes.
  * @return KTX_SUCCESS on success, KTX_NOT_FOUND if @p key is not present, or KTX_INVALID_VALUE
- *         if @p tex, @p key, @p valueLen or @p value is null.
+ *         if @p This, @p key, @p pValueLen or @p pValue is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_FindValue(
-    ktxTexture2 *tex,
+    ktxTexture2 *This,
     const char *key,
-    uint32_t *valueLen,
-    void **value);
+    uint32_t *pValueLen,
+    void **pValue);
 
 /**
  * @brief Get the number of key-value pairs in the texture's KTX2 metadata.
  *
- * @param tex Texture pointer.
- * @return Number of pairs, or 0 if @p tex is null.
+ * @param This Texture pointer.
+ * @return Number of pairs, or 0 if @p This is null.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetKVPairCount(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_GetKVPairCount(const ktxTexture2 *This);
 
 /**
  * @brief Get the key and value of a metadata pair by index.
@@ -718,18 +718,18 @@ uint32_t ris_ktxTexture2_GetKVPairCount(const ktxTexture2 *tex);
  * do not free them, and do not use them after ris_ktxTexture2_DeleteKVPair() or
  * ris_ktxTexture2_Destroy().
  *
- * @param tex      Texture pointer.
+ * @param This      Texture pointer.
  * @param index    Zero-based index of the pair.
  * @param key      Receives a pointer to the UTF-8, NUL-terminated key. May be null.
  * @param keyLen   Receives the key length in bytes, including the trailing NUL. May be null.
  * @param value    Receives a pointer to the value bytes. May be null.
  * @param valueLen Receives the number of bytes in the value. May be null.
- * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p tex is null or @p index is out of range.
+ * @return KTX_SUCCESS on success, or KTX_INVALID_VALUE if @p This is null or @p index is out of range.
  * @note AI-generated documentation.
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_GetKVPair(
-    const ktxTexture2 *tex,
+    const ktxTexture2 *This,
     uint32_t index,
     const char **key,
     uint32_t *keyLen,
@@ -744,12 +744,12 @@ KTX_error_code ris_ktxTexture2_GetKVPair(
  * (see ris_ktxTexture2_FindValue() and ris_ktxTexture2_GetKVPair()). The memory is owned by the
  * texture: do not free it, and do not use it after ris_ktxTexture2_Destroy().
  *
- * @param tex Texture pointer.
- * @return Pointer to the raw key-value block, or null if @p tex is null or no raw block is present.
+ * @param This Texture pointer.
+ * @return Pointer to the raw key-value block, or null if @p This is null or no raw block is present.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint8_t *ris_ktxTexture2_GetKVData(const ktxTexture2 *tex);
+uint8_t *ris_ktxTexture2_GetKVData(const ktxTexture2 *This);
 
 /**
  * @brief Get the length of the raw key-value data block of a loaded texture.
@@ -757,12 +757,12 @@ uint8_t *ris_ktxTexture2_GetKVData(const ktxTexture2 *tex);
  * This is libktx's kvDataLen field. It is 0 unless the texture was loaded with
  * KTX_TEXTURE_CREATE_RAW_KVDATA_BIT.
  *
- * @param tex Texture pointer.
- * @return Length of the raw key-value block in bytes, or 0 if @p tex is null or no raw block is present.
+ * @param This Texture pointer.
+ * @return Length of the raw key-value block in bytes, or 0 if @p This is null or no raw block is present.
  * @note AI-generated documentation.
  */
 API_EXPORT
-uint32_t ris_ktxTexture2_GetKVDataLen(const ktxTexture2 *tex);
+uint32_t ris_ktxTexture2_GetKVDataLen(const ktxTexture2 *This);
 
 // ---------------------------------------------------------------------------
 // OpenGL Upload
@@ -784,25 +784,25 @@ KTX_error_code ris_ktxLoadOpenGL(PFNGLGETPROCADDRESS pfnGLGetProcAddress);
 /**
  * @brief Create an OpenGL {,ES} texture object from the texture and upload all of its images.
  *
- * Wraps ktxTexture_GLUpload(). Requires a current OpenGL context. Does not transcode: call
- * ris_ktxTexture2_TranscodeBasis() first if ris_ktxTexture2_NeedsTranscoding() returns 1.
- * libktx default filters are used; a texture with one level needs GL_TEXTURE_MIN_FILTER set to
- * GL_LINEAR (or mipmaps) before it can be sampled.
+ * Wraps ktxTexture_GLUpload() with the same parameter layout as that API. Requires a current OpenGL
+ * context. Does not transcode: call ris_ktxTexture2_TranscodeBasis() first if
+ * ris_ktxTexture2_NeedsTranscoding() returns 1. libktx default filters are used; a texture with one
+ * level needs GL_TEXTURE_MIN_FILTER set to GL_LINEAR (or mipmaps) before it can be sampled.
  *
- * @param tex       Texture to upload.
- * @param outTexture Receives the GL texture name (GLuint). If it points to a non-zero name, that texture is used instead of a new one.
- * @param outTarget Receives the GL target (GLenum), e.g. GL_TEXTURE_2D or GL_TEXTURE_2D_ARRAY.
- * @param outGlError Receives the GL error (GLenum) when the result is KTX_GL_ERROR. May be null.
- * @return KTX_SUCCESS on success, KTX_INVALID_VALUE if @p tex, @p outTexture or @p outTarget is null,
+ * @param This      Texture to upload.
+ * @param pTexture  Receives the GL texture name. If it points to a non-zero name, that texture is used instead of a new one.
+ * @param pTarget   Receives the GL target, e.g. GL_TEXTURE_2D or GL_TEXTURE_2D_ARRAY.
+ * @param pGlerror  Receives the GL error when the result is KTX_GL_ERROR. May be null.
+ * @return KTX_SUCCESS on success, KTX_INVALID_VALUE if @p This, @p pTexture or @p pTarget is null,
  *         KTX_GL_ERROR on an OpenGL error, or another KTX_error_code.
  * @note AI-generated documentation.
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_GLUpload(
-    ktxTexture2 *tex,
-    uint32_t *outTexture,
-    uint32_t *outTarget,
-    uint32_t *outGlError);
+    ktxTexture2 *This,
+    GLuint *pTexture,
+    GLenum *pTarget,
+    GLenum *pGlerror);
 
 // ---------------------------------------------------------------------------
 // Errors

@@ -82,34 +82,34 @@ API_EXPORT void ris_ktxVulkanDeviceInfo_Destroy(ktxVulkanDeviceInfo* This)
 	ktxVulkanDeviceInfo_Destroy(This);
 }
 
-API_EXPORT KTX_error_code ris_ktxTexture2_VkUpload(ktxTexture2* tex, ktxVulkanDeviceInfo* vdi, ktxVulkanTexture* vkTexture)
+API_EXPORT KTX_error_code ris_ktxTexture2_VkUpload(ktxTexture2* texture, ktxVulkanDeviceInfo* vdi, ktxVulkanTexture* vkTexture)
 {
-	if (tex == nullptr || vdi == nullptr || vkTexture == nullptr)
+	if (texture == nullptr || vdi == nullptr || vkTexture == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_VkUpload: tex, vdi or vkTexture is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_VkUpload: texture, vdi or vkTexture is null");
 		return KTX_INVALID_VALUE;
 	}
-	return ktxTexture2_VkUpload(tex, vdi, vkTexture);
+	return ktxTexture2_VkUpload(texture, vdi, vkTexture);
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_VkUploadEx(
-	ktxTexture2* tex,
+	ktxTexture2* This,
 	ktxVulkanDeviceInfo* vdi,
 	ktxVulkanTexture* vkTexture,
 	VkImageTiling tiling,
 	VkImageUsageFlags usageFlags,
 	VkImageLayout finalLayout)
 {
-	if (tex == nullptr || vdi == nullptr || vkTexture == nullptr)
+	if (This == nullptr || vdi == nullptr || vkTexture == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_VkUploadEx: tex, vdi or vkTexture is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null");
 		return KTX_INVALID_VALUE;
 	}
-	return ktxTexture2_VkUploadEx(tex, vdi, vkTexture, tiling, usageFlags, finalLayout);
+	return ktxTexture2_VkUploadEx(This, vdi, vkTexture, tiling, usageFlags, finalLayout);
 }
 
-API_EXPORT void ris_ktxVulkanTexture_Destruct(ktxVulkanTexture* vkTexture, VkDevice device, const VkAllocationCallbacks* pAllocator)
+API_EXPORT void ris_ktxVulkanTexture_Destruct(ktxVulkanTexture* This, VkDevice device, const VkAllocationCallbacks* pAllocator)
 {
-	if (vkTexture == nullptr || device == VK_NULL_HANDLE) return;
-	ktxVulkanTexture_Destruct(vkTexture, device, pAllocator);
+	if (This == nullptr || device == VK_NULL_HANDLE) return;
+	ktxVulkanTexture_Destruct(This, device, pAllocator);
 }

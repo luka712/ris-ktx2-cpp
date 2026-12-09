@@ -294,9 +294,9 @@ TEST_CASE("ktx ai - GetFormatInfo reports block layouts",
 TEST_CASE("ktx ai - GLUpload rejects null arguments",
           "[ris_ktxTexture2_GLUpload]")
 {
-    uint32_t glTexture = 0;
-    uint32_t glTarget = 0;
-    uint32_t glError = 0;
+    GLuint glTexture = 0;
+    GLenum glTarget = 0;
+    GLenum glError = 0;
     REQUIRE(ris_ktxTexture2_GLUpload(nullptr, &glTexture, &glTarget, &glError) == KTX_INVALID_VALUE);
 }
 

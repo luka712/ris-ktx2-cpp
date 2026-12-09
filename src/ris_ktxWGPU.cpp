@@ -1,8 +1,8 @@
-// src/ris_ktxWebGPU.cpp
+// src/ris_ktxWGPU.cpp
 
 // Only the WGPUProc* typedefs are used, so ris_ktx2 never links against a WebGPU implementation.
 #define WGPU_SKIP_DECLARATIONS
-#include "ris_ktxWebGPU.hpp"
+#include "ris_ktxWGPU.hpp"
 #include "ris_ktx_logging.hpp"
 #include <spdlog/spdlog.h>
 #include <algorithm>
@@ -18,11 +18,11 @@ static WGPUProc getProc(WGPUProcGetProcAddress getProcAddress, const char* name)
 	return getProcAddress(procName);
 }
 
-API_EXPORT KTX_error_code ris_ktxLoadWebGPU(WGPUProcGetProcAddress getProcAddress)
+API_EXPORT KTX_error_code ris_ktxLoadWGPU(WGPUProcGetProcAddress getProcAddress)
 {
 	if (getProcAddress == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxLoadWebGPU: getProcAddress is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxLoadWGPU: getProcAddress is null");
 		return KTX_INVALID_VALUE;
 	}
 
@@ -33,7 +33,7 @@ API_EXPORT KTX_error_code ris_ktxLoadWebGPU(WGPUProcGetProcAddress getProcAddres
 		// A failed load leaves nothing loaded, so ris_ktxTexture2_WGPUUpload() cannot call a half-loaded set.
 		s_wgpuDeviceCreateTexture = nullptr;
 		s_wgpuQueueWriteTexture = nullptr;
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxLoadWebGPU: wgpuDeviceCreateTexture or wgpuQueueWriteTexture not found");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxLoadWGPU: wgpuDeviceCreateTexture or wgpuQueueWriteTexture not found");
 		return KTX_NOT_FOUND;
 	}
 	return KTX_SUCCESS;
@@ -108,82 +108,82 @@ API_EXPORT WGPUTextureFormat ris_ktxGetWGPUTextureFormat(VkFormat vkFormat)
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_WGPUUpload(
-	ktxTexture2* tex,
+	ktxTexture2* This,
 	WGPUDevice device,
 	WGPUQueue queue,
 	WGPUTextureUsage usage,
-	WGPUTexture* outTexture)
+	WGPUTexture* pTexture)
 {
-	if (tex == nullptr || device == nullptr || queue == nullptr || outTexture == nullptr)
+	if (This == nullptr || device == nullptr || queue == nullptr || pTexture == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: tex, device, queue or outTexture is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null");
 		return KTX_INVALID_VALUE;
 	}
 	if (s_wgpuDeviceCreateTexture == nullptr || s_wgpuQueueWriteTexture == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: call ris_ktxLoadWebGPU first");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: call ris_ktxLoadWGPU first");
 		return KTX_INVALID_OPERATION;
 	}
-	if (ktxTexture2_NeedsTranscoding(tex))
+	if (ktxTexture2_NeedsTranscoding(This))
 	{
 		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: texture needs transcoding first");
 		return KTX_INVALID_OPERATION;
 	}
-	if (tex->supercompressionScheme != KTX_SS_NONE)
+	if (This->supercompressionScheme != KTX_SS_NONE)
 	{
 		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: texture is supercompressed");
 		return KTX_INVALID_OPERATION;
 	}
-	if (tex->numDimensions != 2)
+	if (This->numDimensions != 2)
 	{
 		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: only 2D textures are supported");
 		return KTX_UNSUPPORTED_TEXTURE_TYPE;
 	}
-	if (tex->isCubemap && (tex->isArray || tex->numLayers > 1))
+	if (This->isCubemap && (This->isArray || This->numLayers > 1))
 	{
 		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: cube arrays are not supported");
 		return KTX_UNSUPPORTED_TEXTURE_TYPE;
 	}
-	WGPUTextureFormat format = ris_ktxGetWGPUTextureFormat(static_cast<VkFormat>(tex->vkFormat));
+	WGPUTextureFormat format = ris_ktxGetWGPUTextureFormat(static_cast<VkFormat>(This->vkFormat));
 	if (format == WGPUTextureFormat_Undefined)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: vkFormat {} has no WebGPU format", tex->vkFormat);
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: vkFormat {} has no WebGPU format", This->vkFormat);
 		return KTX_UNSUPPORTED_TEXTURE_TYPE;
 	}
 
 	// Block layout from the DFD (1x1 texel blocks for uncompressed formats).
-	const uint32_t* bdb = tex->pDfd + 1;
+	const uint32_t* bdb = This->pDfd + 1;
 	uint32_t blockWidth = KHR_DFDVAL(bdb, TEXELBLOCKDIMENSION0) + 1;
 	uint32_t blockHeight = KHR_DFDVAL(bdb, TEXELBLOCKDIMENSION1) + 1;
 	uint32_t bytesPerBlock = KHR_DFDVAL(bdb, BYTESPLANE0);
-	if (tex->baseWidth % blockWidth != 0 || tex->baseHeight % blockHeight != 0)
+	if (This->baseWidth % blockWidth != 0 || This->baseHeight % blockHeight != 0)
 	{
 		// WebGPU requires the size of a block-compressed texture to be a multiple of the block size.
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: size {}x{} is not a multiple of the {}x{} block size", tex->baseWidth, tex->baseHeight, blockWidth, blockHeight);
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: size {}x{} is not a multiple of the {}x{} block size", This->baseWidth, This->baseHeight, blockWidth, blockHeight);
 		return KTX_INVALID_OPERATION;
 	}
 
-	if (tex->pData == nullptr)
+	if (This->pData == nullptr)
 	{
-		KTX_error_code result = ktxTexture_LoadImageData(ktxTexture(tex), nullptr, 0);
+		KTX_error_code result = ktxTexture_LoadImageData(ktxTexture(This), nullptr, 0);
 		if (result != KTX_SUCCESS)
 		{
 			return result;
 		}
 	}
 
-	const uint32_t isCubemap = tex->isCubemap ? 1u : 0u;
-	uint32_t numImages = isCubemap ? 6u : tex->numLayers * tex->numFaces;
+	const uint32_t isCubemap = This->isCubemap ? 1u : 0u;
+	uint32_t numImages = isCubemap ? 6u : This->numLayers * This->numFaces;
 
 	WGPUTextureBindingViewDimension bindingViewDimension = WGPU_TEXTURE_BINDING_VIEW_DIMENSION_INIT;
 	WGPUTextureDescriptor descriptor = {};
 	descriptor.usage = (usage == 0 ? WGPUTextureUsage_TextureBinding : usage) | WGPUTextureUsage_CopyDst;
 	descriptor.dimension = WGPUTextureDimension_2D;
-	descriptor.size.width = tex->baseWidth;
-	descriptor.size.height = tex->baseHeight;
+	descriptor.size.width = This->baseWidth;
+	descriptor.size.height = This->baseHeight;
 	descriptor.size.depthOrArrayLayers = numImages;
 	descriptor.format = format;
-	descriptor.mipLevelCount = tex->numLevels;
+	descriptor.mipLevelCount = This->numLevels;
 	descriptor.sampleCount = 1;
 	descriptor.label.length = WGPU_STRLEN;
 	if (isCubemap)
@@ -202,10 +202,10 @@ API_EXPORT KTX_error_code ris_ktxTexture2_WGPUUpload(
 
 	// 2D and 2D-array: KTX2 stores the images of a level (layers, then faces) one after another, so each level is one write.
 	// Cube maps: write each face separately at origin.z = face (+X, -X, +Y, -Y, +Z, -Z).
-	for (uint32_t level = 0; level < tex->numLevels; ++level)
+	for (uint32_t level = 0; level < This->numLevels; ++level)
 	{
-		uint32_t blocksWide = (std::max(1u, tex->baseWidth >> level) + blockWidth - 1) / blockWidth;
-		uint32_t blocksHigh = (std::max(1u, tex->baseHeight >> level) + blockHeight - 1) / blockHeight;
+		uint32_t blocksWide = (std::max(1u, This->baseWidth >> level) + blockWidth - 1) / blockWidth;
+		uint32_t blocksHigh = (std::max(1u, This->baseHeight >> level) + blockHeight - 1) / blockHeight;
 
 		WGPUTexelCopyBufferLayout layout = {};
 		layout.offset = 0;
@@ -222,8 +222,8 @@ API_EXPORT KTX_error_code ris_ktxTexture2_WGPUUpload(
 		for (uint32_t face = 0; face < faceCount; ++face)
 		{
 			ktx_size_t offset = 0;
-			ktxTexture_GetImageOffset(ktxTexture(tex), level, 0, face, &offset);
-			size_t writeBytes = static_cast<size_t>(ktxTexture_GetImageSize(ktxTexture(tex), level)) * writeSize.depthOrArrayLayers;
+			ktxTexture_GetImageOffset(ktxTexture(This), level, 0, face, &offset);
+			size_t writeBytes = static_cast<size_t>(ktxTexture_GetImageSize(ktxTexture(This), level)) * writeSize.depthOrArrayLayers;
 
 			WGPUTexelCopyTextureInfo destination = {};
 			destination.texture = texture;
@@ -231,10 +231,10 @@ API_EXPORT KTX_error_code ris_ktxTexture2_WGPUUpload(
 			destination.origin.z = face;
 			destination.aspect = WGPUTextureAspect_All;
 
-			s_wgpuQueueWriteTexture(queue, &destination, tex->pData + offset, writeBytes, &layout, &writeSize);
+			s_wgpuQueueWriteTexture(queue, &destination, This->pData + offset, writeBytes, &layout, &writeSize);
 		}
 	}
 
-	*outTexture = texture;
+	*pTexture = texture;
 	return KTX_SUCCESS;
 }

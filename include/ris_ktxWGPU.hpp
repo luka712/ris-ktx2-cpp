@@ -1,13 +1,13 @@
 #pragma once
 
 /**
- * @file ris_ktxWebGPU.hpp
+ * @file ris_ktxWGPU.hpp
  * @brief WebGPU upload of KTX2 textures: load the WebGPU functions, map a VkFormat to a WGPUTextureFormat,
  *        and create a WGPUTexture with all levels, layers and faces uploaded.
  *
  * Uses the webgpu.h from webgpu-native/webgpu-headers (vendored in vendor/webgpu/). ris_ktx2 does not link
  * against any WebGPU implementation: the caller passes its implementation's wgpuGetProcAddress to
- * ris_ktxLoadWebGPU(), the same way ris_ktxLoadOpenGL() works for OpenGL. The implementation (wgpu-native,
+ * ris_ktxLoadWGPU(), the same way ris_ktxLoadOpenGL() works for OpenGL. The implementation (wgpu-native,
  * Dawn, ...) must be built against the same webgpu.h version, as enum values and structs changed between
  * header versions.
  *
@@ -38,7 +38,7 @@ extern "C" {
  * @note AI-generated documentation.
  */
 API_EXPORT
-KTX_error_code ris_ktxLoadWebGPU(WGPUProcGetProcAddress getProcAddress);
+KTX_error_code ris_ktxLoadWGPU(WGPUProcGetProcAddress getProcAddress);
 
 /**
  * @brief Get the WebGPU texture format that matches a Vulkan format.
@@ -56,7 +56,7 @@ WGPUTextureFormat ris_ktxGetWGPUTextureFormat(VkFormat vkFormat);
 /**
  * @brief Create a WebGPU texture from the texture and upload all of its images.
  *
- * The WebGPU equivalent of ris_ktxTexture2_GLUpload(). Requires ris_ktxLoadWebGPU() to have been called.
+ * The WebGPU equivalent of ris_ktxTexture2_GLUpload(). Requires ris_ktxLoadWGPU() to have been called.
  * Does not transcode: call ris_ktxTexture2_TranscodeBasis() first if ris_ktxTexture2_NeedsTranscoding()
  * returns 1. The created texture is always WGPUTextureDimension_2D.
  * A 2D texture uses depthOrArrayLayers = 1, a 2D array uses the layer count, and a cube map
@@ -64,14 +64,14 @@ WGPUTextureFormat ris_ktxGetWGPUTextureFormat(VkFormat vkFormat);
  * +X, -X, +Y, -Y, +Z, -Z, written at origin.z = face). Cube arrays are not supported.
  * Every mip level is written with one wgpuQueueWriteTexture call.
  *
- * @param tex        Texture to upload. Its image data is loaded first if it is not loaded yet.
+ * @param This       Texture to upload. Its image data is loaded first if it is not loaded yet.
  * @param device     WebGPU device that creates the texture.
  * @param queue      Queue of @p device used to write the image data.
  * @param usage      WGPUTextureUsage flags. 0 selects CopyDst | TextureBinding; CopyDst is always added.
- * @param outTexture Receives the created WGPUTexture. Release it with wgpuTextureRelease().
+ * @param pTexture   Receives the created WGPUTexture. Release it with wgpuTextureRelease().
  * @return KTX_SUCCESS on success,
  *         KTX_INVALID_VALUE if an argument is null,
- *         KTX_INVALID_OPERATION if ris_ktxLoadWebGPU() was not called, the texture still needs transcoding,
+ *         KTX_INVALID_OPERATION if ris_ktxLoadWGPU() was not called, the texture still needs transcoding,
  *         is supercompressed with Zstd/ZLIB, its size is not a multiple of the block size, or the device returned no texture,
  *         KTX_UNSUPPORTED_TEXTURE_TYPE if the format has no WebGPU equivalent or the texture is 1D or 3D,
  *         or another KTX_error_code if loading the image data fails.
@@ -79,11 +79,11 @@ WGPUTextureFormat ris_ktxGetWGPUTextureFormat(VkFormat vkFormat);
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_WGPUUpload(
-    ktxTexture2 *tex,
+    ktxTexture2 *This,
     WGPUDevice device,
     WGPUQueue queue,
     WGPUTextureUsage usage,
-    WGPUTexture *outTexture);
+    WGPUTexture *pTexture);
 
 #ifdef __cplusplus
 } // extern "C"
