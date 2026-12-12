@@ -421,6 +421,16 @@ API_EXPORT size_t ris_ktxTexture2_GetImageSize(const ktxTexture2* This, uint32_t
 	return ktxTexture_GetImageSize(ktxTexture(This), level);
 }
 
+API_EXPORT size_t ris_ktxTexture2_GetLevelSize(const ktxTexture2* This, uint32_t level)
+{
+	if (This == nullptr || level >= This->numLevels)
+	{
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_GetLevelSize: This is null or level is out of range");
+		return 0;
+	}
+	return ktxTexture_GetLevelSize(ktxTexture(This), level);
+}
+
 API_EXPORT ktxSupercmpScheme ris_ktxTexture2_GetSupercompressionScheme(ktxTexture2* This)
 {
 	if (This == nullptr)

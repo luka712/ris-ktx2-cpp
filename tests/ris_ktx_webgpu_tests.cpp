@@ -85,6 +85,10 @@ TEST_CASE("ktx ai - GetWGPUTextureFormat maps Vulkan formats",
     REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_EAC_R11G11_SNORM_BLOCK) == WGPUTextureFormat_EACRG11Snorm);
     REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_ASTC_4x4_UNORM_BLOCK) == WGPUTextureFormat_ASTC4x4Unorm);
     REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_ASTC_12x12_SRGB_BLOCK) == WGPUTextureFormat_ASTC12x12UnormSrgb);
+    REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_B8G8R8A8_UNORM) == WGPUTextureFormat_BGRA8Unorm);
+    REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_B8G8R8A8_SRGB) == WGPUTextureFormat_BGRA8UnormSrgb);
+    REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_A8B8G8R8_UNORM_PACK32) == WGPUTextureFormat_RGBA8Unorm);
+    REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_A8B8G8R8_SRGB_PACK32) == WGPUTextureFormat_RGBA8UnormSrgb);
 
     REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_UNDEFINED) == WGPUTextureFormat_Undefined);
     REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_R8G8B8_UNORM) == WGPUTextureFormat_Undefined);

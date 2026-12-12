@@ -3,6 +3,7 @@
 ## [0.1.0] - Unreleased
 
 ### Added
+- From ris-ktx2-ts 0.4.0: `ris_ktxTexture2_GetLevelSize`. `ris_ktxGetWGPUTextureFormat` also maps `B8G8R8A8` and `A8B8G8R8_PACK32` UNORM/SRGB (ris-ktx2-ts 0.5.0).
 - Load from memory and write to memory: `ris_ktxTexture2_CreateFromMemory`, `ris_ktxTexture2_WriteToMemory`, `ris_ktxTexture2_FreeMemory`.
 - `ris_ktxTexture2_DecodeAstc`, `ris_ktxTexture2_GetNumLayers`, `ris_ktxTexture2_IsArray`, `ris_ktxTexture2_GetNumFaces`, `ris_ktxTexture2_IsCubemap`, `ris_ktxTexture2_GetTransferFunction_e`.
 - Key-value metadata: `ris_ktxTexture2_AddKVPair`, `ris_ktxTexture2_AddKVPairString`, `ris_ktxTexture2_DeleteKVPair`, `ris_ktxTexture2_FindValue`, `ris_ktxTexture2_GetKVPairCount`, `ris_ktxTexture2_GetKVPair`, `ris_ktxTexture2_GetKVData`, `ris_ktxTexture2_GetKVDataLen`.

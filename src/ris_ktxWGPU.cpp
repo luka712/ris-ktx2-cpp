@@ -45,6 +45,10 @@ API_EXPORT WGPUTextureFormat ris_ktxGetWGPUTextureFormat(VkFormat vkFormat)
 	{
 	case VK_FORMAT_R8G8B8A8_UNORM: return WGPUTextureFormat_RGBA8Unorm;
 	case VK_FORMAT_R8G8B8A8_SRGB: return WGPUTextureFormat_RGBA8UnormSrgb;
+	case VK_FORMAT_B8G8R8A8_UNORM: return WGPUTextureFormat_BGRA8Unorm;
+	case VK_FORMAT_B8G8R8A8_SRGB: return WGPUTextureFormat_BGRA8UnormSrgb;
+	case VK_FORMAT_A8B8G8R8_UNORM_PACK32: return WGPUTextureFormat_RGBA8Unorm;
+	case VK_FORMAT_A8B8G8R8_SRGB_PACK32: return WGPUTextureFormat_RGBA8UnormSrgb;
 
 	case VK_FORMAT_BC1_RGB_UNORM_BLOCK: return WGPUTextureFormat_BC1RGBAUnorm;
 	case VK_FORMAT_BC1_RGB_SRGB_BLOCK: return WGPUTextureFormat_BC1RGBAUnormSrgb;

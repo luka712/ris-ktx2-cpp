@@ -461,6 +461,23 @@ API_EXPORT
 size_t ris_ktxTexture2_GetImageSize(const ktxTexture2 *This, uint32_t level);
 
 /**
+ * @brief Get the size in bytes of all the images in a mip level.
+ *
+ * Wraps ktxTexture2_GetLevelSize(). For arrays this is the size of all layers in the level, for
+ * cubemaps the size of all faces in the level, and for 3D textures the size of all depth slices
+ * in the level. For supercompressed data it is the size after supercompression is undone.
+ * Unlike ris-ktx2-ts, the value reflects the current data, so it updates after transcoding,
+ * compression and deflate.
+ *
+ * @param This  Texture pointer.
+ * @param level Mipmap level, 0 for the base level.
+ * @return Level size in bytes, or 0 if @p This is null or @p level is out of range.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+size_t ris_ktxTexture2_GetLevelSize(const ktxTexture2 *This, uint32_t level);
+
+/**
  * @brief Get the supercompression scheme used.
  * @param This Texture pointer.
  * @return ktxSupercmpScheme value.

@@ -82,14 +82,14 @@ API_EXPORT void ris_ktxVulkanDeviceInfo_Destroy(ktxVulkanDeviceInfo* This)
 	ktxVulkanDeviceInfo_Destroy(This);
 }
 
-API_EXPORT KTX_error_code ris_ktxTexture2_VkUpload(ktxTexture2* texture, ktxVulkanDeviceInfo* vdi, ktxVulkanTexture* vkTexture)
+API_EXPORT KTX_error_code ris_ktxTexture2_VkUpload(ktxTexture2* This, ktxVulkanDeviceInfo* vdi, ktxVulkanTexture* vkTexture)
 {
-	if (texture == nullptr || vdi == nullptr || vkTexture == nullptr)
+	if (This == nullptr || vdi == nullptr || vkTexture == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_VkUpload: texture, vdi or vkTexture is null");
+		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null");
 		return KTX_INVALID_VALUE;
 	}
-	return ktxTexture2_VkUpload(texture, vdi, vkTexture);
+	return ktxTexture2_VkUpload(This, vdi, vkTexture);
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_VkUploadEx(

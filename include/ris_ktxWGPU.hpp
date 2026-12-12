@@ -43,7 +43,7 @@ KTX_error_code ris_ktxLoadWGPU(WGPUProcGetProcAddress getProcAddress);
 /**
  * @brief Get the WebGPU texture format that matches a Vulkan format.
  *
- * Mapped: R8G8B8A8 UNORM/SRGB, BC1-BC7, ETC2/EAC and the ASTC LDR (UNORM/SRGB) block formats.
+ * Mapped: R8G8B8A8, B8G8R8A8 and A8B8G8R8_PACK32 UNORM/SRGB, BC1-BC7, ETC2/EAC and the ASTC LDR (UNORM/SRGB) block formats.
  * BC1 RGB formats map to the BC1 RGBA formats, as WebGPU has no RGB-only BC1 format.
  *
  * @param vkFormat The Vulkan format, e.g. from ris_ktxTexture2_GetVkFormat().

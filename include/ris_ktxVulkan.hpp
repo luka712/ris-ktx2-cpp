@@ -160,7 +160,7 @@ void ris_ktxVulkanDeviceInfo_Destroy(ktxVulkanDeviceInfo* This);
  * view is up to the caller (use vkTexture->viewType, imageFormat, levelCount and layerCount).
  * Free the image with ris_ktxVulkanTexture_Destruct().
  *
- * @param texture   The texture.
+ * @param This      The texture.
  * @param vdi       Device info from ris_ktxVulkanDeviceInfo_Create[Ex]() or ris_ktxVulkanDeviceInfo_Construct[Ex]().
  * @param vkTexture Receives the image, its memory and its properties.
  * @return KTX_SUCCESS, KTX_INVALID_VALUE if an argument is null, KTX_INVALID_OPERATION if the format is not
@@ -168,7 +168,7 @@ void ris_ktxVulkanDeviceInfo_Destroy(ktxVulkanDeviceInfo* This);
  * @note AI-generated documentation.
  */
 API_EXPORT
-KTX_error_code ris_ktxTexture2_VkUpload(ktxTexture2* texture, ktxVulkanDeviceInfo* vdi, ktxVulkanTexture* vkTexture);
+KTX_error_code ris_ktxTexture2_VkUpload(ktxTexture2* This, ktxVulkanDeviceInfo* vdi, ktxVulkanTexture* vkTexture);
 
 /**
  * @brief Create a Vulkan image from the texture with the given tiling, usage and final layout, and upload all of its images.

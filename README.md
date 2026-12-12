@@ -59,9 +59,18 @@ Prebuilt shared libraries for Linux (x64, ARM64), Windows (x64, ARM64), macOS (A
 
 ## Build
 
-In CLion (or any IDE with CMake preset support), copy `CMakeUserPresets.template.json` to `CMakeUserPresets.json` (git-ignored) and replace `/path/to/vcpkg` with your vcpkg checkout. Then pick the "Debug (local vcpkg)" or "Release (local vcpkg)" preset.
+In CLion (or any IDE with CMake preset support), copy `CMakeUserPresets.template.json` to `CMakeUserPresets.json` (git-ignored) and replace `/path/to/vcpkg` with your vcpkg checkout. Then pick a preset:
 
-From a terminal, without the user presets: `VCPKG_ROOT=/path/to/vcpkg cmake --preset debug && cmake --build cmake-build-debug`.
+| Preset | Build dir |
+| --- | --- |
+| Debug (local vcpkg) | `cmake-build-debug` |
+| Release (local vcpkg) | `cmake-build-release` |
+| Debug ARM64 (local vcpkg) | `cmake-build-debug-arm64` |
+| Release ARM64 (local vcpkg) | `cmake-build-release-arm64` |
+
+ARM64 presets cross-compile with `aarch64-linux-gnu-g++` and the `arm64-linux` vcpkg triplet (`sudo apt install g++-aarch64-linux-gnu`).
+
+From a terminal, without the user presets: `VCPKG_ROOT=/path/to/vcpkg cmake --preset debug && cmake --build --preset debug` (also `release`, `debug-arm64`, `release-arm64`).
 
 Or use the platform scripts below.
 
@@ -305,6 +314,10 @@ public static class RisKtx2
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern uint ris_ktxTexture2_GetKVDataLen(IntPtr This);
+
+    // Level size: all layers/faces/slices of a level.
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern UIntPtr ris_ktxTexture2_GetLevelSize(IntPtr This, uint level);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern int ris_ktxGetFormatInfo(uint vkFormat, out ris_ktxFormatInfo outInfo);
