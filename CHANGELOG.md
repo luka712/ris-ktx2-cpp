@@ -1,16 +1,11 @@
 # Changelog
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-12
 
-### Added
-- Release archives ship the license texts of all bundled third-party code (`third_party/`).
-- Standalone repository for the native library (split out of `RisKtx2`).
-- Installable CMake package (`ris_ktx2::ris_ktx2`) and install rules (headers go to `include/ris_ktx2/`).
-- GitHub Actions: CI plus release publishing with prebuilt binaries for Linux, Windows and macOS.
-- Static library support (`BUILD_SHARED_LIBS=OFF`).
-
-### Changed
-- Headers are installed to `include/ris_ktx2/`.
-- Depends on `vulkan-headers` instead of the full Vulkan loader.
-- Tests are optional (`RIS_KTX2_BUILD_TESTS`) and no longer built when consumed as a dependency.
-- `CMAKE_OSX_ARCHITECTURES` is no longer hard-coded; the macOS scripts pass it.
+- Pure C API (`ris_` + libktx function name) over Khronos libktx 4.4.2 for loading, creating, reading, writing, compressing (Basis Universal, ASTC) and transcoding KTX2 textures.
+- Load from and write to memory.
+- Texture info getters: dimensions, depth, layers, faces, cube maps, compression, orientation, format info and `ris_ktxTexture2_GetLevelSize`.
+- Key/value metadata read and write, and DFD access.
+- Upload helpers for OpenGL, Vulkan and WebGPU (WGPU), including cube maps.
+- SDL3 examples for OpenGL, WebGPU and Vulkan.
+- GitHub Actions publish workflow with prebuilt libraries for Linux x64 and arm64, Windows x64 and arm64, macOS arm64, iOS and Android.

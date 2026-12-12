@@ -1,6 +1,14 @@
 #pragma once
 
-#include <cstdint>
+/**
+ * @file ris_ktxAstcParams.hpp
+ * @brief ris_ktxAstcParams, the ASTC encoder settings for ris_ktxTexture2_CompressAstcEx().
+ *
+ * @note AI-generated documentation.
+ */
+
+#include <stdint.h>
+#include <string.h>
 #include <ktx.h>
 
 #ifdef __cplusplus
@@ -29,12 +37,27 @@ typedef struct ris_ktxAstcParams {
     //! If both this and preSwizzle are specified, ktxTexture_CompressBasisEx will raise KTX_INVALID_OPERATION.
     //! Usable with both ETC1S and UASTC.
     char inputSwizzle[4];
+
+    //! ASTC encoder mode. KTX_PACK_ASTC_ENCODER_MODE_DEFAULT (0) picks LDR for 8-bit textures and HDR otherwise.
+    //! KTX_PACK_ASTC_ENCODER_MODE_HDR on an 8-bit texture makes compression fail.
+    //! @note AI-generated documentation.
+    ktx_pack_astc_encoder_mode_e mode;
+
+    //! Set to 1 to tune the encoder for normal maps. Use only with linear (non-sRGB) textures.
+    //! NOTE: Use uint32_t (0 or 1) instead of bool for C# P/Invoke compatibility.
+    //! @note AI-generated documentation.
+    uint32_t normalMap;
+
+    //! Number of threads used for compression. 0 is treated as 1.
+    //! @note AI-generated documentation.
+    uint32_t threadCount;
 } ris_ktxAstcParams;
 
 //! Returns a zero-initialized ris_ktxBasisParams struct.
 //! Callers should then set etc1sCompressionLevel explicitly.
-inline ris_ktxAstcParams ris_ktxAstcParams_InitDefaults(void) {
-    ris_ktxAstcParams params = {};
+static inline ris_ktxAstcParams ris_ktxAstcParams_InitDefaults(void) {
+    ris_ktxAstcParams params;
+    memset(&params, 0, sizeof(params));
     params.inputSwizzle[0] = 'R';
     params.inputSwizzle[1] = 'G';
     params.inputSwizzle[2] = 'B';

@@ -3,6 +3,13 @@
 //
 #pragma once
 
+/**
+ * @file macros.hpp
+ * @brief API_EXPORT symbol visibility macro and small portability macros used by the public headers.
+ *
+ * @note AI-generated documentation.
+ */
+
 #include <string.h>
 
 // Symbol visibility.

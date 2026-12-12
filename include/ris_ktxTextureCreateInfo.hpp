@@ -1,6 +1,14 @@
 #pragma once
 
-#include <cstdint>
+/**
+ * @file ris_ktxTextureCreateInfo.hpp
+ * @brief ris_ktxTextureCreateInfo, the texture creation parameters for ris_ktxTexture2_Create().
+ *
+ * @note AI-generated documentation.
+ */
+
+#include <stdint.h>
+#include <string.h>
 #include <ktx.h>
 
 #ifdef __cplusplus
@@ -53,9 +61,10 @@ typedef struct ris_ktxTextureCreateInfo
 //! - numDimensions = 2
 //! - numLevels / numLayers / numFaces = 1
 //! - isArray / generateMipmaps = 0
-inline ris_ktxTextureCreateInfo ris_ktxTextureCreateInfo_InitDefaults(void)
+static inline ris_ktxTextureCreateInfo ris_ktxTextureCreateInfo_InitDefaults(void)
 {
-    ris_ktxTextureCreateInfo info = {};
+    ris_ktxTextureCreateInfo info;
+    memset(&info, 0, sizeof(info));
     info.vkFormat = VK_FORMAT_UNDEFINED;
     info.baseDepth = 1;
     info.numDimensions = 2;

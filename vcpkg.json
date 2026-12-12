@@ -8,7 +8,10 @@
   "dependencies": [
     {
       "name": "ktx",
-      "version>=": "4.4.2"
+      "version>=": "4.4.2",
+      "features": [
+        "vulkan"
+      ]
     },
     "spdlog",
     "vulkan-headers"
@@ -17,6 +20,60 @@
     "tests"
   ],
   "features": {
+    "examples": {
+      "description": "Dependencies for building the example programs in examples/",
+      "dependencies": [
+        "sdl3",
+        {
+          "name": "dbus",
+          "default-features": false,
+          "platform": "linux"
+        },
+        {
+          "name": "glad",
+          "features": [
+            "gl-api-33"
+          ]
+        }
+      ]
+    },
+    "webgpu-example": {
+      "description": "Dependencies for building the SDL3 + Dawn WebGPU example (examples/sdl3_webgpu)",
+      "dependencies": [
+        "sdl3",
+        {
+          "name": "dbus",
+          "default-features": false,
+          "platform": "linux"
+        },
+        {
+          "name": "dawn",
+          "features": [
+            {
+              "name": "wayland",
+              "platform": "linux"
+            }
+          ]
+        }
+      ]
+    },
+    "vulkan-example": {
+      "description": "Dependencies for building the SDL3 + Vulkan example (examples/sdl3_vulkan)",
+      "dependencies": [
+        {
+          "name": "sdl3",
+          "features": [
+            "vulkan"
+          ]
+        },
+        {
+          "name": "dbus",
+          "default-features": false,
+          "platform": "linux"
+        },
+        "volk"
+      ]
+    },
     "tests": {
       "description": "Dependencies for building the test executable (development only)",
       "dependencies": [

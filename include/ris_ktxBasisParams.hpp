@@ -1,6 +1,14 @@
 #pragma once
 
-#include <cstdint>
+/**
+ * @file ris_ktxBasisParams.hpp
+ * @brief ris_ktxBasisParams, the Basis Universal encoder settings for ris_ktxTexture2_CompressBasisEx().
+ *
+ * @note AI-generated documentation.
+ */
+
+#include <stdint.h>
+#include <string.h>
 #include <ktx.h>
 
 #ifdef __cplusplus
@@ -86,8 +94,9 @@ typedef struct ris_ktxBasisParams {
 
 //! Returns a zero-initialized ris_ktxBasisParams struct.
 //! Callers should then set etc1sCompressionLevel explicitly.
-inline ris_ktxBasisParams ris_ktxBasisParams_InitDefaults(void) {
-    ris_ktxBasisParams params = {};
+static inline ris_ktxBasisParams ris_ktxBasisParams_InitDefaults(void) {
+    ris_ktxBasisParams params;
+    memset(&params, 0, sizeof(params));
     return params;
 }
 

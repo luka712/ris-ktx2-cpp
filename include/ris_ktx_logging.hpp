@@ -1,7 +1,14 @@
 #pragma once
 
+/**
+ * @file ris_ktx_logging.hpp
+ * @brief Optional debug logging to a file for ris_ktx2.
+ *
+ * @note AI-generated documentation.
+ */
+
 #include "macros.hpp"
-#include <cstdint>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {

@@ -14,6 +14,20 @@
       "inherits": "release",
       "binaryDir": "${sourceDir}/cmake-build-release",
       "environment": { "VCPKG_ROOT": "/path/to/vcpkg" }
+    },
+    {
+      "name": "debug-arm64-local",
+      "displayName": "Debug ARM64 (local vcpkg)",
+      "inherits": "debug-arm64",
+      "binaryDir": "${sourceDir}/cmake-build-debug-arm64",
+      "environment": { "VCPKG_ROOT": "/path/to/vcpkg" }
+    },
+    {
+      "name": "release-arm64-local",
+      "displayName": "Release ARM64 (local vcpkg)",
+      "inherits": "release-arm64",
+      "binaryDir": "${sourceDir}/cmake-build-release-arm64",
+      "environment": { "VCPKG_ROOT": "/path/to/vcpkg" }
     }
   ]
 }

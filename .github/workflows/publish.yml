@@ -52,11 +52,11 @@ jobs:
       fail-fast: true
       matrix:
         include:
-          - { os: ubuntu-latest,    rid: linux-x64,   triplet: x64-linux }
+          - { os: ubuntu-24.04,    rid: linux-x64,   triplet: x64-linux }
           - { os: ubuntu-24.04-arm, rid: linux-arm64, triplet: arm64-linux }
           - { os: windows-latest,   rid: win-x64,     triplet: x64-windows-static }
           - { os: windows-11-arm,   rid: win-arm64,   triplet: arm64-windows-static }
-          - { os: macos-14,         rid: osx-arm64,   triplet: arm64-osx }
+          - { os: macos-15,         rid: osx-arm64,   triplet: arm64-osx }
     runs-on: ${{ matrix.os }}
     env:
       VERSION: ${{ needs.version.outputs.version }}
@@ -91,7 +91,7 @@ jobs:
         shell: bash
         run: |
           cd build
-          if [ -f Release/ris_ktx2_tests.exe ]; then ./Release/ris_ktx2_tests.exe; else ./ris_ktx2_tests; fi
+          if [ -f Release/ris_ktx2_tests.exe ]; then ./Release/ris_ktx2_tests.exe --order decl; else ./ris_ktx2_tests --order decl; fi
 
       - name: Package
         shell: bash
@@ -118,7 +118,7 @@ jobs:
   # (device arm64 + simulator arm64). iOS apps cannot load loose shared libraries.
   build-ios:
     needs: version
-    runs-on: macos-14
+    runs-on: macos-15
     env:
       VERSION: ${{ needs.version.outputs.version }}
     steps:
@@ -193,6 +193,8 @@ jobs:
             cmake -B "build-$T" -S . -DCMAKE_BUILD_TYPE=Release \
               -DBUILD_SHARED_LIBS=ON -DRIS_KTX2_BUILD_TESTS=OFF -DVCPKG_MANIFEST_NO_DEFAULT_FEATURES=ON \
               -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+              -DVCPKG_CHAIN_LOAD_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \
+              -DANDROID_ABI=$ABI -DANDROID_PLATFORM=android-28 \
               -DVCPKG_TARGET_TRIPLET=$T
             cmake --build "build-$T"
             cmake --install "build-$T" --prefix "install-$T"

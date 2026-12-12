@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-14]
+        os: [ubuntu-24.04, windows-latest, macos-15]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -29,4 +29,4 @@ jobs:
         shell: bash
         run: |
           cd build
-          if [ -f Release/ris_ktx2_tests.exe ]; then cd Release; cp -r ../test_files .; ./ris_ktx2_tests.exe; else ./ris_ktx2_tests; fi
+          if [ -f Release/ris_ktx2_tests.exe ]; then cd Release; cp -r ../test_files .; ./ris_ktx2_tests.exe --order decl; else ./ris_ktx2_tests --order decl; fi

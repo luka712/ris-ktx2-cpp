@@ -1,5 +1,12 @@
 #pragma once
 
+/**
+ * @file ris_stb_image.h
+ * @brief Exported stb_image helpers for loading, resizing and freeing images.
+ *
+ * @note AI-generated documentation.
+ */
+
 #include "macros.hpp"
 
 #ifdef __cplusplus
