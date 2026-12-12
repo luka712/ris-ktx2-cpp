@@ -79,8 +79,11 @@ jobs:
       - name: Configure
         shell: bash
         run: |
+          # The *-windows-static triplets build dependencies with /MT, so the DLL must use /MT too.
+          RUNTIME=""
+          if [ "$RUNNER_OS" = Windows ]; then RUNTIME="-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded"; fi
           cmake -B build -S . -DCMAKE_BUILD_TYPE=Release \
-            -DBUILD_SHARED_LIBS=ON -DRIS_KTX2_BUILD_TESTS=ON \
+            -DBUILD_SHARED_LIBS=ON -DRIS_KTX2_BUILD_TESTS=ON $RUNTIME \
             -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
             -DVCPKG_TARGET_TRIPLET=${{ matrix.triplet }}
 
@@ -133,8 +136,10 @@ jobs:
       - name: Build slices
         run: |
           for T in arm64-ios arm64-ios-simulator; do
+            SDK=iphoneos; if [ "$T" = arm64-ios-simulator ]; then SDK=iphonesimulator; fi
             cmake -B "build-$T" -S . -DCMAKE_BUILD_TYPE=Release \
               -DBUILD_SHARED_LIBS=OFF -DRIS_KTX2_BUILD_TESTS=OFF -DVCPKG_MANIFEST_NO_DEFAULT_FEATURES=ON \
+              -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_SYSROOT=$SDK -DCMAKE_OSX_ARCHITECTURES=arm64 \
               -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
               -DVCPKG_TARGET_TRIPLET=$T
             cmake --build "build-$T" --config Release
@@ -193,7 +198,7 @@ jobs:
             cmake -B "build-$T" -S . -DCMAKE_BUILD_TYPE=Release \
               -DBUILD_SHARED_LIBS=ON -DRIS_KTX2_BUILD_TESTS=OFF -DVCPKG_MANIFEST_NO_DEFAULT_FEATURES=ON \
               -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
-              -DVCPKG_CHAIN_LOAD_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \
+              -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE="$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake" \
               -DANDROID_ABI=$ABI -DANDROID_PLATFORM=android-28 \
               -DVCPKG_TARGET_TRIPLET=$T
             cmake --build "build-$T"
