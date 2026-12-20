@@ -1,4 +1,5 @@
-# Example programs, see RIS_KTX2_BUILD_EXAMPLES and RIS_KTX2_BUILD_WEBGPU_EXAMPLE in the top-level CMakeLists.txt.
+# Example programs, see RIS_KTX2_BUILD_EXAMPLES, RIS_KTX2_BUILD_WEBGPU_EXAMPLE,
+# RIS_KTX2_BUILD_VULKAN_EXAMPLE and RIS_KTX2_BUILD_IMGUI_EXAMPLE in the top-level CMakeLists.txt.
 find_package(SDL3 CONFIG REQUIRED)
 
 # Default .ktx2 file the examples load when no path is passed on the command line.
@@ -14,4 +15,8 @@ endif()
 
 if(RIS_KTX2_BUILD_VULKAN_EXAMPLE)
     add_subdirectory(sdl3_vulkan)
+endif()
+
+if(RIS_KTX2_BUILD_IMGUI_EXAMPLE)
+    add_subdirectory(imgui_properties)
 endif()

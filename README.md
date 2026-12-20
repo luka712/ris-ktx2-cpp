@@ -166,25 +166,30 @@ Tests cover:
 
 ## Examples
 
-Three small SDL3 programs in `examples/` load a `.ktx2` file (default: `test_files/test_basis_uastc.ktx2`), transcode it to RGBA8 if needed and draw it on a fullscreen quad. They are off by default, so the library build does not need SDL3, Dawn or volk.
+Four small programs in `examples/` load a `.ktx2` file (default: `test_files/test_basis_uastc.ktx2`). The SDL3 graphics examples transcode it to RGBA8 if needed and draw it on a fullscreen quad. The ImGui example lists the texture properties. They are off by default, so the library build does not need SDL3, Dawn, volk or Dear ImGui.
 
 | Example | CMake option | vcpkg feature | Uses |
 |---------|--------------|---------------|------|
 | `examples/sdl3_opengl` | `RIS_KTX2_BUILD_EXAMPLES` | `examples` (SDL3, glad) | OpenGL 3.3 core, `ris_ktxLoadOpenGL` + `ris_ktxTexture2_GLUpload` |
 | `examples/sdl3_webgpu` | `RIS_KTX2_BUILD_WEBGPU_EXAMPLE` | `webgpu-example` (SDL3, Dawn) | Dawn, `ris_ktxLoadWGPU(wgpuGetProcAddress)` + `ris_ktxTexture2_WGPUUpload` |
 | `examples/sdl3_vulkan` | `RIS_KTX2_BUILD_VULKAN_EXAMPLE` | `vulkan-example` (SDL3 with Vulkan, volk) | Vulkan 1.0, `ris_ktxVulkanDeviceInfo_CreateEx(..., vkGetInstanceProcAddr)` + `ris_ktxTexture2_VkUpload` |
+| `examples/imgui_properties` | `RIS_KTX2_BUILD_IMGUI_EXAMPLE` | `imgui-example` (SDL3, glad, Dear ImGui) | Dear ImGui inspector for dimensions, format, DFD, mip sizes, key/value metadata, and a 2D preview |
 
 The options select the vcpkg features themselves. Dawn is built from source by vcpkg, which takes a while the first time.
 
 ```bash
 VCPKG_ROOT=/path/to/vcpkg cmake --preset debug -B cmake-build-examples \
-    -DRIS_KTX2_BUILD_EXAMPLES=ON -DRIS_KTX2_BUILD_WEBGPU_EXAMPLE=ON -DRIS_KTX2_BUILD_VULKAN_EXAMPLE=ON
+    -DRIS_KTX2_BUILD_EXAMPLES=ON -DRIS_KTX2_BUILD_WEBGPU_EXAMPLE=ON -DRIS_KTX2_BUILD_VULKAN_EXAMPLE=ON \
+    -DRIS_KTX2_BUILD_IMGUI_EXAMPLE=ON
 cmake --build cmake-build-examples
 
 ./cmake-build-examples/examples/sdl3_opengl/sdl3_opengl [file.ktx2]
 ./cmake-build-examples/examples/sdl3_webgpu/sdl3_webgpu [file.ktx2]
 ./cmake-build-examples/examples/sdl3_vulkan/sdl3_vulkan [file.ktx2]
+./cmake-build-examples/examples/imgui_properties/imgui_properties [file.ktx2]
 ```
+
+`imgui_properties` shows width, height, depth, levels, layers, faces, vkFormat, compression, supercompression, DFD color fields, per-level sizes and offsets, and key/value metadata. Drop another `.ktx2` file onto the window, or use File > Open.
 
 The WebGPU example includes Dawn's `<dawn/webgpu.h>` before `ris_ktxWGPU.hpp`, so it compiles against Dawn's header instead of the vendored one. It needs Dawn 20261111.144539 or newer (older vcpkg Dawn ports build without the SPIR-V writer, so Vulkan pipelines fail), which the vcpkg baseline in `vcpkg-configuration.json` provides.
 
@@ -595,7 +600,7 @@ public static extern uint ris_ktxTexture2_IsLoggingEnabled();
 │   ├── ris_ktx_universal_basis_tests.cpp
 │   ├── ris_ktx_edge_case_tests.cpp
 │   └── test_utilities.cpp           # PNG loading helpers for tests
-├── examples/                         # SDL3 + OpenGL, SDL3 + Dawn (WebGPU) and SDL3 + Vulkan examples
+├── examples/                         # SDL3 + OpenGL, SDL3 + Dawn (WebGPU), SDL3 + Vulkan and Dear ImGui properties examples
 ├── scripts/                          # Build scripts per platform
 ├── cmake/                            # CMake modules
 ├── vendor/                           # Vendored headers (stb_image, webgpu)

@@ -3,6 +3,7 @@ cmake-build-*/
 build/
 out/
 vcpkg_installed/
+imgui.ini
 
 # IDEs
 .idea/
