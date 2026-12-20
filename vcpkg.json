@@ -74,6 +74,30 @@
         "volk"
       ]
     },
+    "imgui-example": {
+      "description": "Dependencies for building the SDL3 + Dear ImGui KTX2 properties example (examples/imgui_properties)",
+      "dependencies": [
+        "sdl3",
+        {
+          "name": "dbus",
+          "default-features": false,
+          "platform": "linux"
+        },
+        {
+          "name": "glad",
+          "features": [
+            "gl-api-33"
+          ]
+        },
+        {
+          "name": "imgui",
+          "features": [
+            "sdl3-binding",
+            "opengl3-binding"
+          ]
+        }
+      ]
+    },
     "tests": {
       "description": "Dependencies for building the test executable (development only)",
       "dependencies": [

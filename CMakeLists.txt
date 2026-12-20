@@ -4,6 +4,7 @@ cmake_minimum_required(VERSION 3.30)
 option(RIS_KTX2_BUILD_EXAMPLES "Build the SDL3 + OpenGL example (examples/sdl3_opengl)" OFF)
 option(RIS_KTX2_BUILD_WEBGPU_EXAMPLE "Build the SDL3 + Dawn WebGPU example (examples/sdl3_webgpu); Dawn takes long to build" OFF)
 option(RIS_KTX2_BUILD_VULKAN_EXAMPLE "Build the SDL3 + Vulkan example (examples/sdl3_vulkan)" OFF)
+option(RIS_KTX2_BUILD_IMGUI_EXAMPLE "Build the SDL3 + Dear ImGui KTX2 properties example (examples/imgui_properties)" OFF)
 if(RIS_KTX2_BUILD_EXAMPLES)
     list(APPEND VCPKG_MANIFEST_FEATURES "examples")
 endif()
@@ -12,6 +13,9 @@ if(RIS_KTX2_BUILD_WEBGPU_EXAMPLE)
 endif()
 if(RIS_KTX2_BUILD_VULKAN_EXAMPLE)
     list(APPEND VCPKG_MANIFEST_FEATURES "vulkan-example")
+endif()
+if(RIS_KTX2_BUILD_IMGUI_EXAMPLE)
+    list(APPEND VCPKG_MANIFEST_FEATURES "imgui-example")
 endif()
 
 project(ris_ktx2
@@ -122,7 +126,7 @@ endif()
 # ---------------------------------------------------------------------------
 # Examples
 # ---------------------------------------------------------------------------
-if(RIS_KTX2_BUILD_EXAMPLES OR RIS_KTX2_BUILD_WEBGPU_EXAMPLE OR RIS_KTX2_BUILD_VULKAN_EXAMPLE)
+if(RIS_KTX2_BUILD_EXAMPLES OR RIS_KTX2_BUILD_WEBGPU_EXAMPLE OR RIS_KTX2_BUILD_VULKAN_EXAMPLE OR RIS_KTX2_BUILD_IMGUI_EXAMPLE)
     add_subdirectory(examples)
 endif()
 
