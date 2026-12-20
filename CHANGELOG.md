@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Dear ImGui example (`examples/imgui_properties`) that lists KTX2 properties and shows a 2D preview.
+
 ## [0.1.0] - 2026-12-12
 
 - Pure C API (`ris_` + libktx function name) over Khronos libktx 4.4.2 for loading, creating, reading, writing, compressing (Basis Universal, ASTC) and transcoding KTX2 textures.
