@@ -1,6 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
 #include <ris_ktx.hpp>
-#include <spdlog/spdlog.h>
 #include <cstring>
 #include <vector>
 #include "test_utilities.hpp"

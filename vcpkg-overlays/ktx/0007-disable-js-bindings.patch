@@ -1,0 +1,22 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1111111..2222222 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -985,7 +985,7 @@ get_source_file_property(transcoder_options
+ )
+ get_source_file_property(zstd_options external/basisu/zstd/zstd.c COMPILE_OPTIONS)
+ 
+-if(EMSCRIPTEN)
++if(EMSCRIPTEN AND KTX_FEATURE_JS_BINDINGS)
+     set(
+         KTX_EM_COMMON_LINK_FLAGS
+         --bind
+@@ -1600,7 +1600,7 @@ cpack_add_component_group(LoadTestApps
+     DISPLAY_NAME "Load Test Applications"
+ )
+ 
+-if(EMSCRIPTEN)
++if(EMSCRIPTEN AND KTX_FEATURE_JS_BINDINGS)
+     set(CPACK_COMPONENTS_ALL
+         ktx_js
+         ktx_js_read

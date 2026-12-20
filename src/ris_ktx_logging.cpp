@@ -1,21 +1,40 @@
 #include "ris_ktx_logging.hpp"
-#include <spdlog/spdlog.h>
-#include <spdlog/sinks/basic_file_sink.h>
+#include <cstdarg>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <mutex>
 
 static bool g_loggingEnabled = false;
+static std::FILE* g_logFile = nullptr;
+static std::mutex g_logMutex;
 static std::once_flag g_envCheckFlag;
+
+static void writeLogLine(const char* level, const char* fmt, va_list args)
+{
+	std::lock_guard<std::mutex> lock(g_logMutex);
+	if (!g_loggingEnabled || g_logFile == nullptr || fmt == nullptr) return;
+	std::fprintf(g_logFile, "[%s] ", level);
+	std::vfprintf(g_logFile, fmt, args);
+	std::fputc('\n', g_logFile);
+	std::fflush(g_logFile);
+}
 
 API_EXPORT void ris_ktxTexture2_EnableLogging(const char* logFilePath)
 {
+	std::lock_guard<std::mutex> lock(g_logMutex);
 	if (g_loggingEnabled) return;
-	const char* path = logFilePath ? logFilePath : "ris_ktx2.log";
-	auto logger = spdlog::basic_logger_mt("global_logger", path);
-	spdlog::set_default_logger(logger);
-	spdlog::set_level(spdlog::level::debug);
+#ifdef __EMSCRIPTEN__
+	(void)logFilePath;
+	g_logFile = stdout;
 	g_loggingEnabled = true;
+#else
+	const char* path = logFilePath ? logFilePath : "ris_ktx2.log";
+	g_logFile = std::fopen(path, "a");
+	if (g_logFile != nullptr) {
+		g_loggingEnabled = true;
+	}
+#endif
 }
 
 API_EXPORT uint32_t ris_ktxTexture2_IsLoggingEnabled(void)
@@ -36,4 +55,22 @@ void ris_ktxLogging_MaybeInitFromEnv()
 			ris_ktxTexture2_EnableLogging(nullptr);
 		}
 	});
+}
+
+void ris_ktxLogError(const char* fmt, ...)
+{
+	if (!g_loggingEnabled) return;
+	va_list args;
+	va_start(args, fmt);
+	writeLogLine("error", fmt, args);
+	va_end(args);
+}
+
+void ris_ktxLogDebug(const char* fmt, ...)
+{
+	if (!g_loggingEnabled) return;
+	va_list args;
+	va_start(args, fmt);
+	writeLogLine("debug", fmt, args);
+	va_end(args);
 }

@@ -76,6 +76,15 @@ static WGPUQueue fakeQueue() { return reinterpret_cast<WGPUQueue>(&s_fakeObject)
 TEST_CASE("ktx ai - GetWGPUTextureFormat maps Vulkan formats",
           "[ris_ktxGetWGPUTextureFormat]")
 {
+    REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_R8_UNORM) == WGPUTextureFormat_R8Unorm);
+    REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_R8_SNORM) == WGPUTextureFormat_R8Snorm);
+    REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_R8_UINT) == WGPUTextureFormat_R8Uint);
+    REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_R8_SINT) == WGPUTextureFormat_R8Sint);
+    REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_R8G8_UNORM) == WGPUTextureFormat_RG8Unorm);
+    REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_R8G8_SNORM) == WGPUTextureFormat_RG8Snorm);
+    REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_R8G8_UINT) == WGPUTextureFormat_RG8Uint);
+    REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_R8G8_SINT) == WGPUTextureFormat_RG8Sint);
+
     REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_R8G8B8A8_UNORM) == WGPUTextureFormat_RGBA8Unorm);
     REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_R8G8B8A8_SRGB) == WGPUTextureFormat_RGBA8UnormSrgb);
     REQUIRE(ris_ktxGetWGPUTextureFormat(VK_FORMAT_BC1_RGB_UNORM_BLOCK) == WGPUTextureFormat_BC1RGBAUnorm);

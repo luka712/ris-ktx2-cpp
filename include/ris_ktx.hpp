@@ -226,6 +226,32 @@ KTX_error_code ris_ktxTexture2_TranscodeBasis(
 API_EXPORT
 KTX_error_code ris_ktxTexture2_DecodeAstc(ktxTexture2 *This);
 
+/**
+ * @brief Convert an uncompressed RGBA8 KTX2 texture into a compact 16-bit packed format.
+ *
+ * Allocates a new KTX2 texture with the same dimensions, mip levels, array layers, faces,
+ * orientation, and key-value metadata as @p This, packing each RGBA8 pixel into one
+ * little-endian 16-bit word. @p This is not modified or destroyed.
+ *
+ * Supported target formats:
+ * - VK_FORMAT_R4G4B4A4_UNORM_PACK16 (high 4 bits of R, G, B, A)
+ * - VK_FORMAT_R5G6B5_UNORM_PACK16 (high 5 bits of R and B, 6 bits of G; alpha dropped)
+ * - VK_FORMAT_R5G5B5A1_UNORM_PACK16 (high 5 bits of R, G, B; 1-bit alpha set when A >= 128)
+ *
+ * @param This     Source texture holding uncompressed VK_FORMAT_R8G8B8A8_UNORM or VK_FORMAT_R8G8B8A8_SRGB data.
+ * @param vkFormat Target compact Vulkan format.
+ * @param newTex   Receives the newly created compact texture on success (caller must destroy with ris_ktxTexture2_Destroy()).
+ * @return KTX_SUCCESS on success, KTX_INVALID_VALUE if @p This or @p newTex is null or @p vkFormat is unsupported,
+ *         KTX_INVALID_OPERATION if @p This needs transcoding, is supercompressed, or is not RGBA8,
+ *         or another KTX_error_code.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_ConvertCompact(
+    ktxTexture2 *This,
+    VkFormat vkFormat,
+    ktxTexture2 **newTex);
+
 // ---------------------------------------------------------------------------
 // Compression
 // ---------------------------------------------------------------------------
@@ -334,6 +360,57 @@ uint32_t ris_ktxTexture2_GetGenerateMipmaps(const ktxTexture2 *This);
  */
 API_EXPORT
 size_t ris_ktxTexture2_GetDataSize(const ktxTexture2 *This);
+
+/**
+ * @brief Get the uncompressed size of the texture's image data in bytes.
+ *
+ * Wraps ktxTexture_GetDataSizeUncompressed(). For supercompressed textures loaded without
+ * KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT, returns the size of the inflated image data.
+ *
+ * @param This Texture pointer.
+ * @return Uncompressed image data size in bytes, or 0 if @p This is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+size_t ris_ktxTexture2_GetDataSizeUncompressed(ktxTexture2 *This);
+
+/**
+ * @brief Load image data from the texture's underlying stream (deferred loading).
+ *
+ * Wraps ktxTexture2_LoadImageData(). Use after creating a texture without
+ * KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT. Pass @p pBuffer = NULL and @p bufSize = 0 to load
+ * into the texture's internal storage, or pass a caller-allocated buffer of at least
+ * ris_ktxTexture2_GetDataSize() bytes.
+ *
+ * @param This    Texture pointer.
+ * @param pBuffer Destination buffer, or NULL to allocate internal storage.
+ * @param bufSize Size of @p pBuffer in bytes, or 0 when @p pBuffer is NULL.
+ * @return KTX_SUCCESS on success, or a KTX_error_code.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_LoadImageData(
+    ktxTexture2 *This,
+    uint8_t *pBuffer,
+    size_t bufSize);
+
+/**
+ * @brief Load deflated (supercompressed) image data from the texture's underlying stream without inflating.
+ *
+ * Wraps ktxTexture2_LoadDeflatedImageData(). Intended for specialized inspection or testing scenarios;
+ * most callers should use ris_ktxTexture2_LoadImageData().
+ *
+ * @param This    Texture pointer.
+ * @param pBuffer Destination buffer, or NULL to allocate internal storage.
+ * @param bufSize Size of @p pBuffer in bytes, or 0 when @p pBuffer is NULL.
+ * @return KTX_SUCCESS on success, or a KTX_error_code.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_LoadDeflatedImageData(
+    ktxTexture2 *This,
+    uint8_t *pBuffer,
+    size_t bufSize);
 
 /**
  * @brief Get the texture's pData pointer to the raw image data.
@@ -535,6 +612,51 @@ khr_df_transfer_e ris_ktxTexture2_GetTransferFunction_e(ktxTexture2 *This);
  */
 API_EXPORT
 khr_df_primaries_e ris_ktxTexture2_GetPrimaries_e(ktxTexture2 *This);
+
+/**
+ * @brief Set the transfer function (OETF) of the images in the DFD.
+ *
+ * Wraps ktxTexture2_SetTransferFunction().
+ *
+ * @param This Texture pointer.
+ * @param tf   Transfer function value (e.g. KHR_DF_TRANSFER_LINEAR or KHR_DF_TRANSFER_SRGB).
+ * @return KTX_SUCCESS on success, or a KTX_error_code.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_SetTransferFunction(
+    ktxTexture2 *This,
+    khr_df_transfer_e tf);
+
+/**
+ * @brief Set the OETF (transfer function) of the images in the DFD.
+ *
+ * Wraps ktxTexture2_SetOETF() (backward-compatibility alias for ktxTexture2_SetTransferFunction()).
+ *
+ * @param This Texture pointer.
+ * @param oetf Transfer function value (e.g. KHR_DF_TRANSFER_LINEAR or KHR_DF_TRANSFER_SRGB).
+ * @return KTX_SUCCESS on success, or a KTX_error_code.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_SetOETF(
+    ktxTexture2 *This,
+    khr_df_transfer_e oetf);
+
+/**
+ * @brief Set the color primaries of the images in the DFD.
+ *
+ * Wraps ktxTexture2_SetPrimaries().
+ *
+ * @param This      Texture pointer.
+ * @param primaries Color primaries value (e.g. KHR_DF_PRIMARIES_BT709 or KHR_DF_PRIMARIES_DISPLAYP3).
+ * @return KTX_SUCCESS on success, or a KTX_error_code.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_SetPrimaries(
+    ktxTexture2 *This,
+    khr_df_primaries_e primaries);
 
 /**
  * @brief Check whether the DFD marks the image data as premultiplied alpha.

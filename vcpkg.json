@@ -10,10 +10,12 @@
       "name": "ktx",
       "version>=": "4.4.2",
       "features": [
-        "vulkan"
+        {
+          "name": "vulkan",
+          "platform": "!emscripten"
+        }
       ]
     },
-    "spdlog",
     "vulkan-headers"
   ],
   "default-features": [

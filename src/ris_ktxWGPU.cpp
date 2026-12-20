@@ -4,7 +4,6 @@
 #define WGPU_SKIP_DECLARATIONS
 #include "ris_ktxWGPU.hpp"
 #include "ris_ktx_logging.hpp"
-#include <spdlog/spdlog.h>
 #include <algorithm>
 
 static WGPUProcDeviceCreateTexture s_wgpuDeviceCreateTexture = nullptr;
@@ -22,7 +21,7 @@ API_EXPORT KTX_error_code ris_ktxLoadWGPU(WGPUProcGetProcAddress getProcAddress)
 {
 	if (getProcAddress == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxLoadWGPU: getProcAddress is null");
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxLoadWGPU: getProcAddress is null");
 		return KTX_INVALID_VALUE;
 	}
 
@@ -33,7 +32,7 @@ API_EXPORT KTX_error_code ris_ktxLoadWGPU(WGPUProcGetProcAddress getProcAddress)
 		// A failed load leaves nothing loaded, so ris_ktxTexture2_WGPUUpload() cannot call a half-loaded set.
 		s_wgpuDeviceCreateTexture = nullptr;
 		s_wgpuQueueWriteTexture = nullptr;
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxLoadWGPU: wgpuDeviceCreateTexture or wgpuQueueWriteTexture not found");
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxLoadWGPU: wgpuDeviceCreateTexture or wgpuQueueWriteTexture not found");
 		return KTX_NOT_FOUND;
 	}
 	return KTX_SUCCESS;
@@ -43,6 +42,15 @@ API_EXPORT WGPUTextureFormat ris_ktxGetWGPUTextureFormat(VkFormat vkFormat)
 {
 	switch (vkFormat)
 	{
+	case VK_FORMAT_R8_UNORM: return WGPUTextureFormat_R8Unorm;
+	case VK_FORMAT_R8_SNORM: return WGPUTextureFormat_R8Snorm;
+	case VK_FORMAT_R8_UINT: return WGPUTextureFormat_R8Uint;
+	case VK_FORMAT_R8_SINT: return WGPUTextureFormat_R8Sint;
+	case VK_FORMAT_R8G8_UNORM: return WGPUTextureFormat_RG8Unorm;
+	case VK_FORMAT_R8G8_SNORM: return WGPUTextureFormat_RG8Snorm;
+	case VK_FORMAT_R8G8_UINT: return WGPUTextureFormat_RG8Uint;
+	case VK_FORMAT_R8G8_SINT: return WGPUTextureFormat_RG8Sint;
+
 	case VK_FORMAT_R8G8B8A8_UNORM: return WGPUTextureFormat_RGBA8Unorm;
 	case VK_FORMAT_R8G8B8A8_SRGB: return WGPUTextureFormat_RGBA8UnormSrgb;
 	case VK_FORMAT_B8G8R8A8_UNORM: return WGPUTextureFormat_BGRA8Unorm;
@@ -120,38 +128,38 @@ API_EXPORT KTX_error_code ris_ktxTexture2_WGPUUpload(
 {
 	if (This == nullptr || device == nullptr || queue == nullptr || pTexture == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null");
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null");
 		return KTX_INVALID_VALUE;
 	}
 	if (s_wgpuDeviceCreateTexture == nullptr || s_wgpuQueueWriteTexture == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: call ris_ktxLoadWGPU first");
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_WGPUUpload: call ris_ktxLoadWGPU first");
 		return KTX_INVALID_OPERATION;
 	}
 	if (ktxTexture2_NeedsTranscoding(This))
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: texture needs transcoding first");
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_WGPUUpload: texture needs transcoding first");
 		return KTX_INVALID_OPERATION;
 	}
 	if (This->supercompressionScheme != KTX_SS_NONE)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: texture is supercompressed");
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_WGPUUpload: texture is supercompressed");
 		return KTX_INVALID_OPERATION;
 	}
 	if (This->numDimensions != 2)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: only 2D textures are supported");
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_WGPUUpload: only 2D textures are supported");
 		return KTX_UNSUPPORTED_TEXTURE_TYPE;
 	}
 	if (This->isCubemap && (This->isArray || This->numLayers > 1))
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: cube arrays are not supported");
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_WGPUUpload: cube arrays are not supported");
 		return KTX_UNSUPPORTED_TEXTURE_TYPE;
 	}
 	WGPUTextureFormat format = ris_ktxGetWGPUTextureFormat(static_cast<VkFormat>(This->vkFormat));
 	if (format == WGPUTextureFormat_Undefined)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: vkFormat {} has no WebGPU format", This->vkFormat);
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_WGPUUpload: vkFormat %u has no WebGPU format", static_cast<uint32_t>(This->vkFormat));
 		return KTX_UNSUPPORTED_TEXTURE_TYPE;
 	}
 
@@ -163,7 +171,7 @@ API_EXPORT KTX_error_code ris_ktxTexture2_WGPUUpload(
 	if (This->baseWidth % blockWidth != 0 || This->baseHeight % blockHeight != 0)
 	{
 		// WebGPU requires the size of a block-compressed texture to be a multiple of the block size.
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: size {}x{} is not a multiple of the {}x{} block size", This->baseWidth, This->baseHeight, blockWidth, blockHeight);
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_WGPUUpload: size %ux%u is not a multiple of the %ux%u block size", This->baseWidth, This->baseHeight, blockWidth, blockHeight);
 		return KTX_INVALID_OPERATION;
 	}
 
@@ -200,7 +208,7 @@ API_EXPORT KTX_error_code ris_ktxTexture2_WGPUUpload(
 	WGPUTexture texture = s_wgpuDeviceCreateTexture(device, &descriptor);
 	if (texture == nullptr)
 	{
-		if (ris_ktxLogging_IsEnabled()) spdlog::error("ris_ktxTexture2_WGPUUpload: wgpuDeviceCreateTexture returned null");
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_WGPUUpload: wgpuDeviceCreateTexture returned null");
 		return KTX_INVALID_OPERATION;
 	}
 

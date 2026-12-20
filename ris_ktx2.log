@@ -1,0 +1,942 @@
+[2026-12-12 12:48:47.850] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49601db0, srcSize=64
+[2026-12-12 12:48:47.850] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49601db0, srcSize=64
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetDepth: This is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetNumDimensions: This is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_IsCompressed: This is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetGenerateMipmaps: This is null
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49602480, srcSize=64
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetPrimaries_e: This is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetPremultipliedAlpha: This is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetNumComponents: This is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetComponentInfo: This is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetDfd: This is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetDfdSize: This is null
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d4962d120, srcSize=256
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49602480, srcSize=64
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_AddKVPair: This or key is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_AddKVPair: This or key is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_AddKVPairString: This, key or value is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_AddKVPairString: This, key or value is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_DeleteKVPair: This or key is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_DeleteKVPair: This or key is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetKVPairCount: This is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetKVPair: This is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetKVData: This is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetKVDataLen: This is null
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetOrientation: This is null
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d4962d120, srcSize=256
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49600a20, srcSize=512
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetTypeSize: This is null
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d4962dac0, srcSize=256
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x591d49600c80, srcSize=64
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x591d4962d7d0, srcSize=16
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=3, layer=0, faceSlice=0, src=0x591d4962d7d0, srcSize=4
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetLevelSize: This is null or level is out of range
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d4962dac0, srcSize=256
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x591d4962dac0, srcSize=256
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x591d4962dac0, srcSize=256
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x591d4962dac0, srcSize=256
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x591d4962dac0, srcSize=256
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x591d4962dac0, srcSize=256
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x591d49600c80, srcSize=64
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=1, src=0x591d49600c80, srcSize=64
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=2, src=0x591d49600c80, srcSize=64
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=3, src=0x591d49600c80, srcSize=64
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=4, src=0x591d49600c80, srcSize=64
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=5, src=0x591d49600c80, srcSize=64
+[2026-12-12 12:48:47.900] [global_logger] [error] ris_ktxTexture2_GetLevelSize: This is null or level is out of range
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d4962dac0, srcSize=256
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x591d49600c80, srcSize=64
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x591d4962d060, srcSize=16
+[2026-12-12 12:48:47.900] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=3, layer=0, faceSlice=0, src=0x591d4962d060, srcSize=4
+[2026-12-12 12:48:47.901] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d4962de30, srcSize=1024
+[2026-12-12 12:48:47.902] [global_logger] [error] ris_ktxTexture2_GetSupercompressionGlobalData: This, pData or pSize is null
+[2026-12-12 12:48:47.902] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49601db0, srcSize=64
+[2026-12-12 12:48:47.902] [global_logger] [error] ris_ktxTexture2_CreateFromMemory: bytes or newTex is null, or size is 0
+[2026-12-12 12:48:47.902] [global_logger] [error] ris_ktxTexture2_WriteToMemory: This, bytes or size is null
+[2026-12-12 12:48:47.902] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49601db0, srcSize=64
+[2026-12-12 12:48:47.902] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d495974c0, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49601db0, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d495974c0, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=1, faceSlice=0, src=0x591d495974c0, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=2, faceSlice=0, src=0x591d495974c0, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [error] ris_ktxTexture2_GetNumLayers: This is null
+[2026-12-12 12:48:47.904] [global_logger] [error] ris_ktxTexture2_IsArray: This is null
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d496025e0, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49602540, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x591d49602540, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x591d49602540, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x591d49602540, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x591d49602540, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x591d49602540, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [error] ris_ktxTexture2_GetNumFaces: This is null
+[2026-12-12 12:48:47.904] [global_logger] [error] ris_ktxTexture2_IsCubemap: This is null
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49601db0, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49601db0, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [error] ris_ktxTexture2_GetTransferFunction_e: This is null
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49601db0, srcSize=64
+[2026-12-12 12:48:47.904] [global_logger] [debug] ris_ktxTexture2_CompressAstcEx: quality=0, blockDimension=4, inputSwizzle="RGBA", verbose=0
+[2026-12-12 12:48:47.925] [global_logger] [error] ris_ktxTexture2_DecodeAstc: This is null
+[2026-12-12 12:48:47.925] [global_logger] [error] ris_ktxGetFormatInfo: vkFormat is VK_FORMAT_UNDEFINED
+[2026-12-12 12:48:47.925] [global_logger] [error] ris_ktxGetFormatInfo: outInfo is null
+[2026-12-12 12:48:47.925] [global_logger] [error] ris_ktxTexture2_GLUpload: This, pTexture or pTarget is null
+[2026-12-12 12:48:47.933] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49696950, srcSize=1530168
+[2026-12-12 12:48:47.934] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=128, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:48:53.796] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d4aac3fb0, srcSize=1530168
+[2026-12-12 12:48:53.796] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=1, quality=0, compression=0, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:48:55.064] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d4aac3fb0, srcSize=1530168
+[2026-12-12 12:48:55.064] [global_logger] [debug] ris_ktxTexture2_CompressAstcEx: quality=0, blockDimension=0, inputSwizzle="RGBA", verbose=0
+[2026-12-12 12:48:55.171] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49c3fd80, srcSize=256
+[2026-12-12 12:48:55.176] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d4aac3fb0, srcSize=1530168
+[2026-12-12 12:48:55.202] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x591d495a28c0, srcSize=381924
+[2026-12-12 12:48:55.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x591d496392f0, srcSize=94864
+[2026-12-12 12:48:55.227] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d4aac3fb0, srcSize=1530168
+[2026-12-12 12:48:55.253] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x591d4ac398f0, srcSize=381924
+[2026-12-12 12:48:55.275] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x591d49c40010, srcSize=94864
+[2026-12-12 12:48:55.275] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=0, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:49:05.880] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d4aac3fb0, srcSize=1530168
+[2026-12-12 12:49:05.880] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=0, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:49:11.711] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d4aac3fb0, srcSize=1530168
+[2026-12-12 12:49:11.711] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=1, quality=0, compression=0, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:49:12.995] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d4aac3fb0, srcSize=1530168
+[2026-12-12 12:49:12.995] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=255, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxVulkanDeviceInfo_CreateEx: physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxVulkanDeviceInfo_Create: physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxVulkanDeviceInfo_ConstructEx: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxVulkanDeviceInfo_ConstructEx: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxVulkanDeviceInfo_Construct: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxVulkanDeviceInfo_Construct: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxLoadWGPU: getProcAddress is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxLoadWGPU: wgpuDeviceCreateTexture or wgpuQueueWriteTexture not found
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxTexture2_WGPUUpload: call ris_ktxLoadWGPU first
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxTexture2_WGPUUpload: vkFormat 23 has no WebGPU format
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxTexture2_WGPUUpload: size 6x6 is not a multiple of the 4x4 block size
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxTexture2_WGPUUpload: texture is supercompressed
+[2026-12-12 12:49:17.920] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x591d49636280, srcSize=256
+[2026-12-12 12:49:17.920] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x591d49636280, srcSize=256
+[2026-12-12 12:49:17.920] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x591d49636280, srcSize=256
+[2026-12-12 12:49:17.920] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x591d49636280, srcSize=256
+[2026-12-12 12:49:17.920] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x591d49636280, srcSize=256
+[2026-12-12 12:49:17.920] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x591d49636280, srcSize=256
+[2026-12-12 12:49:17.920] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x591d495974c0, srcSize=64
+[2026-12-12 12:49:17.920] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=1, src=0x591d495974c0, srcSize=64
+[2026-12-12 12:49:17.920] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=2, src=0x591d495974c0, srcSize=64
+[2026-12-12 12:49:17.920] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=3, src=0x591d495974c0, srcSize=64
+[2026-12-12 12:49:17.920] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=4, src=0x591d495974c0, srcSize=64
+[2026-12-12 12:49:17.920] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=5, src=0x591d495974c0, srcSize=64
+[2026-12-12 12:49:17.920] [global_logger] [error] ris_ktxTexture2_WGPUUpload: cube arrays are not supported
+[2026-12-12 12:50:13.944] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b5db0, srcSize=64
+[2026-12-12 12:50:13.944] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b5db0, srcSize=64
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetDepth: This is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetNumDimensions: This is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_IsCompressed: This is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetGenerateMipmaps: This is null
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b6480, srcSize=64
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetPrimaries_e: This is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetPremultipliedAlpha: This is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetNumComponents: This is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetComponentInfo: This is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetDfd: This is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetDfdSize: This is null
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12e1120, srcSize=256
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b6480, srcSize=64
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_AddKVPair: This or key is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_AddKVPair: This or key is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_AddKVPairString: This, key or value is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_AddKVPairString: This, key or value is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_DeleteKVPair: This or key is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_DeleteKVPair: This or key is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetKVPairCount: This is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetKVPair: This is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetKVData: This is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetKVDataLen: This is null
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetOrientation: This is null
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12e1120, srcSize=256
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b4a20, srcSize=512
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetTypeSize: This is null
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12e1ac0, srcSize=256
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x6326c12b4c80, srcSize=64
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x6326c12e17d0, srcSize=16
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=3, layer=0, faceSlice=0, src=0x6326c12e17d0, srcSize=4
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetLevelSize: This is null or level is out of range
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12e1ac0, srcSize=256
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x6326c12e1ac0, srcSize=256
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x6326c12e1ac0, srcSize=256
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x6326c12e1ac0, srcSize=256
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x6326c12e1ac0, srcSize=256
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x6326c12e1ac0, srcSize=256
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x6326c12b4c80, srcSize=64
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=1, src=0x6326c12b4c80, srcSize=64
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=2, src=0x6326c12b4c80, srcSize=64
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=3, src=0x6326c12b4c80, srcSize=64
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=4, src=0x6326c12b4c80, srcSize=64
+[2026-12-12 12:50:14.139] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=5, src=0x6326c12b4c80, srcSize=64
+[2026-12-12 12:50:14.139] [global_logger] [error] ris_ktxTexture2_GetLevelSize: This is null or level is out of range
+[2026-12-12 12:50:14.140] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12e1ac0, srcSize=256
+[2026-12-12 12:50:14.140] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x6326c12b4c80, srcSize=64
+[2026-12-12 12:50:14.140] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x6326c12e1060, srcSize=16
+[2026-12-12 12:50:14.140] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=3, layer=0, faceSlice=0, src=0x6326c12e1060, srcSize=4
+[2026-12-12 12:50:14.140] [global_logger] [error] ris_ktxTexture2_GetLevelIndexEntry: This or pEntry is null, or level is out of range
+[2026-12-12 12:50:14.140] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12e1e30, srcSize=1024
+[2026-12-12 12:50:14.145] [global_logger] [error] ris_ktxTexture2_GetSupercompressionGlobalData: This, pData or pSize is null
+[2026-12-12 12:50:14.145] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b6650, srcSize=64
+[2026-12-12 12:50:14.145] [global_logger] [error] ris_ktxTexture2_CreateFromMemory: bytes or newTex is null, or size is 0
+[2026-12-12 12:50:14.145] [global_logger] [error] ris_ktxTexture2_WriteToMemory: This, bytes or size is null
+[2026-12-12 12:50:14.145] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b6650, srcSize=64
+[2026-12-12 12:50:14.145] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b5db0, srcSize=64
+[2026-12-12 12:50:14.153] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b6650, srcSize=64
+[2026-12-12 12:50:14.153] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b5db0, srcSize=64
+[2026-12-12 12:50:14.153] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=1, faceSlice=0, src=0x6326c12b5db0, srcSize=64
+[2026-12-12 12:50:14.153] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=2, faceSlice=0, src=0x6326c12b5db0, srcSize=64
+[2026-12-12 12:50:14.153] [global_logger] [error] ris_ktxTexture2_GetNumLayers: This is null
+[2026-12-12 12:50:14.153] [global_logger] [error] ris_ktxTexture2_IsArray: This is null
+[2026-12-12 12:50:14.153] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b65e0, srcSize=64
+[2026-12-12 12:50:14.153] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b6540, srcSize=64
+[2026-12-12 12:50:14.153] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x6326c12b6540, srcSize=64
+[2026-12-12 12:50:14.153] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x6326c12b6540, srcSize=64
+[2026-12-12 12:50:14.153] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x6326c12b6540, srcSize=64
+[2026-12-12 12:50:14.153] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x6326c12b6540, srcSize=64
+[2026-12-12 12:50:14.153] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x6326c12b6540, srcSize=64
+[2026-12-12 12:50:14.153] [global_logger] [error] ris_ktxTexture2_GetNumFaces: This is null
+[2026-12-12 12:50:14.153] [global_logger] [error] ris_ktxTexture2_IsCubemap: This is null
+[2026-12-12 12:50:14.153] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b6650, srcSize=64
+[2026-12-12 12:50:14.153] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b6650, srcSize=64
+[2026-12-12 12:50:14.153] [global_logger] [error] ris_ktxTexture2_GetTransferFunction_e: This is null
+[2026-12-12 12:50:14.153] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c12b6650, srcSize=64
+[2026-12-12 12:50:14.154] [global_logger] [debug] ris_ktxTexture2_CompressAstcEx: quality=0, blockDimension=4, inputSwizzle="RGBA", verbose=0
+[2026-12-12 12:50:14.228] [global_logger] [error] ris_ktxTexture2_DecodeAstc: This is null
+[2026-12-12 12:50:14.228] [global_logger] [error] ris_ktxGetFormatInfo: vkFormat is VK_FORMAT_UNDEFINED
+[2026-12-12 12:50:14.228] [global_logger] [error] ris_ktxGetFormatInfo: outInfo is null
+[2026-12-12 12:50:14.228] [global_logger] [error] ris_ktxTexture2_GLUpload: This, pTexture or pTarget is null
+[2026-12-12 12:50:14.261] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c134a950, srcSize=1530168
+[2026-12-12 12:50:14.263] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=128, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:50:35.766] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c13a7fb0, srcSize=1530168
+[2026-12-12 12:50:35.767] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=1, quality=0, compression=0, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:50:40.825] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c13a7fb0, srcSize=1530168
+[2026-12-12 12:50:40.825] [global_logger] [debug] ris_ktxTexture2_CompressAstcEx: quality=0, blockDimension=0, inputSwizzle="RGBA", verbose=0
+[2026-12-12 12:50:41.220] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c129bf80, srcSize=256
+[2026-12-12 12:50:41.236] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c13a7fb0, srcSize=1530168
+[2026-12-12 12:50:41.335] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x6326c134a950, srcSize=381924
+[2026-12-12 12:50:41.420] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x6326c1256880, srcSize=94864
+[2026-12-12 12:50:41.427] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c14053a0, srcSize=1530168
+[2026-12-12 12:50:41.523] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x6326c13a7d40, srcSize=381924
+[2026-12-12 12:50:41.602] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x6326c12b85f0, srcSize=94864
+[2026-12-12 12:50:41.602] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=0, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:51:20.525] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c1922b60, srcSize=1530168
+[2026-12-12 12:51:20.526] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=0, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:51:42.571] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c1922b60, srcSize=1530168
+[2026-12-12 12:51:42.571] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=1, quality=0, compression=0, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:51:47.593] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c1922b60, srcSize=1530168
+[2026-12-12 12:51:47.594] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=255, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxVulkanDeviceInfo_CreateEx: physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxVulkanDeviceInfo_Create: physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxVulkanDeviceInfo_ConstructEx: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxVulkanDeviceInfo_ConstructEx: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxVulkanDeviceInfo_Construct: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxVulkanDeviceInfo_Construct: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxLoadWGPU: getProcAddress is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxLoadWGPU: wgpuDeviceCreateTexture or wgpuQueueWriteTexture not found
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxTexture2_WGPUUpload: call ris_ktxLoadWGPU first
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:52:05.376] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:52:05.377] [global_logger] [error] ris_ktxTexture2_WGPUUpload: vkFormat 23 has no WebGPU format
+[2026-12-12 12:52:05.377] [global_logger] [error] ris_ktxTexture2_WGPUUpload: size 6x6 is not a multiple of the 4x4 block size
+[2026-12-12 12:52:05.377] [global_logger] [error] ris_ktxTexture2_WGPUUpload: texture is supercompressed
+[2026-12-12 12:52:05.377] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6326c124a360, srcSize=256
+[2026-12-12 12:52:05.377] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x6326c124a360, srcSize=256
+[2026-12-12 12:52:05.377] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x6326c124a360, srcSize=256
+[2026-12-12 12:52:05.377] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x6326c124a360, srcSize=256
+[2026-12-12 12:52:05.377] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x6326c124a360, srcSize=256
+[2026-12-12 12:52:05.377] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x6326c124a360, srcSize=256
+[2026-12-12 12:52:05.377] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x6326c1345cc0, srcSize=64
+[2026-12-12 12:52:05.377] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=1, src=0x6326c1345cc0, srcSize=64
+[2026-12-12 12:52:05.377] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=2, src=0x6326c1345cc0, srcSize=64
+[2026-12-12 12:52:05.377] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=3, src=0x6326c1345cc0, srcSize=64
+[2026-12-12 12:52:05.377] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=4, src=0x6326c1345cc0, srcSize=64
+[2026-12-12 12:52:05.377] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=5, src=0x6326c1345cc0, srcSize=64
+[2026-12-12 12:52:05.377] [global_logger] [error] ris_ktxTexture2_WGPUUpload: cube arrays are not supported
+[2026-12-12 12:52:34.171] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d336db0, srcSize=64
+[2026-12-12 12:52:34.171] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d336db0, srcSize=64
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetDepth: This is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetNumDimensions: This is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_IsCompressed: This is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetGenerateMipmaps: This is null
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d337480, srcSize=64
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetPrimaries_e: This is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetPremultipliedAlpha: This is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetNumComponents: This is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetComponentInfo: This is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetDfd: This is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetDfdSize: This is null
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d362120, srcSize=256
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d337480, srcSize=64
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_AddKVPair: This or key is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_AddKVPair: This or key is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_AddKVPairString: This, key or value is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_AddKVPairString: This, key or value is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_DeleteKVPair: This or key is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_DeleteKVPair: This or key is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetKVPairCount: This is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetKVPair: This is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetKVData: This is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetKVDataLen: This is null
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetOrientation: This is null
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d362120, srcSize=256
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d335a20, srcSize=512
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetTypeSize: This is null
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d362ac0, srcSize=256
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5bd35d335c80, srcSize=64
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x5bd35d3627d0, srcSize=16
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=3, layer=0, faceSlice=0, src=0x5bd35d3627d0, srcSize=4
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetLevelSize: This is null or level is out of range
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d362ac0, srcSize=256
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x5bd35d362ac0, srcSize=256
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x5bd35d362ac0, srcSize=256
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x5bd35d362ac0, srcSize=256
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x5bd35d362ac0, srcSize=256
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x5bd35d362ac0, srcSize=256
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5bd35d335c80, srcSize=64
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=1, src=0x5bd35d335c80, srcSize=64
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=2, src=0x5bd35d335c80, srcSize=64
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=3, src=0x5bd35d335c80, srcSize=64
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=4, src=0x5bd35d335c80, srcSize=64
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=5, src=0x5bd35d335c80, srcSize=64
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetLevelSize: This is null or level is out of range
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d362ac0, srcSize=256
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5bd35d335c80, srcSize=64
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x5bd35d362060, srcSize=16
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=3, layer=0, faceSlice=0, src=0x5bd35d362060, srcSize=4
+[2026-12-12 12:52:34.225] [global_logger] [error] ris_ktxTexture2_GetLevelIndexEntry: This or pEntry is null, or level is out of range
+[2026-12-12 12:52:34.225] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d362e30, srcSize=1024
+[2026-12-12 12:52:34.227] [global_logger] [error] ris_ktxTexture2_GetSupercompressionGlobalData: This, pData or pSize is null
+[2026-12-12 12:52:34.227] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d337650, srcSize=64
+[2026-12-12 12:52:34.227] [global_logger] [error] ris_ktxTexture2_CreateFromMemory: bytes or newTex is null, or size is 0
+[2026-12-12 12:52:34.227] [global_logger] [error] ris_ktxTexture2_WriteToMemory: This, bytes or size is null
+[2026-12-12 12:52:34.227] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d337650, srcSize=64
+[2026-12-12 12:52:34.227] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d336db0, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d337650, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d336db0, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=1, faceSlice=0, src=0x5bd35d336db0, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=2, faceSlice=0, src=0x5bd35d336db0, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [error] ris_ktxTexture2_GetNumLayers: This is null
+[2026-12-12 12:52:34.228] [global_logger] [error] ris_ktxTexture2_IsArray: This is null
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d3375e0, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d337540, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x5bd35d337540, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x5bd35d337540, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x5bd35d337540, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x5bd35d337540, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x5bd35d337540, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [error] ris_ktxTexture2_GetNumFaces: This is null
+[2026-12-12 12:52:34.228] [global_logger] [error] ris_ktxTexture2_IsCubemap: This is null
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d337650, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d337650, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [error] ris_ktxTexture2_GetTransferFunction_e: This is null
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d337650, srcSize=64
+[2026-12-12 12:52:34.228] [global_logger] [debug] ris_ktxTexture2_CompressAstcEx: quality=0, blockDimension=4, inputSwizzle="RGBA", verbose=0
+[2026-12-12 12:52:34.252] [global_logger] [error] ris_ktxTexture2_DecodeAstc: This is null
+[2026-12-12 12:52:34.252] [global_logger] [error] ris_ktxGetFormatInfo: vkFormat is VK_FORMAT_UNDEFINED
+[2026-12-12 12:52:34.252] [global_logger] [error] ris_ktxGetFormatInfo: outInfo is null
+[2026-12-12 12:52:34.252] [global_logger] [error] ris_ktxTexture2_GLUpload: This, pTexture or pTarget is null
+[2026-12-12 12:52:34.260] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d3cb950, srcSize=1530168
+[2026-12-12 12:52:34.260] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=128, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:52:48.123] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d428fb0, srcSize=1530168
+[2026-12-12 12:52:48.123] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=1, quality=0, compression=0, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:52:53.132] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d428fb0, srcSize=1530168
+[2026-12-12 12:52:53.132] [global_logger] [debug] ris_ktxTexture2_CompressAstcEx: quality=0, blockDimension=0, inputSwizzle="RGBA", verbose=0
+[2026-12-12 12:52:53.555] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d31cf80, srcSize=256
+[2026-12-12 12:52:53.573] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d428fb0, srcSize=1530168
+[2026-12-12 12:52:53.670] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5bd35d3cb950, srcSize=381924
+[2026-12-12 12:52:53.751] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x5bd35d2d7880, srcSize=94864
+[2026-12-12 12:52:53.758] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d4863a0, srcSize=1530168
+[2026-12-12 12:52:53.851] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5bd35d428d40, srcSize=381924
+[2026-12-12 12:52:53.930] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x5bd35d3395f0, srcSize=94864
+[2026-12-12 12:52:53.930] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=0, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:53:32.815] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d9a3b60, srcSize=1530168
+[2026-12-12 12:53:32.815] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=0, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:53:57.592] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d9a3b60, srcSize=1530168
+[2026-12-12 12:53:57.593] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=1, quality=0, compression=0, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:54:01.134] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d9a3b60, srcSize=1530168
+[2026-12-12 12:54:01.134] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=255, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:54:06.055] [global_logger] [error] ris_ktxVulkanDeviceInfo_CreateEx: physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:54:06.055] [global_logger] [error] ris_ktxVulkanDeviceInfo_Create: physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:54:06.055] [global_logger] [error] ris_ktxVulkanDeviceInfo_ConstructEx: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:54:06.055] [global_logger] [error] ris_ktxVulkanDeviceInfo_ConstructEx: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:54:06.055] [global_logger] [error] ris_ktxVulkanDeviceInfo_Construct: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:54:06.055] [global_logger] [error] ris_ktxVulkanDeviceInfo_Construct: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:54:06.055] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 12:54:06.055] [global_logger] [error] ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null
+[2026-12-12 12:54:06.055] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 12:54:06.055] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 12:54:06.055] [global_logger] [error] ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null
+[2026-12-12 12:54:06.056] [global_logger] [error] ris_ktxLoadWGPU: getProcAddress is null
+[2026-12-12 12:54:06.056] [global_logger] [error] ris_ktxLoadWGPU: wgpuDeviceCreateTexture or wgpuQueueWriteTexture not found
+[2026-12-12 12:54:06.056] [global_logger] [error] ris_ktxTexture2_WGPUUpload: call ris_ktxLoadWGPU first
+[2026-12-12 12:54:06.056] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:54:06.056] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:54:06.056] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:54:06.056] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:54:06.056] [global_logger] [error] ris_ktxTexture2_WGPUUpload: vkFormat 23 has no WebGPU format
+[2026-12-12 12:54:06.056] [global_logger] [error] ris_ktxTexture2_WGPUUpload: size 6x6 is not a multiple of the 4x4 block size
+[2026-12-12 12:54:06.056] [global_logger] [error] ris_ktxTexture2_WGPUUpload: texture is supercompressed
+[2026-12-12 12:54:06.056] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5bd35d2cb360, srcSize=256
+[2026-12-12 12:54:06.056] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x5bd35d2cb360, srcSize=256
+[2026-12-12 12:54:06.056] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x5bd35d2cb360, srcSize=256
+[2026-12-12 12:54:06.056] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x5bd35d2cb360, srcSize=256
+[2026-12-12 12:54:06.056] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x5bd35d2cb360, srcSize=256
+[2026-12-12 12:54:06.056] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x5bd35d2cb360, srcSize=256
+[2026-12-12 12:54:06.056] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5bd35d3c6cc0, srcSize=64
+[2026-12-12 12:54:06.056] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=1, src=0x5bd35d3c6cc0, srcSize=64
+[2026-12-12 12:54:06.056] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=2, src=0x5bd35d3c6cc0, srcSize=64
+[2026-12-12 12:54:06.056] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=3, src=0x5bd35d3c6cc0, srcSize=64
+[2026-12-12 12:54:06.056] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=4, src=0x5bd35d3c6cc0, srcSize=64
+[2026-12-12 12:54:06.056] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=5, src=0x5bd35d3c6cc0, srcSize=64
+[2026-12-12 12:54:06.056] [global_logger] [error] ris_ktxTexture2_WGPUUpload: cube arrays are not supported
+[2026-12-12 12:54:27.133] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb7db0, srcSize=64
+[2026-12-12 12:54:27.133] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb7db0, srcSize=64
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetDepth: This is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetNumDimensions: This is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_IsCompressed: This is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetGenerateMipmaps: This is null
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb8480, srcSize=64
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetPrimaries_e: This is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetPremultipliedAlpha: This is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetNumComponents: This is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetComponentInfo: This is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetDfd: This is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetDfdSize: This is null
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fe3120, srcSize=256
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb8480, srcSize=64
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_AddKVPair: This or key is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_AddKVPair: This or key is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_AddKVPairString: This, key or value is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_AddKVPairString: This, key or value is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_DeleteKVPair: This or key is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_DeleteKVPair: This or key is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetKVPairCount: This is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetKVPair: This is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetKVData: This is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetKVDataLen: This is null
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetOrientation: This is null
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fe3120, srcSize=256
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb6a20, srcSize=512
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetTypeSize: This is null
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fe3ac0, srcSize=256
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5b9537fb6c80, srcSize=64
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x5b9537fe37d0, srcSize=16
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=3, layer=0, faceSlice=0, src=0x5b9537fe37d0, srcSize=4
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetLevelSize: This is null or level is out of range
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fe3ac0, srcSize=256
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x5b9537fe3ac0, srcSize=256
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x5b9537fe3ac0, srcSize=256
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x5b9537fe3ac0, srcSize=256
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x5b9537fe3ac0, srcSize=256
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x5b9537fe3ac0, srcSize=256
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5b9537fb6c80, srcSize=64
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=1, src=0x5b9537fb6c80, srcSize=64
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=2, src=0x5b9537fb6c80, srcSize=64
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=3, src=0x5b9537fb6c80, srcSize=64
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=4, src=0x5b9537fb6c80, srcSize=64
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=5, src=0x5b9537fb6c80, srcSize=64
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetLevelSize: This is null or level is out of range
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fe3ac0, srcSize=256
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5b9537fb6c80, srcSize=64
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x5b9537fe3060, srcSize=16
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=3, layer=0, faceSlice=0, src=0x5b9537fe3060, srcSize=4
+[2026-12-12 12:54:27.291] [global_logger] [error] ris_ktxTexture2_GetLevelIndexEntry: This or pEntry is null, or level is out of range
+[2026-12-12 12:54:27.291] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fe3e30, srcSize=1024
+[2026-12-12 12:54:27.297] [global_logger] [error] ris_ktxTexture2_GetSupercompressionGlobalData: This, pData or pSize is null
+[2026-12-12 12:54:27.297] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb8650, srcSize=64
+[2026-12-12 12:54:27.297] [global_logger] [error] ris_ktxTexture2_CreateFromMemory: bytes or newTex is null, or size is 0
+[2026-12-12 12:54:27.297] [global_logger] [error] ris_ktxTexture2_WriteToMemory: This, bytes or size is null
+[2026-12-12 12:54:27.297] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb8650, srcSize=64
+[2026-12-12 12:54:27.297] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb7db0, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb8650, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb7db0, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=1, faceSlice=0, src=0x5b9537fb7db0, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=2, faceSlice=0, src=0x5b9537fb7db0, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [error] ris_ktxTexture2_GetNumLayers: This is null
+[2026-12-12 12:54:27.303] [global_logger] [error] ris_ktxTexture2_IsArray: This is null
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb85e0, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb8540, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x5b9537fb8540, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x5b9537fb8540, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x5b9537fb8540, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x5b9537fb8540, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x5b9537fb8540, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [error] ris_ktxTexture2_GetNumFaces: This is null
+[2026-12-12 12:54:27.303] [global_logger] [error] ris_ktxTexture2_IsCubemap: This is null
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb8650, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb8650, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [error] ris_ktxTexture2_GetTransferFunction_e: This is null
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537fb8650, srcSize=64
+[2026-12-12 12:54:27.303] [global_logger] [debug] ris_ktxTexture2_CompressAstcEx: quality=0, blockDimension=4, inputSwizzle="RGBA", verbose=0
+[2026-12-12 12:54:27.377] [global_logger] [error] ris_ktxTexture2_DecodeAstc: This is null
+[2026-12-12 12:54:27.377] [global_logger] [error] ris_ktxGetFormatInfo: vkFormat is VK_FORMAT_UNDEFINED
+[2026-12-12 12:54:27.377] [global_logger] [error] ris_ktxGetFormatInfo: outInfo is null
+[2026-12-12 12:54:27.377] [global_logger] [error] ris_ktxTexture2_GLUpload: This, pTexture or pTarget is null
+[2026-12-12 12:54:27.406] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b953804c950, srcSize=1530168
+[2026-12-12 12:54:27.408] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=128, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:54:34.858] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b95380a9fb0, srcSize=1530168
+[2026-12-12 12:54:34.858] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=1, quality=0, compression=0, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:54:36.117] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b95380a9fb0, srcSize=1530168
+[2026-12-12 12:54:36.117] [global_logger] [debug] ris_ktxTexture2_CompressAstcEx: quality=0, blockDimension=0, inputSwizzle="RGBA", verbose=0
+[2026-12-12 12:54:36.230] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537f9df80, srcSize=256
+[2026-12-12 12:54:36.235] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b95380a9fb0, srcSize=1530168
+[2026-12-12 12:54:36.261] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5b953804c950, srcSize=381924
+[2026-12-12 12:54:36.284] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x5b9537f58880, srcSize=94864
+[2026-12-12 12:54:36.287] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b95381073a0, srcSize=1530168
+[2026-12-12 12:54:36.315] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5b95380a9d40, srcSize=381924
+[2026-12-12 12:54:36.344] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x5b9537fba5f0, srcSize=94864
+[2026-12-12 12:54:36.344] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=0, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:54:46.914] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9538624b60, srcSize=1530168
+[2026-12-12 12:54:46.914] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=0, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:54:52.704] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9538624b60, srcSize=1530168
+[2026-12-12 12:54:52.704] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=1, quality=0, compression=0, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:54:53.976] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9538624b60, srcSize=1530168
+[2026-12-12 12:54:53.976] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=255, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxVulkanDeviceInfo_CreateEx: physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxVulkanDeviceInfo_Create: physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxVulkanDeviceInfo_ConstructEx: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxVulkanDeviceInfo_ConstructEx: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxVulkanDeviceInfo_Construct: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxVulkanDeviceInfo_Construct: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxLoadWGPU: getProcAddress is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxLoadWGPU: wgpuDeviceCreateTexture or wgpuQueueWriteTexture not found
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxTexture2_WGPUUpload: call ris_ktxLoadWGPU first
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxTexture2_WGPUUpload: vkFormat 23 has no WebGPU format
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxTexture2_WGPUUpload: size 6x6 is not a multiple of the 4x4 block size
+[2026-12-12 12:54:58.862] [global_logger] [error] ris_ktxTexture2_WGPUUpload: texture is supercompressed
+[2026-12-12 12:54:58.862] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5b9537f4c360, srcSize=256
+[2026-12-12 12:54:58.862] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x5b9537f4c360, srcSize=256
+[2026-12-12 12:54:58.862] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x5b9537f4c360, srcSize=256
+[2026-12-12 12:54:58.862] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x5b9537f4c360, srcSize=256
+[2026-12-12 12:54:58.862] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x5b9537f4c360, srcSize=256
+[2026-12-12 12:54:58.863] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x5b9537f4c360, srcSize=256
+[2026-12-12 12:54:58.863] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5b9538047cc0, srcSize=64
+[2026-12-12 12:54:58.863] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=1, src=0x5b9538047cc0, srcSize=64
+[2026-12-12 12:54:58.863] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=2, src=0x5b9538047cc0, srcSize=64
+[2026-12-12 12:54:58.863] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=3, src=0x5b9538047cc0, srcSize=64
+[2026-12-12 12:54:58.863] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=4, src=0x5b9538047cc0, srcSize=64
+[2026-12-12 12:54:58.863] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=5, src=0x5b9538047cc0, srcSize=64
+[2026-12-12 12:54:58.863] [global_logger] [error] ris_ktxTexture2_WGPUUpload: cube arrays are not supported
+[2026-12-12 13:04:10.608] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd4f98a0, srcSize=64
+[2026-12-12 13:04:10.608] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd4f98a0, srcSize=64
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetDepth: This is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetNumDimensions: This is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_IsCompressed: This is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetGenerateMipmaps: This is null
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd4f9f70, srcSize=64
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetPrimaries_e: This is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetPremultipliedAlpha: This is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetNumComponents: This is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetComponentInfo: This is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetDfd: This is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetDfdSize: This is null
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd524c70, srcSize=256
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd4f9f70, srcSize=64
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_AddKVPair: This or key is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_AddKVPair: This or key is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_AddKVPairString: This, key or value is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_AddKVPairString: This, key or value is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_DeleteKVPair: This or key is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_DeleteKVPair: This or key is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetKVPairCount: This is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetKVPair: This is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetKVData: This is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetKVDataLen: This is null
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetOrientation: This is null
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd525380, srcSize=256
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5795fd4f88a0, srcSize=64
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x5795fd525320, srcSize=16
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=3, layer=0, faceSlice=0, src=0x5795fd525320, srcSize=4
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetLevelSize: This is null or level is out of range
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd525380, srcSize=256
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x5795fd525380, srcSize=256
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x5795fd525380, srcSize=256
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x5795fd525380, srcSize=256
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x5795fd525380, srcSize=256
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x5795fd525380, srcSize=256
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5795fd4f88a0, srcSize=64
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=1, src=0x5795fd4f88a0, srcSize=64
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=2, src=0x5795fd4f88a0, srcSize=64
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=3, src=0x5795fd4f88a0, srcSize=64
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=4, src=0x5795fd4f88a0, srcSize=64
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=5, src=0x5795fd4f88a0, srcSize=64
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_GetLevelSize: This is null or level is out of range
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd4f9f70, srcSize=64
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_CreateFromMemory: bytes or newTex is null, or size is 0
+[2026-12-12 13:04:10.835] [global_logger] [error] ris_ktxTexture2_WriteToMemory: This, bytes or size is null
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd4f9f70, srcSize=64
+[2026-12-12 13:04:10.835] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd4f88a0, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd4f9f70, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd4f88a0, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=1, faceSlice=0, src=0x5795fd4f88a0, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=2, faceSlice=0, src=0x5795fd4f88a0, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [error] ris_ktxTexture2_GetNumLayers: This is null
+[2026-12-12 13:04:10.842] [global_logger] [error] ris_ktxTexture2_IsArray: This is null
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd4fa0d0, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd4fa140, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x5795fd4fa140, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x5795fd4fa140, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x5795fd4fa140, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x5795fd4fa140, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x5795fd4fa140, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [error] ris_ktxTexture2_GetNumFaces: This is null
+[2026-12-[2026-12-12 13:04:12.926] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edc98a0, srcSize=64
+[2026-12-12 13:04:12.926] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edc98a0, srcSize=64
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetDepth: This is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetNumDimensions: This is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_IsCompressed: This is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetGenerateMipmaps: This is null
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edc9f70, srcSize=64
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetPrimaries_e: This is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetPremultipliedAlpha: This is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetNumComponents: This is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetComponentInfo: This is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetDfd: This is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetDfdSize: This is null
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edf4c70, srcSize=256
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edc9f70, srcSize=64
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_AddKVPair: This or key is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_AddKVPair: This or key is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_AddKVPairString: This, key or value is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_AddKVPairString: This, key or value is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_DeleteKVPair: This or key is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_DeleteKVPair: This or key is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetKVPairCount: This is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetKVPair: This is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetKVData: This is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetKVDataLen: This is null
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetOrientation: This is null
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edf5380, srcSize=256
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x64286edc88a0, srcSize=64
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x64286edf5320, srcSize=16
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=3, layer=0, faceSlice=0, src=0x64286edf5320, srcSize=4
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetLevelSize: This is null or level is out of range
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edf5380, srcSize=256
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x64286edf5380, srcSize=256
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x64286edf5380, srcSize=256
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x64286edf5380, srcSize=256
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x64286edf5380, srcSize=256
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x64286edf5380, srcSize=256
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x64286edc88a0, srcSize=64
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=1, src=0x64286edc88a0, srcSize=64
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=2, src=0x64286edc88a0, srcSize=64
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=3, src=0x64286edc88a0, srcSize=64
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=4, src=0x64286edc88a0, srcSize=64
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=5, src=0x64286edc88a0, srcSize=64
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_GetLevelSize: This is null or level is out of range
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edc9f70, srcSize=64
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_CreateFromMemory: bytes or newTex is null, or size is 0
+[2026-12-12 13:04:13.019] [global_logger] [error] ris_ktxTexture2_WriteToMemory: This, bytes or size is null
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edc9f70, srcSize=64
+[2026-12-12 13:04:13.019] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edc88a0, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edc9f70, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edc88a0, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=1, faceSlice=0, src=0x64286edc88a0, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=2, faceSlice=0, src=0x64286edc88a0, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [error] ris_ktxTexture2_GetNumLayers: This is null
+[2026-12-12 13:04:13.023] [global_logger] [error] ris_ktxTexture2_IsArray: This is null
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edca0d0, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edca140, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x64286edca140, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x64286edca140, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x64286edca140, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x64286edca140, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x64286edca140, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [error] ris_ktxTexture2_GetNumFaces: This is null
+[2026-12-12 13:04:13.023] [global_logger] [error] ris_ktxTexture2_IsCubemap: This is null
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edc9f70, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edc9f70, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [error] ris_ktxTexture2_GetTransferFunction_e: This is null
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edc9f70, srcSize=64
+[2026-12-12 13:04:13.023] [global_logger] [debug] ris_ktxTexture2_CompressAstcEx: quality=0, blockDimension=4, inputSwizzle="RGBA", verbose=0
+[2026-12-12 13:04:13.060] [global_logger] [error] ris_ktxTexture2_DecodeAstc: This is null
+[2026-12-12 13:04:13.060] [global_logger] [error] ris_ktxGetFormatInfo: vkFormat is VK_FORMAT_UNDEFINED
+[2026-12-12 13:04:13.060] [global_logger] [error] ris_ktxGetFormatInfo: outInfo is null
+[2026-12-12 13:04:13.060] [global_logger] [error] ris_ktxTexture2_GLUpload: This, pTexture or pTarget is null
+[2026-12-12 13:04:13.075] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286ee5e570, srcSize=1530168
+[2026-12-12 13:04:13.075] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=128, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:04:28.006] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286ee5e470, srcSize=1530168
+[2026-12-12 13:04:28.007] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=1, quality=0, compression=0, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:04:32.592] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286ee5e470, srcSize=1530168
+[2026-12-12 13:04:32.592] [global_logger] [debug] ris_ktxTexture2_CompressAstcEx: quality=0, blockDimension=0, inputSwizzle="RGBA", verbose=0
+[2026-12-12 13:04:32.894] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286ee44e50, srcSize=256
+[2026-12-12 13:04:32.909] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286ee5e470, srcSize=1530168
+[2026-12-12 13:04:32.998] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x64286ed6a4a0, srcSize=381924
+[2026-12-12 13:04:33.079] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x64286f391da0, srcSize=94864
+[2026-12-12 13:04:33.087] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286ee5e470, srcSize=1530168
+[2026-12-12 13:04:33.185] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x6428700dd830, srcSize=381924
+[2026-12-12 13:04:33.270] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x64286edcc0e0, srcSize=94864
+[2026-12-12 13:04:33.270] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=0, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:05:00.015] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286f1bd270, srcSize=1530168
+[2026-12-12 13:05:00.015] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=0, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:05:12.706] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286f1bd270, srcSize=1530168
+[2026-12-12 13:05:12.706] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=1, quality=0, compression=0, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:05:15.675] [global_logger] [debug] ris_12 13:04:10.842] [global_logger] [error] ris_ktxTexture2_IsCubemap: This is null
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd4f9f70, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd4f9f70, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [error] ris_ktxTexture2_GetTransferFunction_e: This is null
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd4f9f70, srcSize=64
+[2026-12-12 13:04:10.842] [global_logger] [debug] ris_ktxTexture2_CompressAstcEx: quality=0, blockDimension=4, inputSwizzle="RGBA", verbose=0
+[2026-12-12 13:04:10.912] [global_logger] [error] ris_ktxTexture2_DecodeAstc: This is null
+[2026-12-12 13:04:10.912] [global_logger] [error] ris_ktxGetFormatInfo: vkFormat is VK_FORMAT_UNDEFINED
+[2026-12-12 13:04:10.912] [global_logger] [error] ris_ktxGetFormatInfo: outInfo is null
+[2026-12-12 13:04:10.912] [global_logger] [error] ris_ktxTexture2_GLUpload: This, pTexture or pTarget is null
+[2026-12-12 13:04:10.940] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd58e570, srcSize=1530168
+[2026-12-12 13:04:10.941] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=128, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:04:25.922] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd58e470, srcSize=1530168
+[2026-12-12 13:04:25.922] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=1, quality=0, compression=0, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:04:31.103] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd58e470, srcSize=1530168
+[2026-12-12 13:04:31.104] [global_logger] [debug] ris_ktxTexture2_CompressAstcEx: quality=0, blockDimension=0, inputSwizzle="RGBA", verbose=0
+[2026-12-12 13:04:31.462] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd574e50, srcSize=256
+[2026-12-12 13:04:31.475] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd58e470, srcSize=1530168
+[2026-12-12 13:04:31.548] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5795fd49a4a0, srcSize=381924
+[2026-12-12 13:04:31.610] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x5795fdac1da0, srcSize=94864
+[2026-12-12 13:04:31.615] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd58e470, srcSize=1530168
+[2026-12-12 13:04:31.679] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5795fe80d830, srcSize=381924
+[2026-12-12 13:04:31.739] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x5795fd4fc0e0, srcSize=94864
+[2026-12-12 13:04:31.739] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=0, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:04:59.854] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd8ed270, srcSize=1530168
+[2026-12-12 13:04:59.854] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=0, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:05:13.023] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd8ed270, srcSize=1530168
+[2026-12-12 13:05:13.023] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=1, quality=0, compression=0, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:05:16.134] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286f1bd270, srcSize=1530168
+[2026-12-12 13:05:15.675] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=255, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxVulkanDeviceInfo_CreateEx: physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxVulkanDeviceInfo_Create: physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxVulkanDeviceInfo_ConstructEx: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxVulkanDeviceInfo_ConstructEx: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxVulkanDeviceInfo_Construct: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxVulkanDeviceInfo_Construct: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxLoadWGPU: getProcAddress is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxLoadWGPU: wgpuDeviceCreateTexture or wgpuQueueWriteTexture not found
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxTexture2_WGPUUpload: call ris_ktxLoadWGPU first
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 13:05:25.837] [global_logger] [error] ris_ktxTexture2_WGPUUpload: vkFormat 23 has no WebGPU format
+[2026-12-12 13:05:25.838] [global_logger] [error] ris_ktxTexture2_WGPUUpload: size 6x6 is not a multiple of the 4x4 block size
+[2026-12-12 13:05:25.838] [global_logger] [error] ris_ktxTexture2_WGPUUpload: texture is supercompressed
+[2026-12-12 13:05:25.838] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x64286edf7160, srcSize=256
+[2026-12-12 13:05:25.838] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x64286edf7160, srcSize=256
+[2026-12-12 13:05:25.838] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x64286edf7160, srcSize=256
+[2026-12-12 13:05:25.838] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x64286edf7160, srcSize=256
+[2026-12-12 13:05:25.838] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x64286edf7160, srcSize=256
+[2026-12-12 13:05:25.838] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x64286edf7160, srcSize=256
+[2026-12-12 13:05:25.838] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x64286ee44230, srcSize=64
+[2026-12-12 13:05:25.838] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=1, src=0x64286ee44230, srcSize=64
+[2026-12-12 13:05:25.838] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=2, src=0x64286ee44230, srcSize=64
+[2026-12-12 13:05:25.838] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=3, src=0x64286ee44230, srcSize=64
+[2026-12-12 13:05:25.838] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=4, src=0x64286ee44230, srcSize=64
+[2026-12-12 13:05:25.838] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=5, src=0x64286ee44230, srcSize=64
+[2026-12-12 13:05:25.838] [global_logger] [error] ris_ktxTexture2_WGPUUpload: cube arrays are not supported
+ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd8ed270, srcSize=1530168
+[2026-12-12 13:05:16.134] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=255, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxVulkanDeviceInfo_CreateEx: physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxVulkanDeviceInfo_Create: physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxVulkanDeviceInfo_ConstructEx: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxVulkanDeviceInfo_ConstructEx: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxVulkanDeviceInfo_Construct: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxVulkanDeviceInfo_Construct: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxLoadWGPU: getProcAddress is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxLoadWGPU: wgpuDeviceCreateTexture or wgpuQueueWriteTexture not found
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxTexture2_WGPUUpload: call ris_ktxLoadWGPU first
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxTexture2_WGPUUpload: vkFormat 23 has no WebGPU format
+[2026-12-12 13:05:26.571] [global_logger] [error] ris_ktxTexture2_WGPUUpload: size 6x6 is not a multiple of the 4x4 block size
+[2026-12-12 13:05:26.572] [global_logger] [error] ris_ktxTexture2_WGPUUpload: texture is supercompressed
+[2026-12-12 13:05:26.572] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x5795fd527160, srcSize=256
+[2026-12-12 13:05:26.572] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x5795fd527160, srcSize=256
+[2026-12-12 13:05:26.572] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x5795fd527160, srcSize=256
+[2026-12-12 13:05:26.572] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x5795fd527160, srcSize=256
+[2026-12-12 13:05:26.572] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x5795fd527160, srcSize=256
+[2026-12-12 13:05:26.572] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x5795fd527160, srcSize=256
+[2026-12-12 13:05:26.572] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x5795fd574230, srcSize=64
+[2026-12-12 13:05:26.572] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=1, src=0x5795fd574230, srcSize=64
+[2026-12-12 13:05:26.572] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=2, src=0x5795fd574230, srcSize=64
+[2026-12-12 13:05:26.572] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=3, src=0x5795fd574230, srcSize=64
+[2026-12-12 13:05:26.572] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=4, src=0x5795fd574230, srcSize=64
+[2026-12-12 13:05:26.572] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=5, src=0x5795fd574230, srcSize=64
+[2026-12-12 13:05:26.572] [global_logger] [error] ris_ktxTexture2_WGPUUpload: cube arrays are not supported
+[2026-12-12 13:11:52.399] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x61515539d8a0, srcSize=64
+[2026-12-12 13:11:52.399] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x61515539d8a0, srcSize=64
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetDepth: This is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetNumDimensions: This is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_IsCompressed: This is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetGenerateMipmaps: This is null
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x61515539df70, srcSize=64
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetPrimaries_e: This is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetPremultipliedAlpha: This is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetNumComponents: This is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetComponentInfo: This is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetDfd: This is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetDfdSize: This is null
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6151553c8c70, srcSize=256
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x61515539df70, srcSize=64
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_AddKVPair: This or key is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_AddKVPair: This or key is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_AddKVPairString: This, key or value is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_AddKVPairString: This, key or value is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_DeleteKVPair: This or key is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_DeleteKVPair: This or key is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_FindValue: This, key, pValueLen or pValue is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetKVPairCount: This is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetKVPair: This is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetKVData: This is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetKVDataLen: This is null
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetOrientation: This is null
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6151553c9380, srcSize=256
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x61515539c8a0, srcSize=64
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x6151553c9320, srcSize=16
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=3, layer=0, faceSlice=0, src=0x6151553c9320, srcSize=4
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetLevelSize: This is null or level is out of range
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6151553c9380, srcSize=256
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x6151553c9380, srcSize=256
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x6151553c9380, srcSize=256
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x6151553c9380, srcSize=256
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x6151553c9380, srcSize=256
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x6151553c9380, srcSize=256
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x61515539c8a0, srcSize=64
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=1, src=0x61515539c8a0, srcSize=64
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=2, src=0x61515539c8a0, srcSize=64
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=3, src=0x61515539c8a0, srcSize=64
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=4, src=0x61515539c8a0, srcSize=64
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=5, src=0x61515539c8a0, srcSize=64
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_GetLevelSize: This is null or level is out of range
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x61515539df70, srcSize=64
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_CreateFromMemory: bytes or newTex is null, or size is 0
+[2026-12-12 13:11:52.481] [global_logger] [error] ris_ktxTexture2_WriteToMemory: This, bytes or size is null
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x61515539df70, srcSize=64
+[2026-12-12 13:11:52.481] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x61515539c8a0, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x61515539df70, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x61515539c8a0, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=1, faceSlice=0, src=0x61515539c8a0, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=2, faceSlice=0, src=0x61515539c8a0, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [error] ris_ktxTexture2_GetNumLayers: This is null
+[2026-12-12 13:11:52.484] [global_logger] [error] ris_ktxTexture2_IsArray: This is null
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x61515539e0d0, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x61515539e140, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x61515539e140, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x61515539e140, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x61515539e140, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x61515539e140, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x61515539e140, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [error] ris_ktxTexture2_GetNumFaces: This is null
+[2026-12-12 13:11:52.484] [global_logger] [error] ris_ktxTexture2_IsCubemap: This is null
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x61515539df70, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x61515539df70, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [error] ris_ktxTexture2_GetTransferFunction_e: This is null
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x61515539df70, srcSize=64
+[2026-12-12 13:11:52.484] [global_logger] [debug] ris_ktxTexture2_CompressAstcEx: quality=0, blockDimension=4, inputSwizzle="RGBA", verbose=0
+[2026-12-12 13:11:52.517] [global_logger] [error] ris_ktxTexture2_DecodeAstc: This is null
+[2026-12-12 13:11:52.517] [global_logger] [error] ris_ktxGetFormatInfo: vkFormat is VK_FORMAT_UNDEFINED
+[2026-12-12 13:11:52.517] [global_logger] [error] ris_ktxGetFormatInfo: outInfo is null
+[2026-12-12 13:11:52.517] [global_logger] [error] ris_ktxTexture2_GLUpload: This, pTexture or pTarget is null
+[2026-12-12 13:11:52.530] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x615155432570, srcSize=1530168
+[2026-12-12 13:11:52.531] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=128, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:11:58.464] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x615155432470, srcSize=1530168
+[2026-12-12 13:11:58.464] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=1, quality=0, compression=0, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:11:59.747] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x615155432470, srcSize=1530168
+[2026-12-12 13:11:59.747] [global_logger] [debug] ris_ktxTexture2_CompressAstcEx: quality=0, blockDimension=0, inputSwizzle="RGBA", verbose=0
+[2026-12-12 13:11:59.853] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x615155418e50, srcSize=256
+[2026-12-12 13:11:59.857] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x615155432470, srcSize=1530168
+[2026-12-12 13:11:59.882] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x61515533e4a0, srcSize=381924
+[2026-12-12 13:11:59.903] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x615155965da0, srcSize=94864
+[2026-12-12 13:11:59.906] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x615155432470, srcSize=1530168
+[2026-12-12 13:11:59.934] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x6151566b1830, srcSize=381924
+[2026-12-12 13:11:59.960] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=2, layer=0, faceSlice=0, src=0x6151553a00e0, srcSize=94864
+[2026-12-12 13:11:59.960] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=0, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:12:10.207] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x615155791270, srcSize=1530168
+[2026-12-12 13:12:10.207] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=0, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:12:15.795] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x615155791270, srcSize=1530168
+[2026-12-12 13:12:15.795] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=1, quality=0, compression=0, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:12:17.096] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x615155791270, srcSize=1530168
+[2026-12-12 13:12:17.096] [global_logger] [debug] ris_ktxTexture2_CompressBasisEx: uastc=0, quality=255, compression=2, uastcRDO=0, uastcRDOQualityScalar=0, inputSwizzle="", verbose=0
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxVulkanDeviceInfo_CreateEx: physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxVulkanDeviceInfo_Create: physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxVulkanDeviceInfo_ConstructEx: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxVulkanDeviceInfo_ConstructEx: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxVulkanDeviceInfo_Construct: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxVulkanDeviceInfo_Construct: This, physicalDevice, device, queue or cmdPool is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxTexture2_VkUpload: This, vdi or vkTexture is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxTexture2_VkUploadEx: This, vdi or vkTexture is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxLoadWGPU: getProcAddress is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxLoadWGPU: wgpuDeviceCreateTexture or wgpuQueueWriteTexture not found
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxTexture2_WGPUUpload: call ris_ktxLoadWGPU first
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxTexture2_WGPUUpload: This, device, queue or pTexture is null
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxTexture2_WGPUUpload: vkFormat 23 has no WebGPU format
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxTexture2_WGPUUpload: size 6x6 is not a multiple of the 4x4 block size
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxTexture2_WGPUUpload: texture is supercompressed
+[2026-12-12 13:12:21.867] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=0, src=0x6151553cb160, srcSize=256
+[2026-12-12 13:12:21.867] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=1, src=0x6151553cb160, srcSize=256
+[2026-12-12 13:12:21.867] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=2, src=0x6151553cb160, srcSize=256
+[2026-12-12 13:12:21.867] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=3, src=0x6151553cb160, srcSize=256
+[2026-12-12 13:12:21.867] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=4, src=0x6151553cb160, srcSize=256
+[2026-12-12 13:12:21.867] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=0, layer=0, faceSlice=5, src=0x6151553cb160, srcSize=256
+[2026-12-12 13:12:21.867] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=0, src=0x615155418230, srcSize=64
+[2026-12-12 13:12:21.867] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=1, src=0x615155418230, srcSize=64
+[2026-12-12 13:12:21.867] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=2, src=0x615155418230, srcSize=64
+[2026-12-12 13:12:21.867] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=3, src=0x615155418230, srcSize=64
+[2026-12-12 13:12:21.867] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=4, src=0x615155418230, srcSize=64
+[2026-12-12 13:12:21.867] [global_logger] [debug] ris_ktxTexture2_SetImageFromMemory: level=1, layer=0, faceSlice=5, src=0x615155418230, srcSize=64
+[2026-12-12 13:12:21.867] [global_logger] [error] ris_ktxTexture2_WGPUUpload: cube arrays are not supported

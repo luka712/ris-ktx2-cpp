@@ -283,6 +283,51 @@ TEST_CASE("ktx ai - GetFormatInfo reports block layouts",
     REQUIRE(info.blockHeight == 5);
     REQUIRE(info.bytesPerBlock == 16);
 
+    REQUIRE(ris_ktxGetFormatInfo(VK_FORMAT_R8_UNORM, &info) == KTX_SUCCESS);
+    REQUIRE(info.blockWidth == 1);
+    REQUIRE(info.blockHeight == 1);
+    REQUIRE(info.bytesPerBlock == 1);
+
+    REQUIRE(ris_ktxGetFormatInfo(VK_FORMAT_R8G8_UNORM, &info) == KTX_SUCCESS);
+    REQUIRE(info.blockWidth == 1);
+    REQUIRE(info.blockHeight == 1);
+    REQUIRE(info.bytesPerBlock == 2);
+
+    REQUIRE(ris_ktxGetFormatInfo(VK_FORMAT_BC4_UNORM_BLOCK, &info) == KTX_SUCCESS);
+    REQUIRE(info.blockWidth == 4);
+    REQUIRE(info.blockHeight == 4);
+    REQUIRE(info.bytesPerBlock == 8);
+
+    REQUIRE(ris_ktxGetFormatInfo(VK_FORMAT_BC5_UNORM_BLOCK, &info) == KTX_SUCCESS);
+    REQUIRE(info.blockWidth == 4);
+    REQUIRE(info.blockHeight == 4);
+    REQUIRE(info.bytesPerBlock == 16);
+
+    REQUIRE(ris_ktxGetFormatInfo(VK_FORMAT_EAC_R11_UNORM_BLOCK, &info) == KTX_SUCCESS);
+    REQUIRE(info.blockWidth == 4);
+    REQUIRE(info.blockHeight == 4);
+    REQUIRE(info.bytesPerBlock == 8);
+
+    REQUIRE(ris_ktxGetFormatInfo(VK_FORMAT_EAC_R11G11_UNORM_BLOCK, &info) == KTX_SUCCESS);
+    REQUIRE(info.blockWidth == 4);
+    REQUIRE(info.blockHeight == 4);
+    REQUIRE(info.bytesPerBlock == 16);
+
+    REQUIRE(ris_ktxGetFormatInfo(VK_FORMAT_R4G4B4A4_UNORM_PACK16, &info) == KTX_SUCCESS);
+    REQUIRE(info.blockWidth == 1);
+    REQUIRE(info.blockHeight == 1);
+    REQUIRE(info.bytesPerBlock == 2);
+
+    REQUIRE(ris_ktxGetFormatInfo(VK_FORMAT_R5G6B5_UNORM_PACK16, &info) == KTX_SUCCESS);
+    REQUIRE(info.blockWidth == 1);
+    REQUIRE(info.blockHeight == 1);
+    REQUIRE(info.bytesPerBlock == 2);
+
+    REQUIRE(ris_ktxGetFormatInfo(VK_FORMAT_R5G5B5A1_UNORM_PACK16, &info) == KTX_SUCCESS);
+    REQUIRE(info.blockWidth == 1);
+    REQUIRE(info.blockHeight == 1);
+    REQUIRE(info.bytesPerBlock == 2);
+
     REQUIRE(ris_ktxGetFormatInfo(VK_FORMAT_UNDEFINED, &info) != KTX_SUCCESS);
     REQUIRE(ris_ktxGetFormatInfo(VK_FORMAT_R8G8B8A8_UNORM, nullptr) == KTX_INVALID_VALUE);
 }
@@ -306,4 +351,185 @@ TEST_CASE("ktx ai - ErrorString returns a message",
     const char* message = ris_ktxErrorString(KTX_INVALID_VALUE);
     REQUIRE(message != nullptr);
     REQUIRE(std::strlen(message) > 0);
+}
+
+// ---------------------------------------------------------------------------
+// DFD Setters (SetTransferFunction / SetOETF / SetPrimaries)
+// ---------------------------------------------------------------------------
+
+TEST_CASE("ktx ai - DFD setters round-trip transfer function, OETF, and primaries",
+          "[ris_ktxTexture2_SetTransferFunction][ris_ktxTexture2_SetOETF][ris_ktxTexture2_SetPrimaries]")
+{
+    REQUIRE(ris_ktxTexture2_SetTransferFunction(nullptr, KHR_DF_TRANSFER_LINEAR) == KTX_INVALID_VALUE);
+    REQUIRE(ris_ktxTexture2_SetOETF(nullptr, KHR_DF_TRANSFER_SRGB) == KTX_INVALID_VALUE);
+    REQUIRE(ris_ktxTexture2_SetPrimaries(nullptr, KHR_DF_PRIMARIES_BT709) == KTX_INVALID_VALUE);
+
+    ris_ktxTextureCreateInfo createInfo = ris_ktxTextureCreateInfo_InitDefaults();
+    createInfo.vkFormat = VK_FORMAT_R8G8B8A8_UNORM;
+    createInfo.baseWidth = 4;
+    createInfo.baseHeight = 4;
+
+    ktxTexture2* texture = nullptr;
+    REQUIRE(ris_ktxTexture2_Create(&createInfo, KTX_TEXTURE_CREATE_ALLOC_STORAGE, &texture) == KTX_SUCCESS);
+    REQUIRE(texture != nullptr);
+
+    // libktx forbids setting SRGB transfer on a non-SRGB VkFormat
+    REQUIRE(ris_ktxTexture2_SetTransferFunction(texture, KHR_DF_TRANSFER_SRGB) == KTX_INVALID_OPERATION);
+
+    REQUIRE(ris_ktxTexture2_SetTransferFunction(texture, KHR_DF_TRANSFER_ITU) == KTX_SUCCESS);
+    REQUIRE(ris_ktxTexture2_GetTransferFunction_e(texture) == KHR_DF_TRANSFER_ITU);
+
+    REQUIRE(ris_ktxTexture2_SetOETF(texture, KHR_DF_TRANSFER_LINEAR) == KTX_SUCCESS);
+    REQUIRE(ris_ktxTexture2_GetTransferFunction_e(texture) == KHR_DF_TRANSFER_LINEAR);
+
+    REQUIRE(ris_ktxTexture2_SetPrimaries(texture, KHR_DF_PRIMARIES_DISPLAYP3) == KTX_SUCCESS);
+    REQUIRE(ris_ktxTexture2_GetPrimaries_e(texture) == KHR_DF_PRIMARIES_DISPLAYP3);
+
+    REQUIRE(ris_ktxTexture2_SetPrimaries(texture, KHR_DF_PRIMARIES_BT2020) == KTX_SUCCESS);
+    REQUIRE(ris_ktxTexture2_GetPrimaries_e(texture) == KHR_DF_PRIMARIES_BT2020);
+
+    ris_ktxTexture2_Destroy(texture);
+}
+
+// ---------------------------------------------------------------------------
+// Extended AstcParams (perceptual) and BasisParams fields (C API)
+// ---------------------------------------------------------------------------
+
+TEST_CASE("ktx ai - AstcParams perceptual and extended BasisParams compress cleanly",
+          "[ris_ktxAstcParams][ris_ktxBasisParams]")
+{
+    ris_ktxTextureCreateInfo createInfo = ris_ktxTextureCreateInfo_InitDefaults();
+    createInfo.vkFormat = VK_FORMAT_R8G8B8A8_UNORM;
+    createInfo.baseWidth = 8;
+    createInfo.baseHeight = 8;
+
+    std::vector<uint8_t> pixels(8 * 8 * 4);
+    for (size_t i = 0; i < pixels.size(); ++i)
+        pixels[i] = static_cast<uint8_t>((i * 37) & 0xFF);
+
+    // ASTC with perceptual = 1
+    {
+        ktxTexture2* texture = nullptr;
+        REQUIRE(ris_ktxTexture2_Create(&createInfo, KTX_TEXTURE_CREATE_ALLOC_STORAGE, &texture) == KTX_SUCCESS);
+        REQUIRE(ris_ktxTexture2_SetImageFromMemory(texture, 0, 0, 0, pixels.data(), pixels.size()) == KTX_SUCCESS);
+
+        ris_ktxAstcParams astcParams = ris_ktxAstcParams_InitDefaults();
+        REQUIRE(astcParams.perceptual == 0);
+        astcParams.perceptual = 1;
+        astcParams.threadCount = 1;
+        REQUIRE(ris_ktxTexture2_CompressAstcEx(texture, &astcParams) == KTX_SUCCESS);
+        REQUIRE(ris_ktxTexture2_GetColorModel_e(texture) == KHR_DF_MODEL_ASTC);
+        ris_ktxTexture2_Destroy(texture);
+    }
+
+    // ETC1S with manual maxEndpoints, maxSelectors, RDO thresholds, noEndpointRDO, noSelectorRDO, separateRGToRGB_A, inputSwizzle
+    {
+        ktxTexture2* texture = nullptr;
+        REQUIRE(ris_ktxTexture2_Create(&createInfo, KTX_TEXTURE_CREATE_ALLOC_STORAGE, &texture) == KTX_SUCCESS);
+        REQUIRE(ris_ktxTexture2_SetImageFromMemory(texture, 0, 0, 0, pixels.data(), pixels.size()) == KTX_SUCCESS);
+
+        ris_ktxBasisParams basisParams = ris_ktxBasisParams_InitDefaults();
+        basisParams.compressionLevel = KTX_ETC1S_DEFAULT_COMPRESSION_LEVEL;
+        basisParams.maxEndpoints = 64;
+        basisParams.maxSelectors = 64;
+        basisParams.endpointRDOThreshold = 1.5f;
+        basisParams.selectorRDOThreshold = 1.75f;
+        basisParams.noEndpointRDO = 1;
+        basisParams.noSelectorRDO = 1;
+        basisParams.separateRGToRGB_A = 1;
+        basisParams.inputSwizzle[0] = 'r';
+        basisParams.inputSwizzle[1] = 'g';
+        basisParams.inputSwizzle[2] = 'b';
+        basisParams.inputSwizzle[3] = 'a';
+        basisParams.threadCount = 1;
+
+        REQUIRE(ris_ktxTexture2_CompressBasisEx(texture, &basisParams) == KTX_SUCCESS);
+        REQUIRE(ris_ktxTexture2_GetColorModel_e(texture) == KHR_DF_MODEL_ETC1S);
+        ris_ktxTexture2_Destroy(texture);
+    }
+
+    // UASTC with preSwizzle + RDO tuning fields
+    {
+        ktxTexture2* texture = nullptr;
+        REQUIRE(ris_ktxTexture2_Create(&createInfo, KTX_TEXTURE_CREATE_ALLOC_STORAGE, &texture) == KTX_SUCCESS);
+        REQUIRE(ris_ktxTexture2_SetImageFromMemory(texture, 0, 0, 0, pixels.data(), pixels.size()) == KTX_SUCCESS);
+        REQUIRE(ris_ktxTexture2_AddKVPairString(texture, "KTXswizzle", "bgra") == KTX_SUCCESS);
+
+        ris_ktxBasisParams basisParams = ris_ktxBasisParams_InitDefaults();
+        basisParams.uastc = 1;
+        basisParams.uastcFlags = KTX_PACK_UASTC_LEVEL_FASTEST;
+        basisParams.preSwizzle = 1;
+        basisParams.uastcRDO = 1;
+        basisParams.uastcRDOQualityScalar = 1.25f;
+        basisParams.uastcRDODictSize = 1024;
+        basisParams.uastcRDOMaxSmoothBlockErrorScale = 12.0f;
+        basisParams.uastcRDOMaxSmoothBlockStdDev = 20.0f;
+        basisParams.uastcRDODontFavorSimplerModes = 1;
+        basisParams.uastcRDONoMultithreading = 1;
+        basisParams.threadCount = 1;
+
+        REQUIRE(ris_ktxTexture2_CompressBasisEx(texture, &basisParams) == KTX_SUCCESS);
+        REQUIRE(ris_ktxTexture2_GetColorModel_e(texture) == KHR_DF_MODEL_UASTC);
+        ris_ktxTexture2_Destroy(texture);
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Deferred Loading (LoadImageData / LoadDeflatedImageData / GetDataSizeUncompressed)
+// ---------------------------------------------------------------------------
+
+TEST_CASE("ktx ai - deferred LoadImageData, LoadDeflatedImageData, and GetDataSizeUncompressed",
+          "[ris_ktxTexture2_LoadImageData][ris_ktxTexture2_LoadDeflatedImageData][ris_ktxTexture2_GetDataSizeUncompressed]")
+{
+    REQUIRE(ris_ktxTexture2_GetDataSizeUncompressed(nullptr) == 0);
+    REQUIRE(ris_ktxTexture2_LoadImageData(nullptr, nullptr, 0) == KTX_INVALID_VALUE);
+    REQUIRE(ris_ktxTexture2_LoadDeflatedImageData(nullptr, nullptr, 0) == KTX_INVALID_VALUE);
+
+    ris_ktxTextureCreateInfo createInfo = ris_ktxTextureCreateInfo_InitDefaults();
+    createInfo.vkFormat = VK_FORMAT_R8G8B8A8_UNORM;
+    createInfo.baseWidth = 8;
+    createInfo.baseHeight = 8;
+
+    std::vector<uint8_t> pixels(8 * 8 * 4);
+    for (size_t i = 0; i < pixels.size(); ++i)
+        pixels[i] = static_cast<uint8_t>((i * 19 + 5) & 0xFF);
+
+    ktxTexture2* src = nullptr;
+    REQUIRE(ris_ktxTexture2_Create(&createInfo, KTX_TEXTURE_CREATE_ALLOC_STORAGE, &src) == KTX_SUCCESS);
+    REQUIRE(ris_ktxTexture2_SetImageFromMemory(src, 0, 0, 0, pixels.data(), pixels.size()) == KTX_SUCCESS);
+    REQUIRE(ris_ktxTexture2_DeflateZstd(src, 3) == KTX_SUCCESS);
+
+    uint8_t* ktxBytes = nullptr;
+    size_t ktxSize = 0;
+    REQUIRE(ris_ktxTexture2_WriteToMemory(src, &ktxBytes, &ktxSize) == KTX_SUCCESS);
+    REQUIRE(ktxBytes != nullptr);
+    ris_ktxTexture2_Destroy(src);
+
+    // Load header only (KTX_TEXTURE_CREATE_NO_FLAGS), then LoadImageData into internal storage
+    ktxTexture2* deferred = nullptr;
+    REQUIRE(ris_ktxTexture2_CreateFromMemory(ktxBytes, ktxSize, KTX_TEXTURE_CREATE_NO_FLAGS, &deferred) == KTX_SUCCESS);
+    REQUIRE(deferred != nullptr);
+    REQUIRE(ris_ktxTexture2_GetWidth(deferred) == 8);
+    REQUIRE(ris_ktxTexture2_GetHeight(deferred) == 8);
+    REQUIRE(ris_ktxTexture2_GetSupercompressionScheme(deferred) == KTX_SS_ZSTD);
+    REQUIRE(ris_ktxTexture2_GetPData(deferred) == nullptr);
+    REQUIRE(ris_ktxTexture2_GetDataSizeUncompressed(deferred) == pixels.size());
+
+    REQUIRE(ris_ktxTexture2_LoadImageData(deferred, nullptr, 0) == KTX_SUCCESS);
+    REQUIRE(ris_ktxTexture2_GetPData(deferred) != nullptr);
+    REQUIRE(ris_ktxTexture2_GetDataSize(deferred) == pixels.size());
+    REQUIRE(std::memcmp(ris_ktxTexture2_GetData(deferred), pixels.data(), pixels.size()) == 0);
+    ris_ktxTexture2_Destroy(deferred);
+
+    // Load deflated data into internal storage
+    ktxTexture2* deflatedTex = nullptr;
+    REQUIRE(ris_ktxTexture2_CreateFromMemory(ktxBytes, ktxSize, KTX_TEXTURE_CREATE_NO_FLAGS, &deflatedTex) == KTX_SUCCESS);
+    REQUIRE(deflatedTex != nullptr);
+    REQUIRE(ris_ktxTexture2_GetDataSizeUncompressed(deflatedTex) == pixels.size());
+    REQUIRE(ris_ktxTexture2_LoadDeflatedImageData(deflatedTex, nullptr, 0) == KTX_SUCCESS);
+    REQUIRE(ris_ktxTexture2_GetPData(deflatedTex) != nullptr);
+    REQUIRE(ris_ktxTexture2_GetDataSize(deflatedTex) > 0);
+    ris_ktxTexture2_Destroy(deflatedTex);
+
+    ris_ktxTexture2_FreeMemory(ktxBytes);
 }

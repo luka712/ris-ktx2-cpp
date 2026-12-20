@@ -13,6 +13,7 @@ This library is designed to be consumed from C# via P/Invoke, but can be used fr
 - **Transcode** Basis Universal compressed textures to GPU-ready formats like BC7, ETC2, ASTC, etc. (`ris_ktxTexture2_TranscodeBasis`)
 - **Load from / write to memory** (`ris_ktxTexture2_CreateFromMemory`, `ris_ktxTexture2_WriteToMemory`)
 - **Compress to ASTC and decode ASTC** (`ris_ktxTexture2_CompressAstcEx`, `ris_ktxTexture2_DecodeAstc`)
+- **Convert RGBA8 textures to compact 16-bit formats** (`ris_ktxTexture2_ConvertCompact`: `R4G4B4A4`, `R5G6B5`, `R5G5B5A1`)
 - **Supercompress** with Zstandard or ZLIB (`ris_ktxTexture2_DeflateZstd`, `ris_ktxTexture2_DeflateZLIB`)
 - **Upload to OpenGL** (`ris_ktxTexture2_GLUpload`)
 - **Upload to WebGPU** (`ris_ktxTexture2_WGPUUpload`, header `ris_ktxWGPU.hpp`), without linking a WebGPU implementation: pass its `wgpuGetProcAddress` to `ris_ktxLoadWGPU`
@@ -189,7 +190,107 @@ The WebGPU example includes Dawn's `<dawn/webgpu.h>` before `ris_ktxWGPU.hpp`, s
 
 The Vulkan example loads Vulkan through SDL (`SDL_Vulkan_GetVkGetInstanceProcAddr`) and volk, so nothing links the Vulkan loader. Its shaders are precompiled SPIR-V in `examples/sdl3_vulkan/shaders.hpp` (GLSL source and the `glslang` command are in the file). It enables `VK_LAYER_KHRONOS_validation` when the layer is installed.
 
+## C++ API (namespace ris_ktx2)
+
+Since 0.2.0 the library has two layers:
+
+- **C API** (`include/ris_ktx*.hpp`, `ris_ktx*` functions): wraps libktx directly and works with libktx's `ktxTexture2*`, the same as in 0.1.0 (no ABI change).
+- **C++ API** (`include/ris-ktx2/`, `namespace ris_ktx2`): a thin layer that only calls the `ris_ktx*` C API. `ris_ktx2::Ktx2Texture` is a move-only RAII class that owns a `ktxTexture2*` and frees it with `ris_ktxTexture2_Destroy` in its destructor. Fallible methods return `ris_ktx2::KtxErrorCode`, an enum class matching libktx's `KTX_error_code` (no exceptions).
+
+| Header | Contents |
+|---|---|
+| `ris-ktx2/ris_ktx2.hpp` | Umbrella header: `Ktx2Texture.hpp`, `Logging.hpp` and all parameter/enum headers below (not Vulkan/WGPU) |
+| `ris-ktx2/Ktx2Texture.hpp` | `ris_ktx2::Ktx2Texture`, `ris_ktx2::getFormatInfo`, `ris_ktx2::loadOpenGL`, `ris_ktx2::errorString` |
+| `ris-ktx2/KtxErrorCode.hpp` | `ris_ktx2::KtxErrorCode` (SUCCESS, FILE_DATA_ERROR, ..., matches KTX_error_code) |
+| `ris-ktx2/TextureCreateInfo.hpp` | `ris_ktx2::TextureCreateInfo` (C++ create info, defaults set by constructor) |
+| `ris-ktx2/AstcEncoderMode.hpp` | `ris_ktx2::AstcEncoderMode` (matches ktx_pack_astc_encoder_mode_e: DEFAULT, LDR, HDR, MAX) |
+| `ris-ktx2/AstcParams.hpp` | `ris_ktx2::AstcParams` (C++ ASTC params, defaults set by constructor) |
+| `ris-ktx2/BasisParams.hpp` | `ris_ktx2::BasisParams` (C++ Basis Universal params, defaults set by constructor) |
+| `ris-ktx2/TextureCreateFlags.hpp` | `ris_ktx2::TextureCreateFlags` (NO_FLAGS, LOAD_IMAGE_DATA, RAW_KV_DATA, SKIP_KV_DATA, CHECK_GLTF_BASISU; combine with bitwise OR) |
+| `ris-ktx2/TextureCreateStorage.hpp` | `ris_ktx2::TextureCreateStorage` (NO_STORAGE, ALLOC_STORAGE) |
+| `ris-ktx2/TranscodeFormat.hpp` | `ris_ktx2::TranscodeFormat` (matches ktx_transcode_fmt_e, e.g. RGBA32, BC7_RGBA, ASTC_4X4_RGBA) |
+| `ris-ktx2/TranscodeFlags.hpp` | `ris_ktx2::TranscodeFlags` (NONE, PVRTC_DECODE_TO_NEXT_POW2, TRANSCODE_ALPHA_DATA_TO_OPAQUE_FORMATS, HIGH_QUALITY; combine with bitwise OR) |
+| `ris-ktx2/UastcFlags.hpp` | `ris_ktx2::UastcFlags` (LEVEL_FASTEST..LEVEL_VERY_SLOW, FAVOR_UASTC_ERROR, FAVOR_BC7_ERROR, ETC1 hints; matches ktx_pack_uastc_flag_bits_e) |
+| `ris-ktx2/SupercompressionScheme.hpp` | `ris_ktx2::SupercompressionScheme` (NONE, BASIS_LZ, ZSTD, ZLIB; matches ktxSupercmpScheme) |
+| `ris-ktx2/ColorModel.hpp` | `ris_ktx2::ColorModel` (matches khr_df_model_e, e.g. RGB_SDA, ETC1S, UASTC) |
+| `ris-ktx2/TransferFunction.hpp` | `ris_ktx2::TransferFunction` (matches khr_df_transfer_e, e.g. LINEAR, SRGB) |
+| `ris-ktx2/Primaries.hpp` | `ris_ktx2::Primaries` (matches khr_df_primaries_e, e.g. BT709, SRGB, DISPLAY_P3) |
+| `ris-ktx2/Logging.hpp` | `ris_ktx2::enableLogging`, `ris_ktx2::isLoggingEnabled` |
+| `ris-ktx2/Vulkan.hpp` | `ris_ktx2::createVulkanDeviceInfo[Ex]`, `ris_ktx2::constructVulkanDeviceInfo[Ex]`, `ris_ktx2::destructVulkanDeviceInfo`, `ris_ktx2::destroyVulkanDeviceInfo`, `ris_ktx2::vkUpload[Ex]`, `ris_ktx2::destructVulkanTexture` |
+| `ris-ktx2/WGPU.hpp` | `ris_ktx2::loadWGPU`, `ris_ktx2::getWGPUTextureFormat`, `ris_ktx2::wgpuUpload` |
+
+The C++ API creates textures from `ris_ktx2::TextureCreateInfo`, whose constructor sets the same defaults as `ris_ktxTextureCreateInfo_InitDefaults()` (vkFormat = VK_FORMAT_UNDEFINED, baseWidth/baseHeight = 0, baseDepth = 1, numDimensions = 2, numLevels/numLayers/numFaces = 1, isArray/generateMipmaps = false); it is converted to `ris_ktxTextureCreateInfo` internally. `ris_ktx2::AstcParams` does the same for `ris_ktxAstcParams` (qualityLevel = FASTEST, verbose = false, blockDimension = 4x4, inputSwizzle = "RGBA", mode = `AstcEncoderMode::DEFAULT`, normalMap = false, threadCount = 0, perceptual = false). `transcodeBasis` takes `ris_ktx2::TranscodeFormat` and `ris_ktx2::TranscodeFlags` (default `TranscodeFlags::NONE`). `ris_ktx2::BasisParams` (with `ris_ktx2::UastcFlags`) mirrors `ris_ktxBasisParams` with zero-initialized defaults matching `ris_ktxBasisParams_InitDefaults()`. `ris_ktxFormatInfo` is shared by both layers.
+
+```cpp
+#include <ris-ktx2/ris_ktx2.hpp>
+
+ris_ktx2::Ktx2Texture texture("texture.ktx2", ris_ktx2::TextureCreateFlags::LOAD_IMAGE_DATA);
+ris_ktx2::KtxErrorCode result = texture.getLastError();
+if (result == ris_ktx2::KtxErrorCode::SUCCESS && texture.needsTranscoding())
+    result = texture.transcodeBasis(ris_ktx2::TranscodeFormat::RGBA32);
+if (result != ris_ktx2::KtxErrorCode::SUCCESS)
+    std::printf("Failed: %s\n", ris_ktx2::errorString(result));
+// texture is destroyed automatically when it goes out of scope.
+```
+
+Like the C# `Ktx2Texture`, textures are created with constructors: `Ktx2Texture(const char* filePath, createFlags)`, `Ktx2Texture(const TextureCreateInfo&, TextureCreateStorage storageAllocation = TextureCreateStorage::ALLOC_STORAGE)` and `Ktx2Texture(const uint8_t* bytes, size_t size, createFlags)`. Constructors do not throw: on failure `isValid()` is `false` and `getLastError()` returns the `KtxErrorCode`. The `ktxTexture2*` is private; `ris_ktx2::wgpuUpload` and `ris_ktx2::vkUpload[Ex]` access it as friends.
+
+```cpp
+ris_ktx2::Ktx2Texture texture("texture.ktx2");
+if (!texture.isValid())
+    std::printf("Failed: %s\n", ris_ktx2::errorString(texture.getLastError()));
+
+ris_ktx2::TextureCreateInfo info; // defaults set by the constructor
+info.vkFormat = VK_FORMAT_R8G8B8A8_UNORM;
+info.baseWidth = 256;
+info.baseHeight = 256;
+ris_ktx2::Ktx2Texture created(info, ris_ktx2::TextureCreateStorage::ALLOC_STORAGE);
+```
+
+## WebAssembly (Emscripten / Embind)
+
+The C++ API can be compiled to WebAssembly as an ES module (`ris_ktx2.mjs` + `ris_ktx2.wasm`) using Emscripten and Embind for browser, Web Worker, and Node.js JavaScript/TypeScript consumers.
+
+- Vulkan is omitted (`RIS_KTX2_NO_VULKAN`); WebGPU and WebGL texture uploads are handled in JavaScript (`RIS_KTX2_NO_WGPU`).
+- Built with `-sMODULARIZE=1`, `-sEXPORT_ES6=1`, `-sEXPORT_NAME=createRisKtx2Module`, `-sALLOW_MEMORY_GROWTH=1`, `-sENVIRONMENT=web,worker`, and `-sDYNAMIC_EXECUTION=0` (CSP-friendly, no `eval` / `new Function`).
+- Uses a project-local vcpkg overlay (`vcpkg-overlays/ktx`) on `wasm32-emscripten` to build static `libktx.a` without KTX-Software's legacy JS targets.
+- Logging under `__EMSCRIPTEN__` writes to stdout/console instead of `ris_ktx2.log`.
+
+### Build WASM
+
+```bash
+source /path/to/emsdk/emsdk_env.sh
+export VCPKG_ROOT=/path/to/vcpkg
+export EMSDK=/path/to/emsdk
+
+cmake --preset wasm-release
+cmake --build --preset wasm-release
+```
+
+Outputs land in `cmake-build-wasm-release/`: `ris_ktx2.mjs`, `ris_ktx2.wasm`, and `libris_ktx2.a`. For an opt-in multi-threaded (`-pthread`) variant (`ris_ktx2_mt.mjs` + `ris_ktx2_mt.wasm`, requires cross-origin isolation with COOP/COEP headers and `SharedArrayBuffer`), use the `wasm-mt-release` preset (`-DRIS_KTX2_WASM_PTHREADS=ON` with `vcpkg-triplets/wasm32-emscripten-mt.cmake`). Pass `-DRIS_KTX2_WASM_EMIT_TSD=ON` to also emit `ris_ktx2.d.ts` (requires `tsc` installed in `$EMSDK/upstream/emscripten`).
+
+Run the Node.js smoke test:
+
+```bash
+node wasm/smoke_test.mjs cmake-build-wasm-release/ris_ktx2.mjs
+```
+
+### JavaScript / TypeScript Usage
+
+```js
+import createRisKtx2Module from "./ris_ktx2.mjs";
+
+const mod = await createRisKtx2Module();
+const tex = mod.Ktx2Texture.createFromMemory(ktx2Bytes); // Uint8Array
+if (tex.isValid() && tex.needsTranscoding()) {
+    tex.transcodeBasis(mod.TranscodeFormat.BC7_RGBA, mod.TranscodeFlags.HIGH_QUALITY.value);
+}
+const data = tex.getData(); // Uint8Array
+tex.delete();
+```
+
 ## C# P/Invoke Usage
+
 
 The API is designed to be blittable from C#. Here is a quick example:
 
@@ -250,6 +351,9 @@ public static class RisKtx2
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern int ris_ktxTexture2_DecodeAstc(IntPtr This);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
+    public static extern int ris_ktxTexture2_ConvertCompact(IntPtr This, uint vkFormat, out IntPtr newTex);
 
     [DllImport(DllName, CallingConvention = CallingConvention.Cdecl)]
     public static extern uint ris_ktxTexture2_GetNumLayers(IntPtr This);
@@ -392,6 +496,19 @@ public struct ris_ktxBasisParams
     public uint verbose;        // 0 or 1
     [MarshalAs(UnmanagedType.ByValArray, SizeConst = 4)]
     public char[] inputSwizzle;
+    public uint maxEndpoints;
+    public float endpointRDOThreshold;
+    public uint maxSelectors;
+    public float selectorRDOThreshold;
+    public uint noEndpointRDO;  // 0 or 1
+    public uint noSelectorRDO;  // 0 or 1
+    public uint separateRGToRGB_A; // 0 or 1 (deprecated no-op in libktx)
+    public uint preSwizzle;     // 0 or 1
+    public uint uastcRDODictSize;
+    public float uastcRDOMaxSmoothBlockErrorScale;
+    public float uastcRDOMaxSmoothBlockStdDev;
+    public uint uastcRDODontFavorSimplerModes; // 0 or 1
+    public uint uastcRDONoMultithreading;      // 0 or 1
 }
 
 [StructLayout(LayoutKind.Sequential)]
@@ -405,6 +522,7 @@ public struct ris_ktxAstcParams
     public uint mode;           // ktx_pack_astc_encoder_mode_e
     public uint normalMap;      // 0 or 1
     public uint threadCount;    // 0 is treated as 1
+    public uint perceptual;     // 0 or 1
 }
 
 [StructLayout(LayoutKind.Sequential)]
@@ -496,8 +614,6 @@ This project uses several open-source libraries. See [`THIRD_PARTY_NOTICES.md`](
 | Library                     | License                  | Usage                    |
 |-----------------------------|--------------------------|--------------------------|
 | Khronos KTX-Software        | Apache 2.0 (+ Ericsson ETC decoder, see notices) | Runtime (linked)         |
-| spdlog                      | MIT                      | Runtime (linked)         |
-| {fmt}                       | MIT                      | Runtime (linked via spdlog) |
 | Vulkan Headers              | Apache-2.0 OR MIT        | Compile time (headers only) |
 | Zstandard (zstd)            | BSD or GPLv2             | Runtime (linked via ktx) |
 | STB Image / STB Resize      | Public Domain / MIT      | Runtime (vendored headers) |

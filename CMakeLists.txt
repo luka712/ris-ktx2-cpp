@@ -26,12 +26,23 @@ include(CMakePackageConfigHelpers)
 # ---------------------------------------------------------------------------
 # Options
 # ---------------------------------------------------------------------------
-if(NOT DEFINED BUILD_SHARED_LIBS)
+if(EMSCRIPTEN)
+    set(BUILD_SHARED_LIBS OFF CACHE BOOL "Static library required for Emscripten" FORCE)
+elseif(NOT DEFINED BUILD_SHARED_LIBS)
     # The library is primarily consumed through P/Invoke, so default to shared.
     set(BUILD_SHARED_LIBS ON)
 endif()
 
-option(RIS_KTX2_BUILD_TESTS "Build the Catch2 test executable" ${PROJECT_IS_TOP_LEVEL})
+if(EMSCRIPTEN)
+    set(_RIS_KTX2_DEFAULT_BUILD_TESTS OFF)
+else()
+    set(_RIS_KTX2_DEFAULT_BUILD_TESTS ${PROJECT_IS_TOP_LEVEL})
+endif()
+
+option(RIS_KTX2_BUILD_TESTS "Build the Catch2 test executable" ${_RIS_KTX2_DEFAULT_BUILD_TESTS})
+option(RIS_KTX2_BUILD_WASM "Build the Embind WebAssembly ES module (wasm/embind.cpp)" ${EMSCRIPTEN})
+option(RIS_KTX2_WASM_EMIT_TSD "Generate ris_ktx2.d.ts via emcc --emit-tsd (requires tsc in emsdk)" OFF)
+option(RIS_KTX2_WASM_PTHREADS "Enable Emscripten pthreads (-pthread, SharedArrayBuffer) for ris_ktx2_mt" OFF)
 option(RIS_KTX2_INSTALL "Generate install rules" ON)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -42,8 +53,13 @@ set(CMAKE_VISIBILITY_INLINES_HIDDEN ON)
 # ---------------------------------------------------------------------------
 # Dependencies
 # ---------------------------------------------------------------------------
+if(EMSCRIPTEN)
+    # KtxConfig.cmake calls find_dependency(Threads); satisfy it for single-threaded Emscripten builds.
+    set(CMAKE_HAVE_LIBC_PTHREAD 1 CACHE INTERNAL "Emscripten single-threaded build")
+    # Emscripten does not ship clang-scan-deps for C++20 module scanning.
+    set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
+endif()
 find_package(Ktx CONFIG REQUIRED)
-find_package(spdlog CONFIG REQUIRED)
 find_package(VulkanHeaders CONFIG REQUIRED) # Vulkan types only, the loader is never linked
 
 # ---------------------------------------------------------------------------
@@ -51,13 +67,12 @@ find_package(VulkanHeaders CONFIG REQUIRED) # Vulkan types only, the loader is n
 # ---------------------------------------------------------------------------
 set(TARGET_NAME ris_ktx2)
 
-add_library(${TARGET_NAME}
-        src/ris_ktx.cpp
-        src/ris_ktx_logging.cpp
-        src/ris_stb_image.cpp
-        src/ris_ktxWGPU.cpp
-        src/ris_ktxVulkan.cpp
-)
+file(GLOB_RECURSE LIB_SRC_FILES CONFIGURE_DEPENDS src/*.cpp)
+if(EMSCRIPTEN)
+    # Vulkan is unsupported on Emscripten; WebGPU and WebGL uploads are handled in JavaScript.
+    list(FILTER LIB_SRC_FILES EXCLUDE REGEX "src/(ris_ktxVulkan|ris_ktxWGPU|cpp/Vulkan|cpp/WGPU)\.cpp$")
+endif()
+add_library(${TARGET_NAME} ${LIB_SRC_FILES})
 add_library(ris_ktx2::ris_ktx2 ALIAS ${TARGET_NAME})
 
 target_compile_features(${TARGET_NAME} PUBLIC cxx_std_20)
@@ -72,8 +87,6 @@ target_include_directories(${TARGET_NAME}
 target_link_libraries(${TARGET_NAME}
         PUBLIC
             Vulkan::Headers
-        PRIVATE
-            spdlog::spdlog
 )
 
 if(BUILD_SHARED_LIBS)
@@ -90,8 +103,16 @@ else()
     target_compile_definitions(${TARGET_NAME} PUBLIC RIS_KTX2_STATIC)
 endif()
 
+if(EMSCRIPTEN)
+    target_compile_definitions(${TARGET_NAME} PUBLIC RIS_KTX2_NO_VULKAN RIS_KTX2_NO_WGPU)
+    if(RIS_KTX2_WASM_PTHREADS)
+        target_compile_options(${TARGET_NAME} PUBLIC "-pthread")
+        target_link_options(${TARGET_NAME} INTERFACE "-pthread")
+    endif()
+endif()
+
 set_target_properties(${TARGET_NAME} PROPERTIES EXPORT_NAME ris_ktx2)
-if(NOT ANDROID) # Android packaging requires a plain libris_ktx2.so (no versioned soname)
+if(NOT ANDROID AND NOT EMSCRIPTEN) # Android packaging requires a plain libris_ktx2.so (no versioned soname)
     set_target_properties(${TARGET_NAME} PROPERTIES
             VERSION ${PROJECT_VERSION}
             SOVERSION ${PROJECT_VERSION_MAJOR})
@@ -110,13 +131,51 @@ if(RIS_KTX2_BUILD_TESTS)
     target_link_libraries(${TESTS_NAME} PRIVATE
             ${TARGET_NAME}
             KTX::ktx        # the tests call libktx directly; ris_ktx2 does not re-export it when built shared
-            spdlog::spdlog
             Catch2::Catch2
             Catch2::Catch2WithMain
     )
 
     # Tests load their input files relative to the working directory.
     file(COPY test_files DESTINATION ${CMAKE_BINARY_DIR})
+endif()
+
+# ---------------------------------------------------------------------------
+# WebAssembly (Embind ES Module)
+# ---------------------------------------------------------------------------
+if(EMSCRIPTEN AND RIS_KTX2_BUILD_WASM)
+    add_executable(ris_ktx2_wasm wasm/embind.cpp)
+    target_link_libraries(ris_ktx2_wasm PRIVATE ${TARGET_NAME})
+    if(RIS_KTX2_WASM_PTHREADS)
+        set(_RIS_KTX2_WASM_OUTPUT_NAME "ris_ktx2_mt")
+    else()
+        set(_RIS_KTX2_WASM_OUTPUT_NAME "ris_ktx2")
+    endif()
+    set_target_properties(ris_ktx2_wasm PROPERTIES
+            OUTPUT_NAME "${_RIS_KTX2_WASM_OUTPUT_NAME}"
+            SUFFIX ".mjs"
+    )
+    target_link_options(ris_ktx2_wasm PRIVATE
+            "-lembind"
+            "-sMODULARIZE=1"
+            "-sEXPORT_ES6=1"
+            "-sEXPORT_NAME=createRisKtx2Module"
+            "-sALLOW_MEMORY_GROWTH=1"
+            "-sENVIRONMENT=web,worker"
+            "-sDYNAMIC_EXECUTION=0"
+    )
+    if(RIS_KTX2_WASM_PTHREADS)
+        target_link_options(ris_ktx2_wasm PRIVATE
+                "-pthread"
+                "-sMAXIMUM_MEMORY=2GB"
+                "-sPTHREAD_POOL_SIZE=Math.min(navigator.hardwareConcurrency||4,8)"
+                "-sPTHREAD_POOL_SIZE_STRICT=0"
+        )
+    endif()
+    if(RIS_KTX2_WASM_EMIT_TSD)
+        target_link_options(ris_ktx2_wasm PRIVATE
+                "--emit-tsd=${CMAKE_CURRENT_BINARY_DIR}/${_RIS_KTX2_WASM_OUTPUT_NAME}.d.ts"
+        )
+    endif()
 endif()
 
 # ---------------------------------------------------------------------------
