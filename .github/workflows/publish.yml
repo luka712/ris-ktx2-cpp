@@ -221,8 +221,56 @@ jobs:
           path: ris_ktx2-v*.zip
           if-no-files-found: error
 
+  # WebAssembly: single-threaded (ris_ktx2) and multi-threaded (ris_ktx2_mt) ES modules with TypeScript declarations.
+  build-wasm:
+    needs: version
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 7.0.5
+
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      - name: Set up vcpkg
+        run: |
+          git clone --depth 1 https://github.com/microsoft/vcpkg "$RUNNER_TEMP/vcpkg"
+          "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
+          echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          cmake --preset wasm-release && cmake --build --preset wasm-release
+          cmake --preset wasm-mt-release && cmake --build --preset wasm-mt-release
+
+      - name: Smoke test
+        run: node wasm/smoke_test.mjs cmake-build-wasm-release/ris_ktx2.mjs
+
+      - name: Package
+        run: |
+          NAME="ris_ktx2-v${VERSION}-wasm"
+          mkdir -p "stage/${NAME}/licenses"
+          cp cmake-build-wasm-release/ris_ktx2.{mjs,wasm,d.ts,d.mts} "stage/${NAME}/"
+          cp cmake-build-wasm-mt-release/ris_ktx2_mt.{mjs,wasm,d.ts,d.mts} "stage/${NAME}/"
+          cp LICENSE THIRD_PARTY_NOTICES.md "stage/${NAME}/licenses/"
+          scripts/collect_licenses.sh cmake-build-wasm-release/vcpkg_installed/wasm32-emscripten "stage/${NAME}/licenses/third_party"
+          tar -C stage -czf "${NAME}.tar.gz" "${NAME}"
+          tar -tzf "${NAME}.tar.gz"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ris_ktx2-wasm
+          path: ris_ktx2-v*.tar.gz
+          if-no-files-found: error
+
   release:
-    needs: [version, build, build-ios, build-android]
+    needs: [version, build, build-ios, build-android, build-wasm]
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}

@@ -6,28 +6,76 @@
       "displayName": "Debug (local vcpkg)",
       "inherits": "debug",
       "binaryDir": "${sourceDir}/cmake-build-debug",
-      "environment": { "VCPKG_ROOT": "/path/to/vcpkg" }
+      "environment": {
+        "VCPKG_ROOT": "/path/to/vcpkg"
+      }
     },
     {
       "name": "release-local",
       "displayName": "Release (local vcpkg)",
       "inherits": "release",
       "binaryDir": "${sourceDir}/cmake-build-release",
-      "environment": { "VCPKG_ROOT": "/path/to/vcpkg" }
+      "environment": {
+        "VCPKG_ROOT": "/path/to/vcpkg"
+      }
     },
     {
       "name": "debug-arm64-local",
       "displayName": "Debug ARM64 (local vcpkg)",
       "inherits": "debug-arm64",
       "binaryDir": "${sourceDir}/cmake-build-debug-arm64",
-      "environment": { "VCPKG_ROOT": "/path/to/vcpkg" }
+      "environment": {
+        "VCPKG_ROOT": "/path/to/vcpkg"
+      }
     },
     {
       "name": "release-arm64-local",
       "displayName": "Release ARM64 (local vcpkg)",
       "inherits": "release-arm64",
       "binaryDir": "${sourceDir}/cmake-build-release-arm64",
-      "environment": { "VCPKG_ROOT": "/path/to/vcpkg" }
+      "environment": {
+        "VCPKG_ROOT": "/path/to/vcpkg"
+      }
+    },
+    {
+      "name": "wasm-debug-local",
+      "displayName": "Debug WASM (local vcpkg + emsdk)",
+      "inherits": "wasm-debug",
+      "binaryDir": "${sourceDir}/cmake-build-wasm-debug",
+      "environment": {
+        "VCPKG_ROOT": "/path/to/vcpkg",
+        "EMSDK": "/path/to/emsdk"
+      }
+    },
+    {
+      "name": "wasm-release-local",
+      "displayName": "Release WASM (local vcpkg + emsdk)",
+      "inherits": "wasm-release",
+      "binaryDir": "${sourceDir}/cmake-build-wasm-release",
+      "environment": {
+        "VCPKG_ROOT": "/path/to/vcpkg",
+        "EMSDK": "/path/to/emsdk"
+      }
+    },
+    {
+      "name": "wasm-mt-debug-local",
+      "displayName": "Debug WASM Pthreads (local vcpkg + emsdk)",
+      "inherits": "wasm-mt-debug",
+      "binaryDir": "${sourceDir}/cmake-build-wasm-mt-debug",
+      "environment": {
+        "VCPKG_ROOT": "/path/to/vcpkg",
+        "EMSDK": "/path/to/emsdk"
+      }
+    },
+    {
+      "name": "wasm-mt-release-local",
+      "displayName": "Release WASM Pthreads (local vcpkg + emsdk)",
+      "inherits": "wasm-mt-release",
+      "binaryDir": "${sourceDir}/cmake-build-wasm-mt-release",
+      "environment": {
+        "VCPKG_ROOT": "/path/to/vcpkg",
+        "EMSDK": "/path/to/emsdk"
+      }
     }
   ]
 }

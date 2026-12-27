@@ -43,7 +43,7 @@ KTX_error_code ris_ktxLoadWGPU(WGPUProcGetProcAddress getProcAddress);
 /**
  * @brief Get the WebGPU texture format that matches a Vulkan format.
  *
- * Mapped: R8G8B8A8, B8G8R8A8 and A8B8G8R8_PACK32 UNORM/SRGB, BC1-BC7, ETC2/EAC and the ASTC LDR (UNORM/SRGB) block formats.
+ * Mapped: R8 and R8G8 (UNORM/SNORM/UINT/SINT), R8G8B8A8, B8G8R8A8 and A8B8G8R8_PACK32 UNORM/SRGB, BC1-BC7, ETC2/EAC and the ASTC LDR (UNORM/SRGB) block formats.
  * BC1 RGB formats map to the BC1 RGBA formats, as WebGPU has no RGB-only BC1 format.
  *
  * @param vkFormat The Vulkan format, e.g. from ris_ktxTexture2_GetVkFormat().
@@ -58,11 +58,17 @@ WGPUTextureFormat ris_ktxGetWGPUTextureFormat(VkFormat vkFormat);
  *
  * The WebGPU equivalent of ris_ktxTexture2_GLUpload(). Requires ris_ktxLoadWGPU() to have been called.
  * Does not transcode: call ris_ktxTexture2_TranscodeBasis() first if ris_ktxTexture2_NeedsTranscoding()
- * returns 1. The created texture is always WGPUTextureDimension_2D.
- * A 2D texture uses depthOrArrayLayers = 1, a 2D array uses the layer count, and a cube map
- * uses depthOrArrayLayers = 6 with WGPUTextureBindingViewDimension set to Cube (face order
- * +X, -X, +Y, -Y, +Z, -Z, written at origin.z = face). Cube arrays are not supported.
- * Every mip level is written with one wgpuQueueWriteTexture call.
+ * returns 1.
+ * A 1D texture uses WGPUTextureDimension_1D with height = 1 and depthOrArrayLayers = 1.
+ * A 2D texture uses WGPUTextureDimension_2D with depthOrArrayLayers = 1, a 2D array uses the layer count,
+ * a cube map uses depthOrArrayLayers = 6 with WGPUTextureBindingViewDimension set to Cube (face order
+ * +X, -X, +Y, -Y, +Z, -Z, written at origin.z = face), and a cube array uses depthOrArrayLayers = numLayers * 6
+ * with WGPUTextureBindingViewDimension set to CubeArray (written at origin.z = layer * 6 + face).
+ * A 3D texture uses WGPUTextureDimension_3D with depthOrArrayLayers = baseDepth; each level has
+ * max(1, baseDepth >> level) depth slices, written at origin.z = slice.
+ * A 2D texture or 2D array writes each mip level with one wgpuQueueWriteTexture call; cube maps,
+ * cube arrays and 3D textures write each face or depth slice separately.
+ * WebGPU has no 1D arrays, 1D mipmaps or compressed 1D textures, so such 1D textures are rejected.
  *
  * @param This       Texture to upload. Its image data is loaded first if it is not loaded yet.
  * @param device     WebGPU device that creates the texture.
@@ -73,7 +79,7 @@ WGPUTextureFormat ris_ktxGetWGPUTextureFormat(VkFormat vkFormat);
  *         KTX_INVALID_VALUE if an argument is null,
  *         KTX_INVALID_OPERATION if ris_ktxLoadWGPU() was not called, the texture still needs transcoding,
  *         is supercompressed with Zstd/ZLIB, its size is not a multiple of the block size, or the device returned no texture,
- *         KTX_UNSUPPORTED_TEXTURE_TYPE if the format has no WebGPU equivalent or the texture is 1D or 3D,
+ *         KTX_UNSUPPORTED_TEXTURE_TYPE if the format has no WebGPU equivalent or the texture type is not supported by WebGPU,
  *         or another KTX_error_code if loading the image data fails.
  * @note AI-generated documentation.
  */
