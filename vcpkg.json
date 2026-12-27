@@ -8,7 +8,13 @@
   "dependencies": [
     {
       "name": "ktx",
-      "version>=": "4.4.2"
+      "version>=": "4.4.2",
+      "features": [
+        {
+          "name": "vulkan",
+          "platform": "!emscripten"
+        }
+      ]
     },
     "vulkan-headers"
   ],
