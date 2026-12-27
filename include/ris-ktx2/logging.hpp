@@ -1,7 +1,7 @@
 #pragma once
 
 /**
- * @file Logging.hpp
+ * @file logging.hpp
  * @brief C++ API for optional debug file logging in ris_ktx2.
  *
  * @note AI-generated documentation.
@@ -9,8 +9,7 @@
 
 #include "../macros.hpp"
 
-namespace ris_ktx2
-{
+namespace ris_ktx2 {
 
 /**
  * @brief Explicitly enable debug logging to a file.
@@ -18,10 +17,10 @@ namespace ris_ktx2
  * Logging is disabled by default. It can also be enabled automatically by setting
  * the environment variable RIS_KTX2_ENABLE_LOGGING=1 before the first texture creation call.
  *
- * @param logFilePath Path to the log file, or nullptr to use "ris_ktx2.log".
+ * @param log_file_path Path to the log file, or nullptr to use "ris_ktx2.log".
  * @note AI-generated documentation.
  */
-API_EXPORT void enableLogging(const char* logFilePath = nullptr);
+API_EXPORT void EnableLogging(const char* log_file_path = nullptr);
 
 /**
  * @brief Check whether debug logging is currently enabled.
@@ -29,7 +28,7 @@ API_EXPORT void enableLogging(const char* logFilePath = nullptr);
  * @return True if logging is enabled, false otherwise.
  * @note AI-generated documentation.
  */
-API_EXPORT bool isLoggingEnabled();
+API_EXPORT bool IsLoggingEnabled();
 
 /**
  * @brief Initialize logging from the RIS_KTX2_ENABLE_LOGGING environment variable once.
@@ -38,6 +37,6 @@ API_EXPORT bool isLoggingEnabled();
  *
  * @note AI-generated documentation.
  */
-API_EXPORT void maybeInitLoggingFromEnv();
+API_EXPORT void MaybeInitLoggingFromEnv();
 
-} // namespace ris_ktx2
+}  // namespace ris_ktx2

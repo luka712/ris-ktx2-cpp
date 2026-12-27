@@ -1,5 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 #include <ris_ktx.hpp>
+#include <cstdio>
 #include <cstring>
 #include <vector>
 #include "test_utilities.hpp"
@@ -532,4 +533,197 @@ TEST_CASE("ktx ai - deferred LoadImageData, LoadDeflatedImageData, and GetDataSi
     ris_ktxTexture2_Destroy(deflatedTex);
 
     ris_ktxTexture2_FreeMemory(ktxBytes);
+}
+
+
+// ---------------------------------------------------------------------------
+// Stream / stdio I/O (CreateFromStdioStream / CreateFromStream /
+// SetImageFromStdioStream / WriteToStdioStream / WriteToStream)
+// ---------------------------------------------------------------------------
+
+// Minimal custom ktxStream backed by a growable in-memory buffer.
+struct MemoryKtxStream
+{
+    ktxStream stream;
+    std::vector<uint8_t> bytes;
+    size_t pos;
+    int destructCount;
+};
+
+static MemoryKtxStream* memoryStreamSelf(ktxStream* str)
+{
+    return static_cast<MemoryKtxStream*>(str->data.custom_ptr.address);
+}
+
+static KTX_error_code memoryStreamRead(ktxStream* str, void* dst, const ktx_size_t count)
+{
+    MemoryKtxStream* self = memoryStreamSelf(str);
+    if (self->pos + count > self->bytes.size()) return KTX_FILE_UNEXPECTED_EOF;
+    std::memcpy(dst, self->bytes.data() + self->pos, count);
+    self->pos += count;
+    return KTX_SUCCESS;
+}
+
+static KTX_error_code memoryStreamSkip(ktxStream* str, const ktx_size_t count)
+{
+    MemoryKtxStream* self = memoryStreamSelf(str);
+    if (self->pos + count > self->bytes.size()) return KTX_FILE_UNEXPECTED_EOF;
+    self->pos += count;
+    return KTX_SUCCESS;
+}
+
+static KTX_error_code memoryStreamWrite(ktxStream* str, const void* src, const ktx_size_t size,
+                                        const ktx_size_t count)
+{
+    MemoryKtxStream* self = memoryStreamSelf(str);
+    const size_t total = size * count;
+    if (self->pos + total > self->bytes.size()) self->bytes.resize(self->pos + total);
+    std::memcpy(self->bytes.data() + self->pos, src, total);
+    self->pos += total;
+    return KTX_SUCCESS;
+}
+
+static KTX_error_code memoryStreamGetPos(ktxStream* str, ktx_off_t* const offset)
+{
+    *offset = static_cast<ktx_off_t>(memoryStreamSelf(str)->pos);
+    return KTX_SUCCESS;
+}
+
+static KTX_error_code memoryStreamSetPos(ktxStream* str, const ktx_off_t offset)
+{
+    MemoryKtxStream* self = memoryStreamSelf(str);
+    if (offset < 0 || static_cast<size_t>(offset) > self->bytes.size()) return KTX_INVALID_OPERATION;
+    self->pos = static_cast<size_t>(offset);
+    return KTX_SUCCESS;
+}
+
+static KTX_error_code memoryStreamGetSize(ktxStream* str, ktx_size_t* const size)
+{
+    *size = memoryStreamSelf(str)->bytes.size();
+    return KTX_SUCCESS;
+}
+
+static void memoryStreamDestruct(ktxStream* str)
+{
+    ++memoryStreamSelf(str)->destructCount;
+}
+
+static void initMemoryStream(MemoryKtxStream& mem)
+{
+    mem.pos = 0;
+    mem.destructCount = 0;
+    std::memset(&mem.stream, 0, sizeof(mem.stream));
+    mem.stream.read = memoryStreamRead;
+    mem.stream.skip = memoryStreamSkip;
+    mem.stream.write = memoryStreamWrite;
+    mem.stream.getpos = memoryStreamGetPos;
+    mem.stream.setpos = memoryStreamSetPos;
+    mem.stream.getsize = memoryStreamGetSize;
+    mem.stream.destruct = memoryStreamDestruct;
+    mem.stream.type = eStreamTypeCustom;
+    // libktx asserts that the stream data pointer is non-null; point it at the owner.
+    mem.stream.data.custom_ptr.address = &mem;
+}
+
+TEST_CASE("ktx ai - SetImageFromStdioStream, WriteToStdioStream and CreateFromStdioStream round trip",
+          "[ris_ktxTexture2_SetImageFromStdioStream][ris_ktxTexture2_WriteToStdioStream][ris_ktxTexture2_CreateFromStdioStream]")
+{
+    std::vector<uint8_t> pixels(4 * 4 * 4);
+    for (size_t i = 0; i < pixels.size(); ++i)
+        pixels[i] = static_cast<uint8_t>((i * 13 + 3) & 0xFF);
+
+    ris_ktxTextureCreateInfo createInfo = ris_ktxTextureCreateInfo_InitDefaults();
+    createInfo.vkFormat = VK_FORMAT_R8G8B8A8_UNORM;
+    createInfo.baseWidth = 4;
+    createInfo.baseHeight = 4;
+    ktxTexture2* texture = nullptr;
+    REQUIRE(ris_ktxTexture2_Create(&createInfo, KTX_TEXTURE_CREATE_ALLOC_STORAGE, &texture) == KTX_SUCCESS);
+
+    FILE* src = std::tmpfile();
+    REQUIRE(src != nullptr);
+    REQUIRE(std::fwrite(pixels.data(), 1, pixels.size(), src) == pixels.size());
+    std::rewind(src);
+    REQUIRE(ris_ktxTexture2_SetImageFromStdioStream(texture, 0, 0, 0, src, pixels.size()) == KTX_SUCCESS);
+    REQUIRE(std::memcmp(ris_ktxTexture2_GetData(texture), pixels.data(), pixels.size()) == 0);
+    std::fclose(src);
+
+    FILE* dst = std::tmpfile();
+    REQUIRE(dst != nullptr);
+    REQUIRE(ris_ktxTexture2_WriteToStdioStream(texture, dst) == KTX_SUCCESS);
+    std::rewind(dst);
+
+    ktxTexture2* loaded = nullptr;
+    REQUIRE(ris_ktxTexture2_CreateFromStdioStream(dst, KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT, &loaded) == KTX_SUCCESS);
+    REQUIRE(loaded != nullptr);
+    REQUIRE(ris_ktxTexture2_GetWidth(loaded) == 4);
+    REQUIRE(ris_ktxTexture2_GetHeight(loaded) == 4);
+    REQUIRE(ris_ktxTexture2_GetDataSize(loaded) == pixels.size());
+    REQUIRE(std::memcmp(ris_ktxTexture2_GetData(loaded), pixels.data(), pixels.size()) == 0);
+
+    // The stdio streams stay open and owned by the caller.
+    REQUIRE(std::ftell(dst) >= 0);
+    std::fclose(dst);
+    ris_ktxTexture2_Destroy(loaded);
+    ris_ktxTexture2_Destroy(texture);
+}
+
+TEST_CASE("ktx ai - stdio stream functions reject null arguments",
+          "[ris_ktxTexture2_CreateFromStdioStream][ris_ktxTexture2_SetImageFromStdioStream][ris_ktxTexture2_WriteToStdioStream]")
+{
+    ktxTexture2* texture = createTestTexture(VK_FORMAT_R8G8B8A8_UNORM, 1, 0);
+    FILE* file = std::tmpfile();
+    REQUIRE(file != nullptr);
+
+    ktxTexture2* loaded = reinterpret_cast<ktxTexture2*>(1);
+    REQUIRE(ris_ktxTexture2_CreateFromStdioStream(nullptr, KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT, &loaded) == KTX_INVALID_VALUE);
+    REQUIRE(loaded == nullptr);
+    REQUIRE(ris_ktxTexture2_CreateFromStdioStream(file, KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT, nullptr) == KTX_INVALID_VALUE);
+
+    REQUIRE(ris_ktxTexture2_SetImageFromStdioStream(nullptr, 0, 0, 0, file, 64) == KTX_INVALID_VALUE);
+    REQUIRE(ris_ktxTexture2_SetImageFromStdioStream(texture, 0, 0, 0, nullptr, 64) == KTX_INVALID_VALUE);
+
+    REQUIRE(ris_ktxTexture2_WriteToStdioStream(nullptr, file) == KTX_INVALID_VALUE);
+    REQUIRE(ris_ktxTexture2_WriteToStdioStream(texture, nullptr) == KTX_INVALID_VALUE);
+
+    std::fclose(file);
+    ris_ktxTexture2_Destroy(texture);
+}
+
+TEST_CASE("ktx ai - WriteToStream and CreateFromStream round trip through a custom ktxStream",
+          "[ris_ktxTexture2_WriteToStream][ris_ktxTexture2_CreateFromStream]")
+{
+    ktxTexture2* texture = createTestTexture(VK_FORMAT_R8G8B8A8_UNORM, 1, 0);
+
+    MemoryKtxStream mem;
+    initMemoryStream(mem);
+    REQUIRE(ris_ktxTexture2_WriteToStream(texture, &mem.stream) == KTX_SUCCESS);
+    REQUIRE(mem.bytes.size() > 0);
+
+    // Compare against the memory serialization of the same texture.
+    uint8_t* ktxBytes = nullptr;
+    size_t ktxSize = 0;
+    REQUIRE(ris_ktxTexture2_WriteToMemory(texture, &ktxBytes, &ktxSize) == KTX_SUCCESS);
+    REQUIRE(mem.bytes.size() == ktxSize);
+    REQUIRE(std::memcmp(mem.bytes.data(), ktxBytes, ktxSize) == 0);
+    ris_ktxTexture2_FreeMemory(ktxBytes);
+
+    mem.pos = 0;
+    ktxTexture2* loaded = nullptr;
+    REQUIRE(ris_ktxTexture2_CreateFromStream(&mem.stream, KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT, &loaded) == KTX_SUCCESS);
+    REQUIRE(loaded != nullptr);
+    REQUIRE(ris_ktxTexture2_GetWidth(loaded) == 4);
+    REQUIRE(ris_ktxTexture2_GetDataSize(loaded) == ris_ktxTexture2_GetDataSize(texture));
+    REQUIRE(std::memcmp(ris_ktxTexture2_GetData(loaded), ris_ktxTexture2_GetData(texture),
+                        ris_ktxTexture2_GetDataSize(texture)) == 0);
+    ris_ktxTexture2_Destroy(loaded);
+
+    // Null-argument handling.
+    loaded = reinterpret_cast<ktxTexture2*>(1);
+    REQUIRE(ris_ktxTexture2_CreateFromStream(nullptr, KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT, &loaded) == KTX_INVALID_VALUE);
+    REQUIRE(loaded == nullptr);
+    REQUIRE(ris_ktxTexture2_CreateFromStream(&mem.stream, KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT, nullptr) == KTX_INVALID_VALUE);
+    REQUIRE(ris_ktxTexture2_WriteToStream(nullptr, &mem.stream) == KTX_INVALID_VALUE);
+    REQUIRE(ris_ktxTexture2_WriteToStream(texture, nullptr) == KTX_INVALID_VALUE);
+
+    ris_ktxTexture2_Destroy(texture);
 }

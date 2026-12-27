@@ -17,10 +17,15 @@ endif()
 if(RIS_KTX2_BUILD_IMGUI_EXAMPLE)
     list(APPEND VCPKG_MANIFEST_FEATURES "imgui-example")
 endif()
+# The ktx overlay port used by the Emscripten presets builds libktx without OpenGL upload
+# unless its "gl" feature is requested; ris_ktx2_wasm needs it for Ktx2Texture.glUpload().
+if(DEFINED VCPKG_TARGET_TRIPLET AND VCPKG_TARGET_TRIPLET MATCHES "emscripten")
+    list(APPEND VCPKG_MANIFEST_FEATURES "gl")
+endif()
 
 project(ris_ktx2
         VERSION 0.1.0
-        DESCRIPTION "Thin C ABI wrapper around Khronos KTX-Software (libktx)"
+        DESCRIPTION "Thin C ABI wrapper around Khronos KTX-Software (libktx) and C++ library"
         HOMEPAGE_URL "https://github.com/luka712/ris-ktx2-cpp"
         LANGUAGES CXX)
 
@@ -45,7 +50,6 @@ endif()
 
 option(RIS_KTX2_BUILD_TESTS "Build the Catch2 test executable" ${_RIS_KTX2_DEFAULT_BUILD_TESTS})
 option(RIS_KTX2_BUILD_WASM "Build the Embind WebAssembly ES module (wasm/embind.cpp)" ${EMSCRIPTEN})
-option(RIS_KTX2_WASM_EMIT_TSD "Generate ris_ktx2.d.ts via emcc --emit-tsd (requires tsc in emsdk)" OFF)
 option(RIS_KTX2_WASM_PTHREADS "Enable Emscripten pthreads (-pthread, SharedArrayBuffer) for ris_ktx2_mt" OFF)
 option(RIS_KTX2_INSTALL "Generate install rules" ON)
 
@@ -73,8 +77,9 @@ set(TARGET_NAME ris_ktx2)
 
 file(GLOB_RECURSE LIB_SRC_FILES CONFIGURE_DEPENDS src/*.cpp)
 if(EMSCRIPTEN)
-    # Vulkan is unsupported on Emscripten; WebGPU and WebGL uploads are handled in JavaScript.
-    list(FILTER LIB_SRC_FILES EXCLUDE REGEX "src/(ris_ktxVulkan|ris_ktxWGPU|cpp/Vulkan|cpp/WGPU)\.cpp$")
+    # Vulkan is unsupported on Emscripten. WebGPU upload uses emdawnwebgpu (--use-port=emdawnwebgpu),
+    # and WebGL upload is exposed through Embind glUpload().
+    list(FILTER LIB_SRC_FILES EXCLUDE REGEX "src/(ris_ktxVulkan|cpp/vulkan)\.cpp$")
 endif()
 add_library(${TARGET_NAME} ${LIB_SRC_FILES})
 add_library(ris_ktx2::ris_ktx2 ALIAS ${TARGET_NAME})
@@ -108,7 +113,10 @@ else()
 endif()
 
 if(EMSCRIPTEN)
-    target_compile_definitions(${TARGET_NAME} PUBLIC RIS_KTX2_NO_VULKAN RIS_KTX2_NO_WGPU)
+    target_compile_definitions(${TARGET_NAME} PUBLIC RIS_KTX2_NO_VULKAN)
+    # emdawnwebgpu provides <webgpu/webgpu.h> implemented on the browser WebGPU API.
+    target_compile_options(${TARGET_NAME} PUBLIC "--use-port=emdawnwebgpu")
+    target_link_options(${TARGET_NAME} INTERFACE "--use-port=emdawnwebgpu")
     if(RIS_KTX2_WASM_PTHREADS)
         target_compile_options(${TARGET_NAME} PUBLIC "-pthread")
         target_link_options(${TARGET_NAME} INTERFACE "-pthread")
@@ -166,6 +174,16 @@ if(EMSCRIPTEN AND RIS_KTX2_BUILD_WASM)
             "-sALLOW_MEMORY_GROWTH=1"
             "-sENVIRONMENT=web,worker"
             "-sDYNAMIC_EXECUTION=0"
+            # WebGL upload: accept Module.preinitializedWebGLContext, support WebGL 1 and 2,
+            # expose full GLES3 entry points, and export the GL runtime object (GL.textures).
+            "-sGL_PREINITIALIZED_CONTEXT=1"
+            "-sMIN_WEBGL_VERSION=1"
+            "-sMAX_WEBGL_VERSION=2"
+            "-sFULL_ES3=1"
+            "-sGL_ENABLE_GET_PROC_ADDRESS=1"
+            # WebGPU is emdawnwebgpu's runtime object (WebGPU.importJsDevice / WebGPU.getJsObject).
+            "-sEXPORTED_RUNTIME_METHODS=GL,WebGPU"
+            "--use-port=emdawnwebgpu"
     )
     if(RIS_KTX2_WASM_PTHREADS)
         target_link_options(ris_ktx2_wasm PRIVATE
@@ -175,11 +193,21 @@ if(EMSCRIPTEN AND RIS_KTX2_BUILD_WASM)
                 "-sPTHREAD_POOL_SIZE_STRICT=0"
         )
     endif()
-    if(RIS_KTX2_WASM_EMIT_TSD)
-        target_link_options(ris_ktx2_wasm PRIVATE
-                "--emit-tsd=${CMAKE_CURRENT_BINARY_DIR}/${_RIS_KTX2_WASM_OUTPUT_NAME}.d.ts"
-        )
-    endif()
+    # TypeScript declarations: wasm/ris_ktx2.d.ts is copied next to the outputs as
+    # ris_ktx2.d.ts (single-threaded) or ris_ktx2_mt.d.ts (pthreads). The .d.mts copies are what
+    # TypeScript looks up for imports of the .mjs files.
+    set(_RIS_KTX2_WASM_DTS_FILES
+            "${CMAKE_CURRENT_BINARY_DIR}/${_RIS_KTX2_WASM_OUTPUT_NAME}.d.ts"
+            "${CMAKE_CURRENT_BINARY_DIR}/${_RIS_KTX2_WASM_OUTPUT_NAME}.d.mts")
+    foreach(_RIS_KTX2_WASM_DTS ${_RIS_KTX2_WASM_DTS_FILES})
+        add_custom_command(
+                OUTPUT "${_RIS_KTX2_WASM_DTS}"
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                        "${CMAKE_CURRENT_SOURCE_DIR}/wasm/ris_ktx2.d.ts" "${_RIS_KTX2_WASM_DTS}"
+                DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/wasm/ris_ktx2.d.ts"
+                VERBATIM)
+    endforeach()
+    add_custom_target(ris_ktx2_wasm_dts ALL DEPENDS ${_RIS_KTX2_WASM_DTS_FILES})
 endif()
 
 # ---------------------------------------------------------------------------

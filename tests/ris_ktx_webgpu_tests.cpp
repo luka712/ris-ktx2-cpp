@@ -1,6 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <ris_ktx.hpp>
 #include <ris_ktxWGPU.hpp>
+#include <algorithm>
 #include <cstring>
 #include <vector>
 
@@ -12,6 +13,7 @@ static std::vector<WGPUTexelCopyTextureInfo> s_writeDestinations;
 static std::vector<WGPUTexelCopyBufferLayout> s_writeLayouts;
 static std::vector<WGPUExtent3D> s_writeSizes;
 static std::vector<size_t> s_writeDataSizes;
+static std::vector<int> s_writeFirstBytes;
 
 static WGPUTexture fakeDeviceCreateTexture(WGPUDevice, const WGPUTextureDescriptor* descriptor)
 {
@@ -23,13 +25,14 @@ static WGPUTexture fakeDeviceCreateTexture(WGPUDevice, const WGPUTextureDescript
     return reinterpret_cast<WGPUTexture>(&s_fakeObject);
 }
 
-static void fakeQueueWriteTexture(WGPUQueue, const WGPUTexelCopyTextureInfo* destination, const void*, size_t dataSize,
+static void fakeQueueWriteTexture(WGPUQueue, const WGPUTexelCopyTextureInfo* destination, const void* data, size_t dataSize,
                                   const WGPUTexelCopyBufferLayout* dataLayout, const WGPUExtent3D* writeSize)
 {
     s_writeDestinations.push_back(*destination);
     s_writeLayouts.push_back(*dataLayout);
     s_writeSizes.push_back(*writeSize);
     s_writeDataSizes.push_back(dataSize);
+    s_writeFirstBytes.push_back(dataSize > 0 ? static_cast<const uint8_t*>(data)[0] : -1);
 }
 
 static WGPUProc fakeGetProcAddress(WGPUStringView procName)
@@ -52,6 +55,7 @@ static void resetFake()
     s_writeLayouts.clear();
     s_writeSizes.clear();
     s_writeDataSizes.clear();
+    s_writeFirstBytes.clear();
 }
 
 static ktxTexture2* createTexture(VkFormat vkFormat, uint32_t width, uint32_t height, uint32_t numLevels, uint32_t numLayers)
@@ -271,15 +275,140 @@ TEST_CASE("ktx ai - WGPUUpload creates a cube texture and writes every face of e
     ris_ktxTexture2_Destroy(texture);
 }
 
-TEST_CASE("ktx ai - WGPUUpload rejects cube arrays",
+TEST_CASE("ktx ai - WGPUUpload creates a 1D texture",
           "[ris_ktxTexture2_WGPUUpload]")
 {
     REQUIRE(ris_ktxLoadWGPU(&fakeGetProcAddress) == KTX_SUCCESS);
+    resetFake();
 
     ris_ktxTextureCreateInfo createInfo = ris_ktxTextureCreateInfo_InitDefaults();
     createInfo.vkFormat = VK_FORMAT_R8G8B8A8_UNORM;
-    createInfo.baseWidth = 4;
+    createInfo.baseWidth = 8;
+    createInfo.baseHeight = 1;
+    createInfo.baseDepth = 1;
+    createInfo.numDimensions = 1;
+
+    ktxTexture2* texture = nullptr;
+    REQUIRE(ris_ktxTexture2_Create(&createInfo, KTX_TEXTURE_CREATE_ALLOC_STORAGE, &texture) == KTX_SUCCESS);
+    REQUIRE(ris_ktxTexture2_GetNumDimensions(texture) == 1);
+    std::vector<uint8_t> pixels(8 * 4);
+    for (size_t i = 0; i < pixels.size(); ++i) pixels[i] = static_cast<uint8_t>(i + 1);
+    REQUIRE(ris_ktxTexture2_SetImageFromMemory(texture, 0, 0, 0, pixels.data(), pixels.size()) == KTX_SUCCESS);
+
+    WGPUTexture wgpuTexture = nullptr;
+    REQUIRE(ris_ktxTexture2_WGPUUpload(texture, fakeDevice(), fakeQueue(), 0, &wgpuTexture) == KTX_SUCCESS);
+    REQUIRE(s_createdDescriptor.dimension == WGPUTextureDimension_1D);
+    REQUIRE(s_createdDescriptor.size.width == 8);
+    REQUIRE(s_createdDescriptor.size.height == 1);
+    REQUIRE(s_createdDescriptor.size.depthOrArrayLayers == 1);
+    REQUIRE(s_createdDescriptor.mipLevelCount == 1);
+    REQUIRE(s_bindingViewDimension == WGPUTextureViewDimension_Undefined);
+
+    REQUIRE(s_writeSizes.size() == 1);
+    REQUIRE(s_writeDestinations[0].mipLevel == 0);
+    REQUIRE(s_writeDestinations[0].origin.z == 0);
+    REQUIRE(s_writeLayouts[0].bytesPerRow == 8 * 4);
+    REQUIRE(s_writeLayouts[0].rowsPerImage == 1);
+    REQUIRE(s_writeSizes[0].width == 8);
+    REQUIRE(s_writeSizes[0].height == 1);
+    REQUIRE(s_writeSizes[0].depthOrArrayLayers == 1);
+    REQUIRE(s_writeDataSizes[0] == 8 * 4);
+    REQUIRE(s_writeFirstBytes[0] == 1);
+    ris_ktxTexture2_Destroy(texture);
+
+    // WebGPU has no 1D mipmaps, 1D arrays or compressed 1D textures.
+    resetFake();
+    createInfo.numLevels = 3;
+    ktxTexture2* mipped = nullptr;
+    REQUIRE(ris_ktxTexture2_Create(&createInfo, KTX_TEXTURE_CREATE_ALLOC_STORAGE, &mipped) == KTX_SUCCESS);
+    wgpuTexture = nullptr;
+    REQUIRE(ris_ktxTexture2_WGPUUpload(mipped, fakeDevice(), fakeQueue(), 0, &wgpuTexture) == KTX_UNSUPPORTED_TEXTURE_TYPE);
+    REQUIRE(wgpuTexture == nullptr);
+    ris_ktxTexture2_Destroy(mipped);
+
+    createInfo.numLevels = 1;
+    createInfo.vkFormat = VK_FORMAT_BC7_UNORM_BLOCK;
+    ktxTexture2* compressed = nullptr;
+    REQUIRE(ris_ktxTexture2_Create(&createInfo, KTX_TEXTURE_CREATE_ALLOC_STORAGE, &compressed) == KTX_SUCCESS);
+    REQUIRE(ris_ktxTexture2_WGPUUpload(compressed, fakeDevice(), fakeQueue(), 0, &wgpuTexture) == KTX_UNSUPPORTED_TEXTURE_TYPE);
+    ris_ktxTexture2_Destroy(compressed);
+    REQUIRE(s_writeSizes.empty());
+}
+
+TEST_CASE("ktx ai - WGPUUpload creates a 3D texture and writes every depth slice of every level",
+          "[ris_ktxTexture2_WGPUUpload]")
+{
+    REQUIRE(ris_ktxLoadWGPU(&fakeGetProcAddress) == KTX_SUCCESS);
+    resetFake();
+
+    // 8x4x5 with 4 levels: depths 5, 2, 1, 1.
+    ris_ktxTextureCreateInfo createInfo = ris_ktxTextureCreateInfo_InitDefaults();
+    createInfo.vkFormat = VK_FORMAT_R8G8B8A8_UNORM;
+    createInfo.baseWidth = 8;
     createInfo.baseHeight = 4;
+    createInfo.baseDepth = 5;
+    createInfo.numDimensions = 3;
+    createInfo.numLevels = 4;
+
+    ktxTexture2* texture = nullptr;
+    REQUIRE(ris_ktxTexture2_Create(&createInfo, KTX_TEXTURE_CREATE_ALLOC_STORAGE, &texture) == KTX_SUCCESS);
+    REQUIRE(ris_ktxTexture2_GetNumDimensions(texture) == 3);
+    REQUIRE(ris_ktxTexture2_GetDepth(texture) == 5);
+
+    const uint32_t depths[4] = {5, 2, 1, 1};
+    for (uint32_t level = 0; level < 4; ++level)
+    {
+        uint32_t width = std::max(1u, 8u >> level);
+        uint32_t height = std::max(1u, 4u >> level);
+        std::vector<uint8_t> pixels(width * height * 4, 0);
+        for (uint32_t z = 0; z < depths[level]; ++z)
+        {
+            std::memset(pixels.data(), static_cast<int>(0x10 * (level + 1) + z), pixels.size());
+            REQUIRE(ris_ktxTexture2_SetImageFromMemory(texture, level, 0, z, pixels.data(), pixels.size()) == KTX_SUCCESS);
+        }
+    }
+
+    WGPUTexture wgpuTexture = nullptr;
+    REQUIRE(ris_ktxTexture2_WGPUUpload(texture, fakeDevice(), fakeQueue(), 0, &wgpuTexture) == KTX_SUCCESS);
+    REQUIRE(s_createdDescriptor.dimension == WGPUTextureDimension_3D);
+    REQUIRE(s_createdDescriptor.size.width == 8);
+    REQUIRE(s_createdDescriptor.size.height == 4);
+    REQUIRE(s_createdDescriptor.size.depthOrArrayLayers == 5);
+    REQUIRE(s_createdDescriptor.mipLevelCount == 4);
+
+    REQUIRE(s_writeSizes.size() == 5 + 2 + 1 + 1);
+    size_t write = 0;
+    for (uint32_t level = 0; level < 4; ++level)
+    {
+        uint32_t width = std::max(1u, 8u >> level);
+        uint32_t height = std::max(1u, 4u >> level);
+        for (uint32_t z = 0; z < depths[level]; ++z, ++write)
+        {
+            REQUIRE(s_writeDestinations[write].mipLevel == level);
+            REQUIRE(s_writeDestinations[write].origin.z == z);
+            REQUIRE(s_writeLayouts[write].bytesPerRow == width * 4);
+            REQUIRE(s_writeLayouts[write].rowsPerImage == height);
+            REQUIRE(s_writeSizes[write].width == width);
+            REQUIRE(s_writeSizes[write].height == height);
+            REQUIRE(s_writeSizes[write].depthOrArrayLayers == 1);
+            REQUIRE(s_writeDataSizes[write] == width * height * 4);
+            REQUIRE(s_writeFirstBytes[write] == 0x10 * (level + 1) + z);
+        }
+    }
+    ris_ktxTexture2_Destroy(texture);
+}
+
+TEST_CASE("ktx ai - WGPUUpload creates a cube array texture and writes every face of every layer",
+          "[ris_ktxTexture2_WGPUUpload]")
+{
+    REQUIRE(ris_ktxLoadWGPU(&fakeGetProcAddress) == KTX_SUCCESS);
+    resetFake();
+
+    ris_ktxTextureCreateInfo createInfo = ris_ktxTextureCreateInfo_InitDefaults();
+    createInfo.vkFormat = VK_FORMAT_R8G8B8A8_UNORM;
+    createInfo.baseWidth = 8;
+    createInfo.baseHeight = 8;
+    createInfo.numLevels = 2;
     createInfo.numFaces = 6;
     createInfo.numLayers = 2;
     createInfo.isArray = 1;
@@ -289,8 +418,48 @@ TEST_CASE("ktx ai - WGPUUpload rejects cube arrays",
     REQUIRE(ris_ktxTexture2_IsCubemap(texture) == 1);
     REQUIRE(ris_ktxTexture2_IsArray(texture) == 1);
 
+    for (uint32_t level = 0; level < 2; ++level)
+    {
+        uint32_t width = 8u >> level;
+        std::vector<uint8_t> pixels(width * width * 4, 0);
+        for (uint32_t layer = 0; layer < 2; ++layer)
+        {
+            for (uint32_t face = 0; face < 6; ++face)
+            {
+                std::memset(pixels.data(), static_cast<int>(0x40 * (level + 1) + layer * 6 + face), pixels.size());
+                REQUIRE(ris_ktxTexture2_SetImageFromMemory(texture, level, layer, face, pixels.data(), pixels.size()) == KTX_SUCCESS);
+            }
+        }
+    }
+
     WGPUTexture wgpuTexture = nullptr;
-    REQUIRE(ris_ktxTexture2_WGPUUpload(texture, fakeDevice(), fakeQueue(), 0, &wgpuTexture) == KTX_UNSUPPORTED_TEXTURE_TYPE);
-    REQUIRE(wgpuTexture == nullptr);
+    REQUIRE(ris_ktxTexture2_WGPUUpload(texture, fakeDevice(), fakeQueue(), 0, &wgpuTexture) == KTX_SUCCESS);
+    REQUIRE(s_createdDescriptor.dimension == WGPUTextureDimension_2D);
+    REQUIRE(s_createdDescriptor.size.width == 8);
+    REQUIRE(s_createdDescriptor.size.height == 8);
+    REQUIRE(s_createdDescriptor.size.depthOrArrayLayers == 12);
+    REQUIRE(s_createdDescriptor.mipLevelCount == 2);
+    REQUIRE(s_bindingViewDimension == WGPUTextureViewDimension_CubeArray);
+
+    REQUIRE(s_writeSizes.size() == 2 * 2 * 6);
+    size_t write = 0;
+    for (uint32_t level = 0; level < 2; ++level)
+    {
+        uint32_t width = 8u >> level;
+        for (uint32_t layer = 0; layer < 2; ++layer)
+        {
+            for (uint32_t face = 0; face < 6; ++face, ++write)
+            {
+                REQUIRE(s_writeDestinations[write].mipLevel == level);
+                REQUIRE(s_writeDestinations[write].origin.z == layer * 6 + face);
+                REQUIRE(s_writeSizes[write].width == width);
+                REQUIRE(s_writeSizes[write].height == width);
+                REQUIRE(s_writeSizes[write].depthOrArrayLayers == 1);
+                REQUIRE(s_writeDataSizes[write] == width * width * 4);
+                REQUIRE(s_writeFirstBytes[write] == 0x40 * (level + 1) + layer * 6 + face);
+            }
+        }
+    }
     ris_ktxTexture2_Destroy(texture);
 }
+

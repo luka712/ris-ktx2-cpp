@@ -1,7 +1,7 @@
 #pragma once
 
 /**
- * @file TextureCreateStorage.hpp
+ * @file texture_create_storage.hpp
  * @brief ris_ktx2::TextureCreateStorage, the C++ counterpart of libktx's ktxTextureCreateStorageEnum.
  *
  * @note AI-generated documentation.
@@ -16,12 +16,11 @@ namespace ris_ktx2 {
  *
  * @note AI-generated documentation.
  */
-enum class TextureCreateStorage : uint32_t
-{
-    /** Don't allocate any image storage (KTX_TEXTURE_CREATE_NO_STORAGE). */
-    NO_STORAGE = 0,
-    /** Allocate image storage (KTX_TEXTURE_CREATE_ALLOC_STORAGE). */
-    ALLOC_STORAGE = 1
+enum class TextureCreateStorage : uint32_t {
+  /** Don't allocate any image storage (KTX_TEXTURE_CREATE_NO_STORAGE). */
+  NoStorage = 0,
+  /** Allocate image storage (KTX_TEXTURE_CREATE_ALLOC_STORAGE). */
+  AllocStorage = 1,
 };
 
-} // namespace ris_ktx2
+}  // namespace ris_ktx2

@@ -21,3 +21,6 @@ scripts/build_macos.sh
 scripts/build_windows.ps1
 scripts/build_windows_arm.ps1
 test_files/output_*.ktx2
+
+# Log file written when logging is enabled
+ris_ktx2.log

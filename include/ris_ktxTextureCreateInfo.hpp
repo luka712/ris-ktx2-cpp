@@ -60,6 +60,15 @@ typedef struct ris_ktxTextureCreateInfo
      */
     uint32_t generateMipmaps;
 
+    /**
+     * Pointer to a DFD. Used only when creating a ktxTexture2 and only if vkFormat is
+     * VK_FORMAT_UNDEFINED; ignored otherwise. The DFD is copied by ris_ktxTexture2_Create().
+     * Default NULL.
+     *
+     * @note AI-generated documentation.
+     */
+    uint32_t *pDfd;
+
 } ris_ktxTextureCreateInfo;
 
 /**
@@ -70,6 +79,7 @@ typedef struct ris_ktxTextureCreateInfo
  * - numDimensions = 2
  * - numLevels / numLayers / numFaces = 1
  * - isArray / generateMipmaps = 0
+ * - pDfd = NULL
  *
  * @note AI-generated documentation.
  */

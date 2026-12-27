@@ -8,6 +8,7 @@
  */
 
 #include "ktx.h"
+#include <stdio.h>
 #include "macros.hpp"
 #include <stdint.h>
 #include <stddef.h>
@@ -72,6 +73,48 @@ KTX_error_code ris_ktxTexture2_CreateFromMemory(
     ktxTexture2 **newTex);
 
 /**
+ * @brief Load a KTX2 texture from an open stdio stream.
+ *
+ * Wraps ktxTexture2_CreateFromStdioStream(). The stream is read from its current position and is
+ * not closed; the caller keeps ownership of @p stdioStream and must keep it open while the texture
+ * is alive if it was created without KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT (deferred loading).
+ *
+ * @param stdioStream Open stdio stream positioned at the start of the KTX2 data.
+ * @param createFlags Creation flags (e.g. KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT).
+ * @param newTex      Receives the created texture pointer. Destroy it with ris_ktxTexture2_Destroy().
+ * @return KTX_SUCCESS on success, KTX_INVALID_VALUE if @p stdioStream or @p newTex is null,
+ *         or another KTX_error_code if the data is not valid KTX2.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_CreateFromStdioStream(
+    FILE *stdioStream,
+    ktxTextureCreateFlags createFlags,
+    ktxTexture2 **newTex);
+
+/**
+ * @brief Load a KTX2 texture from a libktx ktxStream.
+ *
+ * Wraps ktxTexture2_CreateFromStream(). The stream is copied into the texture, so @p stream itself
+ * may be freed after the call, but the resource it refers to (e.g. the buffer of a custom stream)
+ * must stay valid while the texture is alive if it was created without
+ * KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT (deferred loading). The stream's destruct callback is
+ * invoked when the texture is destroyed if the stream's data pointer is non-null.
+ *
+ * @param stream      Initialized ktxStream positioned at the start of the KTX2 data.
+ * @param createFlags Creation flags (e.g. KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT).
+ * @param newTex      Receives the created texture pointer. Destroy it with ris_ktxTexture2_Destroy().
+ * @return KTX_SUCCESS on success, KTX_INVALID_VALUE if @p stream or @p newTex is null,
+ *         or another KTX_error_code if the data is not valid KTX2.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_CreateFromStream(
+    ktxStream *stream,
+    ktxTextureCreateFlags createFlags,
+    ktxTexture2 **newTex);
+
+/**
  * @brief Destroy a KTX2 texture.
  * @param This Texture to destroy.
  */
@@ -112,6 +155,40 @@ KTX_error_code ris_ktxTexture2_WriteToMemory(
     size_t *size);
 
 /**
+ * @brief Write a KTX2 texture to an open stdio stream.
+ *
+ * Wraps ktxTexture2_WriteToStdioStream(). Data is written at the stream's current position and the
+ * stream is not closed; the caller keeps ownership of @p dstsstr.
+ *
+ * @param This    Texture to write.
+ * @param dstsstr Destination stdio stream opened for writing (or updating).
+ * @return KTX_SUCCESS on success, KTX_INVALID_VALUE if @p This or @p dstsstr is null,
+ *         or another KTX_error_code.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_WriteToStdioStream(
+    ktxTexture2 *This,
+    FILE *dstsstr);
+
+/**
+ * @brief Write a KTX2 texture to a libktx ktxStream.
+ *
+ * Wraps ktxTexture2_WriteToStream(). Data is written at the stream's current position. The stream
+ * is not destructed; the caller keeps ownership of @p dststr.
+ *
+ * @param This   Texture to write.
+ * @param dststr Destination ktxStream.
+ * @return KTX_SUCCESS on success, KTX_INVALID_VALUE if @p This or @p dststr is null,
+ *         or another KTX_error_code.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_WriteToStream(
+    ktxTexture2 *This,
+    ktxStream *dststr);
+
+/**
  * @brief Free a memory block returned by ris_ktxTexture2_WriteToMemory().
  *
  * The block must be freed by this library because it was allocated by it (the C# side cannot
@@ -144,6 +221,31 @@ KTX_error_code ris_ktxTexture2_SetImageFromMemory(
     uint32_t layer,
     uint32_t faceSlice,
     const uint8_t *src,
+    size_t srcSize);
+
+/**
+ * @brief Set image data from an open stdio stream for a specific mip/array/face.
+ *
+ * Wraps ktxTexture_SetImageFromStdioStream(). Reads @p srcSize bytes from the current position of
+ * @p src. The stream is not closed; the caller keeps ownership of it.
+ *
+ * @param This      Target texture.
+ * @param level     Mipmap level.
+ * @param layer     Array layer.
+ * @param faceSlice Face or slice index.
+ * @param src       Source stdio stream positioned at the image data.
+ * @param srcSize   Number of bytes to read from @p src.
+ * @return KTX_SUCCESS on success, KTX_INVALID_VALUE if @p This or @p src is null,
+ *         or another KTX_error_code.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_SetImageFromStdioStream(
+    ktxTexture2 *This,
+    uint32_t level,
+    uint32_t layer,
+    uint32_t faceSlice,
+    FILE *src,
     size_t srcSize);
 
 /**
@@ -967,6 +1069,149 @@ const char *ris_ktxErrorString(KTX_error_code error);
  */
 API_EXPORT
 KTX_error_code ris_ktxTexture2_CreateCopy(ktxTexture2 *orig, ktxTexture2 **newTex);
+
+// ---------------------------------------------------------------------------
+// Video
+// ---------------------------------------------------------------------------
+
+/**
+ * @brief Check whether the texture is a video texture.
+ *
+ * Wraps libktx's ktxTexture2::isVideo, which is set from the KTX2 file on load.
+ *
+ * @param This Texture pointer.
+ * @return 1 if the texture is a video texture, 0 otherwise or if @p This is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_IsVideo(const ktxTexture2 *This);
+
+/**
+ * @brief Get the duration of the video texture.
+ *
+ * Wraps libktx's ktxTexture2::duration.
+ *
+ * @param This Texture pointer.
+ * @return Video duration in timescale units, or 0 if @p This is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_GetDuration(const ktxTexture2 *This);
+
+/**
+ * @brief Get the timescale of the video texture.
+ *
+ * Wraps libktx's ktxTexture2::timescale.
+ *
+ * @param This Texture pointer.
+ * @return Timescale (units per second), or 0 if @p This is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_GetTimescale(const ktxTexture2 *This);
+
+/**
+ * @brief Get the loop count of the video texture.
+ *
+ * Wraps libktx's ktxTexture2::loopcount.
+ *
+ * @param This Texture pointer.
+ * @return Loop count, or 0 if @p This is null.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+uint32_t ris_ktxTexture2_GetLoopcount(const ktxTexture2 *This);
+
+// ---------------------------------------------------------------------------
+// Iteration
+// ---------------------------------------------------------------------------
+
+/**
+ * @brief Iterate over the mip levels of a KTX2 texture.
+ *
+ * Wraps ktxTexture2_IterateLevels(). Calls @p iterCb once per mip level, from the smallest
+ * level to the base level. For non-array cubemaps the block passed to the callback contains
+ * all faces of the level. Only supported when the supercompression scheme is KTX_SS_NONE.
+ *
+ * @param texture  Texture pointer.
+ * @param iterCb   Callback receiving each level.
+ * @param userdata Pointer passed through to @p iterCb.
+ * @return KTX_SUCCESS on success, the callback's error if it stops early, or a KTX_error_code.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_IterateLevels(
+    ktxTexture2 *texture,
+    PFNKTXITERCB iterCb,
+    void *userdata);
+
+/**
+ * @brief Iterate over the levels and faces of a KTX2 texture.
+ *
+ * Wraps ktxTexture_IterateLevelFaces(). Calls @p iterCb once per mip level, except for
+ * non-array cubemaps where it is called once per face of each level. The blocks reflect how
+ * OpenGL needs the images.
+ *
+ * @param texture  Texture pointer.
+ * @param iterCb   Callback receiving each level or face.
+ * @param userdata Pointer passed through to @p iterCb.
+ * @return KTX_SUCCESS on success, the callback's error if it stops early, or a KTX_error_code.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_IterateLevelFaces(
+    ktxTexture2 *texture,
+    PFNKTXITERCB iterCb,
+    void *userdata);
+
+/**
+ * @brief Iterate over the levels and faces of a KTX2 texture while loading the image data.
+ *
+ * Wraps ktxTexture2_IterateLoadLevelFaces(). Like ris_ktxTexture2_IterateLevelFaces(), but loads
+ * each level from the texture's source stream into a temporary buffer, inflating Zstd or ZLIB
+ * supercompression first. The buffer is reused for each level and freed when the function
+ * returns, so the callback must copy the data it wants to keep. Only valid for textures created
+ * from a file, memory or stream without KTX_TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT.
+ *
+ * @param texture  Texture pointer.
+ * @param iterCb   Callback receiving each level or face.
+ * @param userdata Pointer passed through to @p iterCb.
+ * @return KTX_SUCCESS on success, the callback's error if it stops early, or a KTX_error_code.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+KTX_error_code ris_ktxTexture2_IterateLoadLevelFaces(
+    ktxTexture2 *texture,
+    PFNKTXITERCB iterCb,
+    void *userdata);
+
+// ---------------------------------------------------------------------------
+// Strings
+// ---------------------------------------------------------------------------
+
+/**
+ * @brief Get a human-readable string for a supercompression scheme.
+ *
+ * Wraps ktxSupercompressionSchemeString(). The returned string is static: do not free it.
+ *
+ * @param scheme The supercompression scheme.
+ * @return A null-terminated, statically allocated string.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+const char *ris_ktxSupercompressionSchemeString(ktxSupercmpScheme scheme);
+
+/**
+ * @brief Get a human-readable string for a Basis transcode target format.
+ *
+ * Wraps ktxTranscodeFormatString(). The returned string is static: do not free it.
+ *
+ * @param format The transcode target format.
+ * @return A null-terminated, statically allocated string.
+ * @note AI-generated documentation.
+ */
+API_EXPORT
+const char *ris_ktxTranscodeFormatString(ktx_transcode_fmt_e format);
 #ifdef __cplusplus
 } // extern "C"
 #endif

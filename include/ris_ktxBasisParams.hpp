@@ -203,6 +203,13 @@ typedef struct ris_ktxBasisParams {
      * @note AI-generated documentation.
      */
     uint32_t uastcRDONoMultithreading;
+
+    /**
+     * Set to 1 to forbid use of the SSE instruction set. Ignored if the CPU does not support SSE.
+     * NOTE: Use uint32_t (0 or 1) instead of bool for C# P/Invoke compatibility.
+     * @note AI-generated documentation.
+     */
+    uint32_t noSSE;
 } ris_ktxBasisParams;
 
 /**

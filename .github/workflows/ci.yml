@@ -30,3 +30,33 @@ jobs:
         run: |
           cd build
           if [ -f Release/ris_ktx2_tests.exe ]; then cd Release; cp -r ../test_files .; ./ris_ktx2_tests.exe --order decl; else ./ris_ktx2_tests --order decl; fi
+
+  # WebAssembly (Emscripten): single-threaded ris_ktx2 and multi-threaded ris_ktx2_mt.
+  wasm:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 7.0.5
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Set up vcpkg
+        run: |
+          git clone --depth 1 https://github.com/microsoft/vcpkg "$RUNNER_TEMP/vcpkg"
+          "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
+          echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
+      - name: Build single-threaded WASM
+        run: cmake --preset wasm-release && cmake --build --preset wasm-release
+      - name: Build multi-threaded WASM
+        run: cmake --preset wasm-mt-release && cmake --build --preset wasm-mt-release
+      - name: Smoke test
+        run: node wasm/smoke_test.mjs cmake-build-wasm-release/ris_ktx2.mjs
+      - name: Check outputs
+        run: |
+          ls -l cmake-build-wasm-release/ris_ktx2.{mjs,wasm,d.ts,d.mts} cmake-build-wasm-mt-release/ris_ktx2_mt.{mjs,wasm,d.ts,d.mts}
+          # Built with -sDYNAMIC_EXECUTION=0: no eval / new Function (CSP-friendly).
+          if grep -nE '\beval\(|\bnew Function\b' cmake-build-wasm-release/ris_ktx2.mjs cmake-build-wasm-mt-release/ris_ktx2_mt.mjs; then
+            echo "::error::eval or new Function found in the WASM output"; exit 1
+          fi

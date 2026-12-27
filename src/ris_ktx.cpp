@@ -33,7 +33,7 @@ API_EXPORT KTX_error_code ris_ktxTexture2_Create(
 	ktxCreateInfo.isArray = createInfo->isArray ? KTX_TRUE : KTX_FALSE;
 	ktxCreateInfo.generateMipmaps = createInfo->generateMipmaps ? KTX_TRUE : KTX_FALSE;
 	ktxCreateInfo.vkFormat = createInfo->vkFormat;
-	ktxCreateInfo.pDfd = nullptr; // Used only if vkFormat is VK_FORMAT_UNDEFINED, which we don't support for creation at this time.
+	ktxCreateInfo.pDfd = createInfo->pDfd; // Used only if vkFormat is VK_FORMAT_UNDEFINED.
 	ktxCreateInfo.glInternalformat = 0; // Ignored when creating a ktxTexture2, as it's used by ktxTexture1, but must be set to 0 to avoid validation errors in ktxTexture2_Create().
 
 	ktxTextureCreateStorageEnum storageAllocationEnum = static_cast<ktxTextureCreateStorageEnum>(storageAllocation);
@@ -62,6 +62,36 @@ API_EXPORT KTX_error_code ris_ktxTexture2_CreateFromMemory(
 		return KTX_INVALID_VALUE;
 	}
 	return ktxTexture2_CreateFromMemory(bytes, size, createFlags, newTex);
+}
+
+API_EXPORT KTX_error_code ris_ktxTexture2_CreateFromStdioStream(
+	FILE* stdioStream,
+	ktxTextureCreateFlags createFlags,
+	ktxTexture2** newTex)
+{
+	ris_ktxLogging_MaybeInitFromEnv();
+	if (stdioStream == nullptr || newTex == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_CreateFromStdioStream: stdioStream or newTex is null");
+		if (newTex != nullptr) *newTex = nullptr;
+		return KTX_INVALID_VALUE;
+	}
+	return ktxTexture2_CreateFromStdioStream(stdioStream, createFlags, newTex);
+}
+
+API_EXPORT KTX_error_code ris_ktxTexture2_CreateFromStream(
+	ktxStream* stream,
+	ktxTextureCreateFlags createFlags,
+	ktxTexture2** newTex)
+{
+	ris_ktxLogging_MaybeInitFromEnv();
+	if (stream == nullptr || newTex == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_CreateFromStream: stream or newTex is null");
+		if (newTex != nullptr) *newTex = nullptr;
+		return KTX_INVALID_VALUE;
+	}
+	return ktxTexture2_CreateFromStream(stream, createFlags, newTex);
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_CreateCopy( ktxTexture2 *orig, ktxTexture2 **newTex) {
@@ -100,6 +130,30 @@ API_EXPORT KTX_error_code ris_ktxTexture2_WriteToMemory(
 	return ktxTexture_WriteToMemory(ktxTexture(This), bytes, size);
 }
 
+API_EXPORT KTX_error_code ris_ktxTexture2_WriteToStdioStream(
+	ktxTexture2* This,
+	FILE* dstsstr)
+{
+	if (This == nullptr || dstsstr == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_WriteToStdioStream: This or dstsstr is null");
+		return KTX_INVALID_VALUE;
+	}
+	return ktxTexture2_WriteToStdioStream(This, dstsstr);
+}
+
+API_EXPORT KTX_error_code ris_ktxTexture2_WriteToStream(
+	ktxTexture2* This,
+	ktxStream* dststr)
+{
+	if (This == nullptr || dststr == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_WriteToStream: This or dststr is null");
+		return KTX_INVALID_VALUE;
+	}
+	return ktxTexture2_WriteToStream(This, dststr);
+}
+
 API_EXPORT void ris_ktxTexture2_FreeMemory(uint8_t* bytes)
 {
 	// libktx allocates the WriteToMemory block with malloc.
@@ -133,6 +187,28 @@ API_EXPORT KTX_error_code ris_ktxTexture2_SetImageFromMemory(
 	}
 
 	return ktxTexture_SetImageFromMemory(ktxTexture(This), level, layer, faceSlice, src, srcSize);
+}
+
+API_EXPORT KTX_error_code ris_ktxTexture2_SetImageFromStdioStream(
+	ktxTexture2* This,
+	uint32_t level,
+	uint32_t layer,
+	uint32_t faceSlice,
+	FILE* src,
+	size_t srcSize)
+{
+	if (This == nullptr || src == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_SetImageFromStdioStream: This or src is null");
+		return KTX_INVALID_VALUE;
+	}
+
+	if (ris_ktxLogging_IsEnabled()) {
+		ris_ktxLogDebug("ris_ktxTexture2_SetImageFromStdioStream: level=%u, layer=%u, faceSlice=%u, src=%p, srcSize=%zu",
+			level, layer, faceSlice, static_cast<const void*>(src), srcSize);
+	}
+
+	return ktxTexture_SetImageFromStdioStream(ktxTexture(This), level, layer, faceSlice, src, srcSize);
 }
 
 API_EXPORT KTX_error_code ris_ktxTexture2_CompressBasis(ktxTexture2* This, uint32_t quality)
@@ -175,6 +251,7 @@ API_EXPORT KTX_error_code ris_ktxTexture2_CompressBasisEx(
 		ktxParams.inputSwizzle[i] = params->inputSwizzle[i];
 	}
 	ktxParams.verbose = params->verbose;
+	ktxParams.noSSE = params->noSSE ? KTX_TRUE : KTX_FALSE;
 
 	if (ris_ktxLogging_IsEnabled()) {
 		char swizzle[5] = { params->inputSwizzle[0], params->inputSwizzle[1],
@@ -1054,6 +1131,116 @@ API_EXPORT KTX_error_code ris_ktxTexture2_GLUpload(
 API_EXPORT const char* ris_ktxErrorString(KTX_error_code error)
 {
 	return ktxErrorString(error);
+}
+
+#pragma endregion
+
+// ---------------------------------------------------------------------------
+// Video
+// ---------------------------------------------------------------------------
+#pragma region Video
+
+API_EXPORT uint32_t ris_ktxTexture2_IsVideo(const ktxTexture2* This)
+{
+	if (This == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_IsVideo: This is null");
+		return 0;
+	}
+	return This->isVideo ? 1 : 0;
+}
+
+API_EXPORT uint32_t ris_ktxTexture2_GetDuration(const ktxTexture2* This)
+{
+	if (This == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_GetDuration: This is null");
+		return 0;
+	}
+	return This->duration;
+}
+
+API_EXPORT uint32_t ris_ktxTexture2_GetTimescale(const ktxTexture2* This)
+{
+	if (This == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_GetTimescale: This is null");
+		return 0;
+	}
+	return This->timescale;
+}
+
+API_EXPORT uint32_t ris_ktxTexture2_GetLoopcount(const ktxTexture2* This)
+{
+	if (This == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_GetLoopcount: This is null");
+		return 0;
+	}
+	return This->loopcount;
+}
+
+#pragma endregion
+
+// ---------------------------------------------------------------------------
+// Iteration
+// ---------------------------------------------------------------------------
+#pragma region Iteration
+
+API_EXPORT KTX_error_code ris_ktxTexture2_IterateLevels(
+	ktxTexture2* texture,
+	PFNKTXITERCB iterCb,
+	void* userdata)
+{
+	if (texture == nullptr || iterCb == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_IterateLevels: texture or iterCb is null");
+		return KTX_INVALID_VALUE;
+	}
+	return ktxTexture_IterateLevels(ktxTexture(texture), iterCb, userdata);
+}
+
+API_EXPORT KTX_error_code ris_ktxTexture2_IterateLevelFaces(
+	ktxTexture2* texture,
+	PFNKTXITERCB iterCb,
+	void* userdata)
+{
+	if (texture == nullptr || iterCb == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_IterateLevelFaces: texture or iterCb is null");
+		return KTX_INVALID_VALUE;
+	}
+	return ktxTexture_IterateLevelFaces(ktxTexture(texture), iterCb, userdata);
+}
+
+API_EXPORT KTX_error_code ris_ktxTexture2_IterateLoadLevelFaces(
+	ktxTexture2* texture,
+	PFNKTXITERCB iterCb,
+	void* userdata)
+{
+	if (texture == nullptr || iterCb == nullptr)
+	{
+		if (ris_ktxLogging_IsEnabled()) ris_ktxLogError("ris_ktxTexture2_IterateLoadLevelFaces: texture or iterCb is null");
+		return KTX_INVALID_VALUE;
+	}
+	return ktxTexture_IterateLoadLevelFaces(ktxTexture(texture), iterCb, userdata);
+}
+
+#pragma endregion
+
+// ---------------------------------------------------------------------------
+// Strings
+// ---------------------------------------------------------------------------
+#pragma region Strings
+
+API_EXPORT const char* ris_ktxSupercompressionSchemeString(ktxSupercmpScheme scheme)
+{
+	return ktxSupercompressionSchemeString(scheme);
+}
+
+API_EXPORT const char* ris_ktxTranscodeFormatString(ktx_transcode_fmt_e format)
+{
+	return ktxTranscodeFormatString(format);
 }
 
 #pragma endregion

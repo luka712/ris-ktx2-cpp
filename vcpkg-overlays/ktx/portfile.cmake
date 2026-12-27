@@ -41,6 +41,7 @@ vcpkg_check_features(OUT_FEATURE_OPTIONS FEATURE_OPTIONS
     FEATURES
         tools   KTX_FEATURE_TOOLS
         vulkan  KTX_FEATURE_VK_UPLOAD
+        gl      KTX_FEATURE_GL_UPLOAD
 )
 
 vcpkg_cmake_configure(

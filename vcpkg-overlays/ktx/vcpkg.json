@@ -30,8 +30,11 @@
       ]
     },
     "vulkan": {
-      "description": "Build Vulkan support",
+      "description": "Build Vulkan texture upload",
       "supports": "!emscripten"
+    },
+    "gl": {
+      "description": "Build OpenGL texture upload"
     }
   }
 }
