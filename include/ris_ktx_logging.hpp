@@ -44,5 +44,7 @@ uint32_t ris_ktxTexture2_IsLoggingEnabled(void);
 
 bool ris_ktxLogging_IsEnabled();
 void ris_ktxLogging_MaybeInitFromEnv();
+void ris_ktxLogError(const char* fmt, ...);
+void ris_ktxLogDebug(const char* fmt, ...);
 
 #endif

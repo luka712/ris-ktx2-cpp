@@ -1,6 +1,10 @@
 {
   "version": 6,
-  "cmakeMinimumRequired": { "major": 3, "minor": 30, "patch": 0 },
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 30,
+    "patch": 0
+  },
   "configurePresets": [
     {
       "name": "base",
@@ -16,13 +20,17 @@
       "name": "debug",
       "displayName": "Debug (vcpkg)",
       "inherits": "base",
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
     },
     {
       "name": "release",
       "displayName": "Release (vcpkg)",
       "inherits": "base",
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
     },
     {
       "name": "arm64-linux",
@@ -43,19 +51,106 @@
       "name": "debug-arm64",
       "displayName": "Debug ARM64 (vcpkg)",
       "inherits": "arm64-linux",
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
     },
     {
       "name": "release-arm64",
       "displayName": "Release ARM64 (vcpkg)",
       "inherits": "arm64-linux",
-      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "wasm-base",
+      "hidden": true,
+      "inherits": "base",
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "wasm32-emscripten",
+        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "$env{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
+        "VCPKG_MANIFEST_NO_DEFAULT_FEATURES": "ON",
+        "RIS_KTX2_BUILD_TESTS": "OFF",
+        "RIS_KTX2_BUILD_WASM": "ON",
+        "VCPKG_OVERLAY_PORTS": "${sourceDir}/vcpkg-overlays"
+      }
+    },
+    {
+      "name": "wasm-debug",
+      "displayName": "Debug WASM (Emscripten + vcpkg)",
+      "inherits": "wasm-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "wasm-release",
+      "displayName": "Release WASM (Emscripten + vcpkg)",
+      "inherits": "wasm-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "wasm-mt-base",
+      "hidden": true,
+      "inherits": "wasm-base",
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "wasm32-emscripten-mt",
+        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/vcpkg-triplets",
+        "RIS_KTX2_WASM_PTHREADS": "ON"
+      }
+    },
+    {
+      "name": "wasm-mt-debug",
+      "displayName": "Debug WASM Pthreads (Emscripten + vcpkg)",
+      "inherits": "wasm-mt-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "wasm-mt-release",
+      "displayName": "Release WASM Pthreads (Emscripten + vcpkg)",
+      "inherits": "wasm-mt-base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
     }
   ],
   "buildPresets": [
-    { "name": "debug", "configurePreset": "debug" },
-    { "name": "release", "configurePreset": "release" },
-    { "name": "debug-arm64", "configurePreset": "debug-arm64" },
-    { "name": "release-arm64", "configurePreset": "release-arm64" }
+    {
+      "name": "debug",
+      "configurePreset": "debug"
+    },
+    {
+      "name": "release",
+      "configurePreset": "release"
+    },
+    {
+      "name": "debug-arm64",
+      "configurePreset": "debug-arm64"
+    },
+    {
+      "name": "release-arm64",
+      "configurePreset": "release-arm64"
+    },
+    {
+      "name": "wasm-debug",
+      "configurePreset": "wasm-debug"
+    },
+    {
+      "name": "wasm-release",
+      "configurePreset": "wasm-release"
+    },
+    {
+      "name": "wasm-mt-debug",
+      "configurePreset": "wasm-mt-debug"
+    },
+    {
+      "name": "wasm-mt-release",
+      "configurePreset": "wasm-mt-release"
+    }
   ]
 }

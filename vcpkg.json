@@ -10,16 +10,44 @@
       "name": "ktx",
       "version>=": "4.4.2",
       "features": [
-        "vulkan"
+        {
+          "name": "vulkan",
+          "platform": "!emscripten"
+        }
       ]
     },
-    "spdlog",
     "vulkan-headers"
   ],
   "default-features": [
     "tests"
   ],
   "features": {
+    "vulkan": {
+      "description": "Vulkan texture upload (libktx ktxvulkan)",
+      "supports": "!emscripten",
+      "dependencies": [
+        {
+          "name": "ktx",
+          "features": [
+            "vulkan"
+          ]
+        }
+      ]
+    },
+    "gl": {
+      "description": "OpenGL texture upload (libktx GL loader)",
+      "dependencies": [
+        {
+          "name": "ktx",
+          "features": [
+            "gl"
+          ]
+        }
+      ]
+    },
+    "wgpu": {
+      "description": "WebGPU texture upload (vendored webgpu.h, no extra packages)"
+    },
     "examples": {
       "description": "Dependencies for building the example programs in examples/",
       "dependencies": [
@@ -72,6 +100,30 @@
           "platform": "linux"
         },
         "volk"
+      ]
+    },
+    "imgui-example": {
+      "description": "Dependencies for building the SDL3 + Dear ImGui KTX2 properties example (examples/imgui_properties)",
+      "dependencies": [
+        "sdl3",
+        {
+          "name": "dbus",
+          "default-features": false,
+          "platform": "linux"
+        },
+        {
+          "name": "glad",
+          "features": [
+            "gl-api-33"
+          ]
+        },
+        {
+          "name": "imgui",
+          "features": [
+            "sdl3-binding",
+            "opengl3-binding"
+          ]
+        }
       ]
     },
     "tests": {

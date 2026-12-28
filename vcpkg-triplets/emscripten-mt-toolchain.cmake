@@ -1,0 +1,16 @@
+if(NOT DEFINED ENV{EMSCRIPTEN_ROOT})
+    find_path(_RIS_EMSCRIPTEN_ROOT "emcc")
+else()
+    set(_RIS_EMSCRIPTEN_ROOT "$ENV{EMSCRIPTEN_ROOT}")
+endif()
+if(NOT _RIS_EMSCRIPTEN_ROOT)
+    set(_RIS_EMSCRIPTEN_ROOT "$ENV{EMSDK}/upstream/emscripten")
+endif()
+
+include("${_RIS_EMSCRIPTEN_ROOT}/cmake/Modules/Platform/Emscripten.cmake")
+
+string(APPEND CMAKE_C_FLAGS_INIT " -pthread")
+string(APPEND CMAKE_CXX_FLAGS_INIT " -pthread")
+string(APPEND CMAKE_EXE_LINKER_FLAGS_INIT " -pthread")
+string(APPEND CMAKE_MODULE_LINKER_FLAGS_INIT " -pthread")
+string(APPEND CMAKE_SHARED_LINKER_FLAGS_INIT " -pthread")

@@ -2,7 +2,6 @@
 #include <ris_ktx.hpp>
 #include <iostream>
 #include <filesystem>
-#include <spdlog/spdlog.h>
 #include "test_utilities.hpp"
 
 TEST_CASE("ktx - Write astc",
@@ -47,7 +46,7 @@ TEST_CASE("ktx - Load astc and confirm properties",
           "[ris_ktx_texture_load_and_confirm_properties_test]")
 {
     ktxTexture2* texture = nullptr;
-    auto errorCode = ktxTexture2_CreateFromNamedFile(TEST_OUTPUST_ASTC, KTX_TEXTURE_CREATE_NO_FLAGS, &texture);
+    auto errorCode = ris_ktxTexture2_CreateFromNamedFile(TEST_OUTPUST_ASTC, KTX_TEXTURE_CREATE_NO_FLAGS, &texture);
 
     REQUIRE(errorCode == KTX_SUCCESS);
     REQUIRE(texture != nullptr);

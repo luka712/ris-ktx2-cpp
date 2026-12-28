@@ -19,6 +19,7 @@ Every release contains one archive per platform plus `SHA256SUMS.txt`:
 | `ris_ktx2-v<version>-osx-arm64.tar.gz` | macOS Apple Silicon |
 | `ris_ktx2-v<version>-ios-xcframework.zip` | iOS and iPadOS (device arm64 + simulator arm64), static |
 | `ris_ktx2-v<version>-android.zip` | Android (`arm64-v8a`, `x86_64`), API 28+ |
+| `ris_ktx2-v<version>-wasm.tar.gz` | WebAssembly: single-threaded `ris_ktx2` and multi-threaded `ris_ktx2_mt` ES modules with TypeScript declarations |
 
 Each archive is self-contained (libktx and spdlog are linked statically into the shared library) and has the layout:
 
