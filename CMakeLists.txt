@@ -24,7 +24,7 @@ if(DEFINED VCPKG_TARGET_TRIPLET AND VCPKG_TARGET_TRIPLET MATCHES "emscripten")
 endif()
 
 project(ris_ktx2
-        VERSION 0.1.0
+        VERSION 0.2.0
         DESCRIPTION "Thin C ABI wrapper around Khronos KTX-Software (libktx) and C++ library"
         HOMEPAGE_URL "https://github.com/luka712/ris-ktx2-cpp"
         LANGUAGES CXX)
