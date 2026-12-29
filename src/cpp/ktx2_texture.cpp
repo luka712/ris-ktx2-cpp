@@ -46,7 +46,6 @@ Ktx2Texture::Ktx2Texture(const uint8_t* bytes, size_t size, TextureCreateFlags c
       bytes, size, static_cast<ktxTextureCreateFlags>(create_flags), &texture_));
 }
 
-#if !defined(RIS_KTX2_WINDOWS_SHARED_CONSUMER)
 Ktx2Texture::Ktx2Texture(FILE* stdio_stream, TextureCreateFlags create_flags) {
   if (stdio_stream == nullptr) {
     last_error_ = KtxErrorCode::InvalidValue;
@@ -55,7 +54,6 @@ Ktx2Texture::Ktx2Texture(FILE* stdio_stream, TextureCreateFlags create_flags) {
   last_error_ = static_cast<KtxErrorCode>(ris_ktxTexture2_CreateFromStdioStream(
       stdio_stream, static_cast<ktxTextureCreateFlags>(create_flags), &texture_));
 }
-#endif
 
 Ktx2Texture::Ktx2Texture(ktxStream* stream, TextureCreateFlags create_flags) {
   if (stream == nullptr) {
@@ -128,14 +126,12 @@ KtxErrorCode Ktx2Texture::WriteToMemory(uint8_t** bytes, size_t* size) const {
   return static_cast<KtxErrorCode>(ris_ktxTexture2_WriteToMemory(texture_, bytes, size));
 }
 
-#if !defined(RIS_KTX2_WINDOWS_SHARED_CONSUMER)
 KtxErrorCode Ktx2Texture::WriteToStdioStream(FILE* dst_stream) const {
   if (texture_ == nullptr || dst_stream == nullptr) {
     return KtxErrorCode::InvalidValue;
   }
   return static_cast<KtxErrorCode>(ris_ktxTexture2_WriteToStdioStream(texture_, dst_stream));
 }
-#endif
 
 KtxErrorCode Ktx2Texture::WriteToStream(ktxStream* dst_stream) const {
   if (texture_ == nullptr || dst_stream == nullptr) {
@@ -154,7 +150,6 @@ KtxErrorCode Ktx2Texture::SetImageFromMemory(uint32_t level, uint32_t layer, uin
       ris_ktxTexture2_SetImageFromMemory(texture_, level, layer, face_slice, src, src_size));
 }
 
-#if !defined(RIS_KTX2_WINDOWS_SHARED_CONSUMER)
 KtxErrorCode Ktx2Texture::SetImageFromStdioStream(uint32_t level, uint32_t layer,
                                                  uint32_t face_slice, FILE* src, size_t src_size) {
   if (texture_ == nullptr || src == nullptr) {
@@ -163,7 +158,6 @@ KtxErrorCode Ktx2Texture::SetImageFromStdioStream(uint32_t level, uint32_t layer
   return static_cast<KtxErrorCode>(
       ris_ktxTexture2_SetImageFromStdioStream(texture_, level, layer, face_slice, src, src_size));
 }
-#endif
 
 KtxErrorCode Ktx2Texture::CompressBasis(uint32_t quality) {
   if (texture_ == nullptr) {

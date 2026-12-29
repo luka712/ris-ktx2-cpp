@@ -54,8 +54,8 @@ jobs:
         include:
           - { os: ubuntu-24.04,    rid: linux-x64,   triplet: x64-linux }
           - { os: ubuntu-24.04-arm, rid: linux-arm64, triplet: arm64-linux }
-          - { os: windows-latest,   rid: win-x64,     triplet: x64-windows-static }
-          - { os: windows-11-arm,   rid: win-arm64,   triplet: arm64-windows-static }
+          - { os: windows-latest,   rid: win-x64,     triplet: x64-windows-static-md }
+          - { os: windows-11-arm,   rid: win-arm64,   triplet: arm64-windows-static-md }
           - { os: macos-15,         rid: osx-arm64,   triplet: arm64-osx }
     runs-on: ${{ matrix.os }}
     env:
@@ -75,15 +75,13 @@ jobs:
           "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.$([ "$RUNNER_OS" = Windows ] && echo bat || echo sh)" -disableMetrics
           echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
 
-      # Dependencies (ktx, spdlog) are linked statically into the shared library, so each zip is self-contained.
+      # Dependencies (ktx, zstd) are linked statically into the shared library.
+      # Windows uses the *-windows-static-md triplets and the default dynamic CRT (/MD).
       - name: Configure
         shell: bash
         run: |
-          # The *-windows-static triplets build dependencies with /MT, so the DLL must use /MT too.
-          RUNTIME=""
-          if [ "$RUNNER_OS" = Windows ]; then RUNTIME="-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded"; fi
           cmake -B build -S . -DCMAKE_BUILD_TYPE=Release \
-            -DBUILD_SHARED_LIBS=ON -DRIS_KTX2_BUILD_TESTS=ON $RUNTIME \
+            -DBUILD_SHARED_LIBS=ON -DRIS_KTX2_BUILD_TESTS=ON \
             -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
             -DVCPKG_TARGET_TRIPLET=${{ matrix.triplet }}
 

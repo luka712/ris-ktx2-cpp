@@ -21,7 +21,7 @@ Every release contains one archive per platform plus `SHA256SUMS.txt`:
 | `ris_ktx2-v<version>-android.zip` | Android (`arm64-v8a`, `x86_64`), API 28+ |
 | `ris_ktx2-v<version>-wasm.tar.gz` | WebAssembly: single-threaded `ris_ktx2` and multi-threaded `ris_ktx2_mt` ES modules with TypeScript declarations |
 
-Each archive is self-contained (libktx and spdlog are linked statically into the shared library) and has the layout:
+Each archive links libktx and its other native dependencies statically into the shared library. The Windows DLL uses the dynamic MSVC runtime, so the target machine needs the [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) (x64 or ARM64). The archive layout is:
 
 ```
 ris_ktx2-v<version>-<rid>/
@@ -57,6 +57,6 @@ On Android copy `jniLibs/` into the app (Unity: `Assets/Plugins/Android/libs/<ab
 
 ## Using a release
 
-- **C# (P/Invoke):** take the library from the archive for the platform (`bin/ris_ktx2.dll`, `lib/libris_ktx2.so`, `lib/libris_ktx2.dylib`) and ship it as `runtimes/<rid>/native/`.
+- **C# (P/Invoke):** take the library from the archive for the platform (`bin/ris_ktx2.dll`, `lib/libris_ktx2.so`, `lib/libris_ktx2.dylib`) and ship it as `runtimes/<rid>/native/`. On Windows, install the Visual C++ Redistributable on the target machine.
 - **C / C++:** add `include/` to the include path (headers are in `ris_ktx2/`) and link against `lib/`.
   The headers include `<ktx.h>` and `<vulkan/vulkan.h>`; install the KTX-Software and Vulkan headers for compilation only, no linking required.

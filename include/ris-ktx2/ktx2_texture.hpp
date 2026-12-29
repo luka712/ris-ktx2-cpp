@@ -14,7 +14,6 @@
 #include <vulkan/vulkan.h>
 
 #include "../macros.hpp"
-#include "../ris_ktx.hpp"
 #include "astc_params.hpp"
 #include "basis_params.hpp"
 #include "color_model.hpp"
@@ -44,7 +43,7 @@ namespace ris_ktx2 {
  * Fallible methods return KtxErrorCode rather than throwing exceptions.
  * The owned ktxTexture2 is destroyed automatically when the Ktx2Texture is destroyed or reset.
  */
-class RIS_KTX2_CXX_CLASS Ktx2Texture {
+class API_EXPORT Ktx2Texture {
  public:
   /** @brief Construct an empty (invalid) texture wrapper. */
   Ktx2Texture() noexcept = default;
@@ -58,7 +57,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @param file_path Path to the .ktx2 file.
    * @param create_flags Creation flags. Default TextureCreateFlags::LoadImageData.
    */
-  RIS_KTX2_CXX_API explicit Ktx2Texture(const char* file_path,
+  explicit Ktx2Texture(const char* file_path,
                        TextureCreateFlags create_flags = TextureCreateFlags::LoadImageData);
 
   /**
@@ -70,7 +69,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @param create_info Ktx2Texture dimensions, format and layout.
    * @param storage_allocation Whether to allocate image storage. Default TextureCreateStorage::AllocStorage.
    */
-  RIS_KTX2_CXX_API explicit Ktx2Texture(
+  explicit Ktx2Texture(
       const TextureCreateInfo& create_info,
       TextureCreateStorage storage_allocation = TextureCreateStorage::AllocStorage);
 
@@ -84,7 +83,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @param size Number of bytes.
    * @param create_flags Creation flags. Default TextureCreateFlags::LoadImageData.
    */
-  RIS_KTX2_CXX_API Ktx2Texture(const uint8_t* bytes, size_t size,
+  Ktx2Texture(const uint8_t* bytes, size_t size,
               TextureCreateFlags create_flags = TextureCreateFlags::LoadImageData);
 
   /**
@@ -98,20 +97,8 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @param create_flags Creation flags. Default TextureCreateFlags::LoadImageData.
    * @note AI-generated documentation.
    */
-#if defined(RIS_KTX2_WINDOWS_SHARED_CONSUMER)
   explicit Ktx2Texture(FILE* stdio_stream,
-                       TextureCreateFlags create_flags = TextureCreateFlags::LoadImageData) {
-    if (stdio_stream == nullptr) {
-      last_error_ = KtxErrorCode::InvalidValue;
-      return;
-    }
-    last_error_ = static_cast<KtxErrorCode>(ris_ktxTexture2_CreateFromStdioStream(
-        stdio_stream, static_cast<ktxTextureCreateFlags>(create_flags), &texture_));
-  }
-#else
-  RIS_KTX2_CXX_API explicit Ktx2Texture(
-      FILE* stdio_stream, TextureCreateFlags create_flags = TextureCreateFlags::LoadImageData);
-#endif
+                       TextureCreateFlags create_flags = TextureCreateFlags::LoadImageData);
 
   /**
    * @brief Load a KTX2 texture from a libktx ktxStream (e.g. a custom in-memory stream).
@@ -125,11 +112,11 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @param create_flags Creation flags. Default TextureCreateFlags::LoadImageData.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API explicit Ktx2Texture(ktxStream* stream,
+  explicit Ktx2Texture(ktxStream* stream,
                        TextureCreateFlags create_flags = TextureCreateFlags::LoadImageData);
 
   /** @brief Destroy the owned ktxTexture2 handle if valid. */
-  RIS_KTX2_CXX_API ~Ktx2Texture();
+  ~Ktx2Texture();
 
   Ktx2Texture(const Ktx2Texture&) = delete;
   Ktx2Texture& operator=(const Ktx2Texture&) = delete;
@@ -138,38 +125,38 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @brief Move-construct by transferring ownership from @p other.
    * @param other Source texture; left empty after the move.
    */
-  RIS_KTX2_CXX_API Ktx2Texture(Ktx2Texture&& other) noexcept;
+  Ktx2Texture(Ktx2Texture&& other) noexcept;
 
   /**
    * @brief Move-assign by destroying any currently owned handle and taking ownership from @p other.
    * @param other Source texture; left empty after the move.
    * @return Reference to this texture.
    */
-  RIS_KTX2_CXX_API Ktx2Texture& operator=(Ktx2Texture&& other) noexcept;
+  Ktx2Texture& operator=(Ktx2Texture&& other) noexcept;
 
   /**
    * @brief Check whether this wrapper currently owns a non-null ktxTexture2 handle.
    * @return True if valid, false if empty.
    */
-  RIS_KTX2_CXX_API bool IsValid() const noexcept;
+  bool IsValid() const noexcept;
 
   /**
    * @brief Boolean conversion equivalent to IsValid().
    * @return True if valid, false if empty.
    */
-  RIS_KTX2_CXX_API explicit operator bool() const noexcept;
+  explicit operator bool() const noexcept;
 
   /**
    * @brief Return the error code of the constructor that created this texture
    * (KtxErrorCode::Success if it succeeded).
    */
-  RIS_KTX2_CXX_API KtxErrorCode GetLastError() const noexcept;
+  KtxErrorCode GetLastError() const noexcept;
 
   /**
    * @brief Destroy the owned texture and leave this wrapper empty.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API void Reset() noexcept;
+  void Reset() noexcept;
 
   // -------------------------------------------------------------------------
   // Creation
@@ -181,7 +168,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, KtxErrorCode::InvalidValue if this texture is empty, or another KtxErrorCode.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode CreateCopy(Ktx2Texture& out_texture) const;
+  KtxErrorCode CreateCopy(Ktx2Texture& out_texture) const;
 
   // -------------------------------------------------------------------------
   // File & Memory I/O
@@ -193,7 +180,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, KtxErrorCode::InvalidValue if empty or @p dst_name is null, or another KtxErrorCode.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode WriteToNamedFile(const char* dst_name) const;
+  KtxErrorCode WriteToNamedFile(const char* dst_name) const;
 
   /**
    * @brief Serialize this texture into a newly allocated memory buffer.
@@ -205,7 +192,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, KtxErrorCode::InvalidValue if empty or an output pointer is null, or another KtxErrorCode.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode WriteToMemory(uint8_t** bytes, size_t* size) const;
+  KtxErrorCode WriteToMemory(uint8_t** bytes, size_t* size) const;
 
   /**
    * @brief Write this texture to an open stdio stream.
@@ -217,16 +204,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, KtxErrorCode::InvalidValue if empty or @p dst_stream is null, or another KtxErrorCode.
    * @note AI-generated documentation.
    */
-#if defined(RIS_KTX2_WINDOWS_SHARED_CONSUMER)
-  KtxErrorCode WriteToStdioStream(FILE* dst_stream) const {
-    if (texture_ == nullptr || dst_stream == nullptr) {
-      return KtxErrorCode::InvalidValue;
-    }
-    return static_cast<KtxErrorCode>(ris_ktxTexture2_WriteToStdioStream(texture_, dst_stream));
-  }
-#else
-  RIS_KTX2_CXX_API KtxErrorCode WriteToStdioStream(FILE* dst_stream) const;
-#endif
+  KtxErrorCode WriteToStdioStream(FILE* dst_stream) const;
 
   /**
    * @brief Write this texture to a libktx ktxStream (e.g. a custom in-memory stream).
@@ -238,14 +216,14 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, KtxErrorCode::InvalidValue if empty or @p dst_stream is null, or another KtxErrorCode.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode WriteToStream(ktxStream* dst_stream) const;
+  KtxErrorCode WriteToStream(ktxStream* dst_stream) const;
 
   /**
    * @brief Free a buffer returned by WriteToMemory().
    * @param bytes Pointer returned by WriteToMemory(), or nullptr.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API static void FreeMemory(uint8_t* bytes);
+  static void FreeMemory(uint8_t* bytes);
 
   // -------------------------------------------------------------------------
   // Image Data, Compression, Transcoding & Conversion
@@ -261,7 +239,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, or a KtxErrorCode on failure.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode SetImageFromMemory(uint32_t level, uint32_t layer, uint32_t face_slice,
+  KtxErrorCode SetImageFromMemory(uint32_t level, uint32_t layer, uint32_t face_slice,
                                   const uint8_t* src, size_t src_size);
 
   /**
@@ -278,20 +256,8 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, KtxErrorCode::InvalidValue if empty or @p src is null, or another KtxErrorCode.
    * @note AI-generated documentation.
    */
-#if defined(RIS_KTX2_WINDOWS_SHARED_CONSUMER)
   KtxErrorCode SetImageFromStdioStream(uint32_t level, uint32_t layer, uint32_t face_slice, FILE* src,
-                                      size_t src_size) {
-    if (texture_ == nullptr || src == nullptr) {
-      return KtxErrorCode::InvalidValue;
-    }
-    return static_cast<KtxErrorCode>(
-        ris_ktxTexture2_SetImageFromStdioStream(texture_, level, layer, face_slice, src, src_size));
-  }
-#else
-  RIS_KTX2_CXX_API KtxErrorCode SetImageFromStdioStream(uint32_t level, uint32_t layer,
-                                                       uint32_t face_slice, FILE* src,
-                                                       size_t src_size);
-#endif
+                                      size_t src_size);
 
   /**
    * @brief Compress this texture with Basis Universal (ETC1S) using a quality level.
@@ -299,7 +265,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, or a KtxErrorCode on failure.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode CompressBasis(uint32_t quality);
+  KtxErrorCode CompressBasis(uint32_t quality);
 
   /**
    * @brief Compress this texture with Basis Universal (ETC1S or UASTC) using extended parameters.
@@ -307,7 +273,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, or a KtxErrorCode on failure.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode CompressBasisEx(const BasisParams& params);
+  KtxErrorCode CompressBasisEx(const BasisParams& params);
 
   /**
    * @brief Compress this texture with ASTC using a quality level.
@@ -315,7 +281,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, or a KtxErrorCode on failure.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode CompressAstc(uint32_t quality);
+  KtxErrorCode CompressAstc(uint32_t quality);
 
   /**
    * @brief Compress this texture with ASTC using extended parameters.
@@ -323,7 +289,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, or a KtxErrorCode on failure.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode CompressAstcEx(const AstcParams& params);
+  KtxErrorCode CompressAstcEx(const AstcParams& params);
 
   /**
    * @brief Transcode Basis Universal data in this texture to a target GPU/uncompressed format.
@@ -332,7 +298,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, or a KtxErrorCode on failure.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode TranscodeBasis(TranscodeFormat fmt,
+  KtxErrorCode TranscodeBasis(TranscodeFormat fmt,
                               TranscodeFlags transcode_flags = TranscodeFlags::None);
 
   /**
@@ -340,7 +306,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, or a KtxErrorCode on failure.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode DecodeAstc();
+  KtxErrorCode DecodeAstc();
 
   /**
    * @brief Convert an uncompressed RGBA8 texture into a new 16-bit compact packed-format texture.
@@ -354,7 +320,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    *         KtxErrorCode::InvalidOperation if not uncompressed RGBA8, or another KtxErrorCode.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode ConvertCompact(VkFormat vk_format, Ktx2Texture& out_texture) const;
+  KtxErrorCode ConvertCompact(VkFormat vk_format, Ktx2Texture& out_texture) const;
 
   /**
    * @brief Apply ZLIB supercompression to this texture.
@@ -362,7 +328,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, or a KtxErrorCode on failure.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode DeflateZlib(uint32_t level);
+  KtxErrorCode DeflateZlib(uint32_t level);
 
   /**
    * @brief Apply Zstandard supercompression to this texture.
@@ -370,35 +336,35 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, or a KtxErrorCode on failure.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode DeflateZstd(uint32_t level);
+  KtxErrorCode DeflateZstd(uint32_t level);
 
   // -------------------------------------------------------------------------
   // Queries
   // -------------------------------------------------------------------------
 
   /** @brief Return base mip width in texels, or 0 if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint32_t GetWidth() const;
+  uint32_t GetWidth() const;
 
   /** @brief Return base mip height in texels, or 0 if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint32_t GetHeight() const;
+  uint32_t GetHeight() const;
 
   /** @brief Return base mip depth in texels, or 0 if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint32_t GetDepth() const;
+  uint32_t GetDepth() const;
 
   /** @brief Return number of texture dimensions (1, 2, or 3), or 0 if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint32_t GetNumDimensions() const;
+  uint32_t GetNumDimensions() const;
 
   /** @brief Return true if the texture uses a block-compressed format. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API bool IsCompressed() const;
+  bool IsCompressed() const;
 
   /** @brief Return true if mipmaps are marked to be generated on upload. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API bool GetGenerateMipmaps() const;
+  bool GetGenerateMipmaps() const;
 
   /** @brief Return total size of the texture's image data buffer in bytes, or 0 if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API size_t GetDataSize() const;
+  size_t GetDataSize() const;
 
   /** @brief Return the uncompressed size of the texture's image data in bytes, or 0 if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API size_t GetDataSizeUncompressed() const;
+  size_t GetDataSizeUncompressed() const;
 
   /**
    * @brief Load image data from the texture's underlying stream (deferred loading).
@@ -411,7 +377,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, or a KtxErrorCode on failure.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode LoadImageData(uint8_t* buffer = nullptr, size_t buffer_size = 0);
+  KtxErrorCode LoadImageData(uint8_t* buffer = nullptr, size_t buffer_size = 0);
 
   /**
    * @brief Load deflated (supercompressed) image data without inflating.
@@ -423,46 +389,46 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, or a KtxErrorCode on failure.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode LoadDeflatedImageData(uint8_t* buffer = nullptr, size_t buffer_size = 0);
+  KtxErrorCode LoadDeflatedImageData(uint8_t* buffer = nullptr, size_t buffer_size = 0);
 
   /** @brief Return raw pointer to the texture's image data (pData), or nullptr if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API unsigned char* GetPData() const;
+  unsigned char* GetPData() const;
 
   /** @brief Return number of mip levels, or 0 if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint32_t GetNumLevels() const;
+  uint32_t GetNumLevels() const;
 
   /** @brief Return number of array layers, or 0 if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint32_t GetNumLayers() const;
+  uint32_t GetNumLayers() const;
 
   /** @brief Return true if this is an array texture. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API bool IsArray() const;
+  bool IsArray() const;
 
   /** @brief Return number of faces (6 for cubemaps, 1 otherwise), or 0 if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint32_t GetNumFaces() const;
+  uint32_t GetNumFaces() const;
 
   /** @brief Return true if this is a cubemap texture. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API bool IsCubemap() const;
+  bool IsCubemap() const;
 
   /** @brief Return row pitch in bytes for @p level, or 0 if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint32_t GetRowPitch(uint32_t level) const;
+  uint32_t GetRowPitch(uint32_t level) const;
 
   /**
    * @brief Return the size in bytes of an element of a texture's images.
    * For uncompressed textures an element is one texel. For compressed textures it is one block.
    */
-  RIS_KTX2_CXX_API uint32_t GetElementSize() const;
+  uint32_t GetElementSize() const;
 
   /** @brief Return the texture's VkFormat, or VK_FORMAT_UNDEFINED if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API VkFormat GetVkFormat() const;
+  VkFormat GetVkFormat() const;
 
   /** @brief Return pointer to image data via ktxTexture_GetData(), or nullptr if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint8_t* GetData() const;
+  uint8_t* GetData() const;
 
   /** @brief Return true if this texture requires Basis Universal transcoding before upload. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API bool NeedsTranscoding() const;
+  bool NeedsTranscoding() const;
 
   /** @brief Return size in bytes of one image slice at @p level, or 0 if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API size_t GetImageSize(uint32_t level) const;
+  size_t GetImageSize(uint32_t level) const;
 
   /**
    * @brief Calculate & return the size in bytes of all the images in the specified mip level.
@@ -470,23 +436,23 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * in the level and for 3D textures, the size of all depth slices in the level.
    * @param level The level of interest.
    */
-  RIS_KTX2_CXX_API size_t GetLevelSize(uint32_t level) const;
+  size_t GetLevelSize(uint32_t level) const;
 
   /** @brief Return the texture's supercompression scheme, or SupercompressionScheme::None if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API SupercompressionScheme GetSupercompressionScheme() const;
+  SupercompressionScheme GetSupercompressionScheme() const;
 
   /** @brief Get the byte offset of an image slice within GetData(). @note AI-generated documentation. */
-  RIS_KTX2_CXX_API KtxErrorCode GetImageOffset(uint32_t level, uint32_t layer, uint32_t face_slice,
+  KtxErrorCode GetImageOffset(uint32_t level, uint32_t layer, uint32_t face_slice,
                               size_t* out_offset) const;
 
   /** @brief Return the KHR Data Format color model, or ColorModel::Unspecified if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API ColorModel GetColorModel() const;
+  ColorModel GetColorModel() const;
 
   /** @brief Return the KHR Data Format transfer function, or TransferFunction::Unspecified if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API TransferFunction GetTransferFunction() const;
+  TransferFunction GetTransferFunction() const;
 
   /** @brief Return the KHR Data Format color primaries, or Primaries::Unspecified if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API Primaries GetPrimaries() const;
+  Primaries GetPrimaries() const;
 
   /**
    * @brief Set the KHR Data Format transfer function (OETF) in the texture's DFD.
@@ -494,7 +460,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, or a KtxErrorCode on failure.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode SetTransferFunction(TransferFunction transfer_function);
+  KtxErrorCode SetTransferFunction(TransferFunction transfer_function);
 
   /**
    * @brief Set the KHR Data Format color primaries in the texture's DFD.
@@ -502,53 +468,53 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, or a KtxErrorCode on failure.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode SetPrimaries(Primaries primaries);
+  KtxErrorCode SetPrimaries(Primaries primaries);
 
   /** @brief Return true if the texture uses premultiplied alpha. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API bool GetPremultipliedAlpha() const;
+  bool GetPremultipliedAlpha() const;
 
   /** @brief Return number of color components in the texture format, or 0 if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint32_t GetNumComponents() const;
+  uint32_t GetNumComponents() const;
 
   /** @brief Query component count and per-component byte length. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API KtxErrorCode GetComponentInfo(uint32_t* num_components, uint32_t* component_byte_length) const;
+  KtxErrorCode GetComponentInfo(uint32_t* num_components, uint32_t* component_byte_length) const;
 
   /** @brief Return pointer to the raw KHR Data Format Descriptor (DFD), or nullptr if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint32_t* GetDfd() const;
+  uint32_t* GetDfd() const;
 
   /** @brief Return size of the DFD in bytes, or 0 if empty or absent. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint32_t GetDfdSize() const;
+  uint32_t GetDfdSize() const;
 
   /** @brief Query the texture's X, Y, and Z orientation values. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API KtxErrorCode GetOrientation(ktxOrientationX* x, ktxOrientationY* y, ktxOrientationZ* z) const;
+  KtxErrorCode GetOrientation(ktxOrientationX* x, ktxOrientationY* y, ktxOrientationZ* z) const;
 
   /**
    * @brief Check whether the texture is a video texture.
    * @return True if the texture is a video texture, false otherwise or if the texture is invalid.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API bool IsVideo() const;
+  bool IsVideo() const;
 
   /**
    * @brief Get the duration of the video texture.
    * @return Video duration in timescale units, or 0 if the texture is invalid.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API std::uint32_t GetDuration() const;
+  std::uint32_t GetDuration() const;
 
   /**
    * @brief Get the timescale of the video texture.
    * @return Timescale (units per second), or 0 if the texture is invalid.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API std::uint32_t GetTimescale() const;
+  std::uint32_t GetTimescale() const;
 
   /**
    * @brief Get the loop count of the video texture.
    * @return Loop count, or 0 if the texture is invalid.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API std::uint32_t GetLoopcount() const;
+  std::uint32_t GetLoopcount() const;
 
   // -------------------------------------------------------------------------
   // Iteration
@@ -566,7 +532,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, the callback's error if it stops early, or an error.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode IterateLevels(
+  KtxErrorCode IterateLevels(
       const std::function<KtxErrorCode(int mip_level, int face, int width, int height, int depth,
                                        std::uint64_t face_lod_size, void* pixels)>& callback);
 
@@ -581,7 +547,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, the callback's error if it stops early, or an error.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode IterateLevelFaces(
+  KtxErrorCode IterateLevelFaces(
       const std::function<KtxErrorCode(int mip_level, int face, int width, int height, int depth,
                                        std::uint64_t face_lod_size, void* pixels)>& callback);
 
@@ -599,7 +565,7 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, the callback's error if it stops early, or an error.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode IterateLoadLevelFaces(
+  KtxErrorCode IterateLoadLevelFaces(
       const std::function<KtxErrorCode(int mip_level, int face, int width, int height, int depth,
                                        std::uint64_t face_lod_size, void* pixels)>& callback);
 
@@ -608,29 +574,29 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
   // -------------------------------------------------------------------------
 
   /** @brief Add or replace a binary key-value metadata entry. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API KtxErrorCode AddKVPair(const char* key, uint32_t value_len, const void* value);
+  KtxErrorCode AddKVPair(const char* key, uint32_t value_len, const void* value);
 
   /** @brief Add or replace a NUL-terminated UTF-8 string metadata entry. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API KtxErrorCode AddKVPairString(const char* key, const char* value);
+  KtxErrorCode AddKVPairString(const char* key, const char* value);
 
   /** @brief Delete a key-value metadata entry by key. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API KtxErrorCode DeleteKVPair(const char* key);
+  KtxErrorCode DeleteKVPair(const char* key);
 
   /** @brief Look up a key-value metadata entry by key. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API KtxErrorCode FindValue(const char* key, uint32_t* out_value_len, void** out_value) const;
+  KtxErrorCode FindValue(const char* key, uint32_t* out_value_len, void** out_value) const;
 
   /** @brief Return the number of key-value metadata entries, or 0 if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint32_t GetKVPairCount() const;
+  uint32_t GetKVPairCount() const;
 
   /** @brief Retrieve the key-value metadata entry at @p index. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API KtxErrorCode GetKVPair(uint32_t index, const char** key, uint32_t* key_len, const void** value,
+  KtxErrorCode GetKVPair(uint32_t index, const char** key, uint32_t* key_len, const void** value,
                          uint32_t* value_len) const;
 
   /** @brief Return pointer to the raw serialized KV data buffer, or nullptr if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint8_t* GetKVData() const;
+  uint8_t* GetKVData() const;
 
   /** @brief Return length of the raw serialized KV data buffer in bytes, or 0 if empty. @note AI-generated documentation. */
-  RIS_KTX2_CXX_API uint32_t GetKVDataLen() const;
+  uint32_t GetKVDataLen() const;
 
   // -------------------------------------------------------------------------
   // OpenGL Upload
@@ -644,11 +610,11 @@ class RIS_KTX2_CXX_CLASS Ktx2Texture {
    * @return KtxErrorCode::Success on success, or a KtxErrorCode on failure.
    * @note AI-generated documentation.
    */
-  RIS_KTX2_CXX_API KtxErrorCode GlUpload(GLuint* out_texture, GLenum* out_target, GLenum* out_gl_error);
+  KtxErrorCode GlUpload(GLuint* out_texture, GLenum* out_target, GLenum* out_gl_error);
 
  private:
-  RIS_KTX2_CXX_API explicit Ktx2Texture(ktxTexture2* texture) noexcept;
-  RIS_KTX2_CXX_API void Reset(ktxTexture2* texture) noexcept;
+  explicit Ktx2Texture(ktxTexture2* texture) noexcept;
+  void Reset(ktxTexture2* texture) noexcept;
 
   // Upload functions in the optional wgpu.hpp / vulkan.hpp headers need the native pointer.
   // Elaborated types keep this header free of WebGPU and libktx Vulkan headers.
