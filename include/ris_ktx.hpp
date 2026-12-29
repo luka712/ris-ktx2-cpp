@@ -9,6 +9,7 @@
 
 #include "ktx.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include "macros.hpp"
 #include <stdint.h>
 #include <stddef.h>
@@ -86,11 +87,18 @@ KTX_error_code ris_ktxTexture2_CreateFromMemory(
  *         or another KTX_error_code if the data is not valid KTX2.
  * @note AI-generated documentation.
  */
+#if defined(RIS_KTX2_WINDOWS_SHARED_CONSUMER)
+static inline KTX_error_code ris_ktxTexture2_CreateFromStdioStream(
+    FILE *stdioStream,
+    ktxTextureCreateFlags createFlags,
+    ktxTexture2 **newTex);
+#else
 API_EXPORT
 KTX_error_code ris_ktxTexture2_CreateFromStdioStream(
     FILE *stdioStream,
     ktxTextureCreateFlags createFlags,
     ktxTexture2 **newTex);
+#endif
 
 /**
  * @brief Load a KTX2 texture from a libktx ktxStream.
@@ -166,10 +174,16 @@ KTX_error_code ris_ktxTexture2_WriteToMemory(
  *         or another KTX_error_code.
  * @note AI-generated documentation.
  */
+#if defined(RIS_KTX2_WINDOWS_SHARED_CONSUMER)
+static inline KTX_error_code ris_ktxTexture2_WriteToStdioStream(
+    ktxTexture2 *This,
+    FILE *dstsstr);
+#else
 API_EXPORT
 KTX_error_code ris_ktxTexture2_WriteToStdioStream(
     ktxTexture2 *This,
     FILE *dstsstr);
+#endif
 
 /**
  * @brief Write a KTX2 texture to a libktx ktxStream.
@@ -239,6 +253,15 @@ KTX_error_code ris_ktxTexture2_SetImageFromMemory(
  *         or another KTX_error_code.
  * @note AI-generated documentation.
  */
+#if defined(RIS_KTX2_WINDOWS_SHARED_CONSUMER)
+static inline KTX_error_code ris_ktxTexture2_SetImageFromStdioStream(
+    ktxTexture2 *This,
+    uint32_t level,
+    uint32_t layer,
+    uint32_t faceSlice,
+    FILE *src,
+    size_t srcSize);
+#else
 API_EXPORT
 KTX_error_code ris_ktxTexture2_SetImageFromStdioStream(
     ktxTexture2 *This,
@@ -247,6 +270,7 @@ KTX_error_code ris_ktxTexture2_SetImageFromStdioStream(
     uint32_t faceSlice,
     FILE *src,
     size_t srcSize);
+#endif
 
 /**
  * @brief Compress a KTX2 texture with Basis Universal ETC1S using default settings.
@@ -1212,6 +1236,167 @@ const char *ris_ktxSupercompressionSchemeString(ktxSupercmpScheme scheme);
  */
 API_EXPORT
 const char *ris_ktxTranscodeFormatString(ktx_transcode_fmt_e format);
+
+#if defined(RIS_KTX2_WINDOWS_SHARED_CONSUMER)
+// Caller-side stdio: the published Windows DLL is /MT, so its CRT cannot use a
+// FILE* opened by the consumer. These wrappers run in the consumer and cross
+// the DLL boundary with a custom ktxStream or a memory buffer.
+
+static inline FILE *ris_ktx2_stdio_stream_file(ktxStream *str)
+{
+    return (FILE *)str->data.custom_ptr.address;
+}
+
+static inline KTX_error_code ris_ktx2_stdio_stream_read(
+    ktxStream *str, void *dst, const ktx_size_t count)
+{
+    FILE *file = ris_ktx2_stdio_stream_file(str);
+    if (fread(dst, 1, (size_t)count, file) != (size_t)count)
+    {
+        return feof(file) ? KTX_FILE_UNEXPECTED_EOF : KTX_FILE_READ_ERROR;
+    }
+    return KTX_SUCCESS;
+}
+
+static inline KTX_error_code ris_ktx2_stdio_stream_skip(
+    ktxStream *str, const ktx_size_t count)
+{
+    FILE *file = ris_ktx2_stdio_stream_file(str);
+    if (_fseeki64(file, (__int64)count, SEEK_CUR) != 0)
+    {
+        return KTX_FILE_SEEK_ERROR;
+    }
+    return KTX_SUCCESS;
+}
+
+static inline KTX_error_code ris_ktx2_stdio_stream_write(
+    ktxStream *str, const void *src, const ktx_size_t size, const ktx_size_t count)
+{
+    FILE *file = ris_ktx2_stdio_stream_file(str);
+    if (fwrite(src, (size_t)size, (size_t)count, file) != (size_t)count)
+    {
+        return KTX_FILE_WRITE_ERROR;
+    }
+    return KTX_SUCCESS;
+}
+
+static inline KTX_error_code ris_ktx2_stdio_stream_getpos(
+    ktxStream *str, ktx_off_t *const offset)
+{
+    const __int64 pos = _ftelli64(ris_ktx2_stdio_stream_file(str));
+    if (pos < 0)
+    {
+        return KTX_FILE_SEEK_ERROR;
+    }
+    *offset = (ktx_off_t)pos;
+    return KTX_SUCCESS;
+}
+
+static inline KTX_error_code ris_ktx2_stdio_stream_setpos(
+    ktxStream *str, const ktx_off_t offset)
+{
+    if (_fseeki64(ris_ktx2_stdio_stream_file(str), (__int64)offset, SEEK_SET) != 0)
+    {
+        return KTX_FILE_SEEK_ERROR;
+    }
+    return KTX_SUCCESS;
+}
+
+static inline KTX_error_code ris_ktx2_stdio_stream_getsize(
+    ktxStream *str, ktx_size_t *const size)
+{
+    FILE *file = ris_ktx2_stdio_stream_file(str);
+    const __int64 current = _ftelli64(file);
+    if (current < 0 || _fseeki64(file, 0, SEEK_END) != 0)
+    {
+        return KTX_FILE_SEEK_ERROR;
+    }
+    const __int64 end = _ftelli64(file);
+    if (end < 0 || _fseeki64(file, current, SEEK_SET) != 0)
+    {
+        return KTX_FILE_SEEK_ERROR;
+    }
+    *size = (ktx_size_t)end;
+    return KTX_SUCCESS;
+}
+
+static inline void ris_ktx2_stdio_stream_destruct(ktxStream *str)
+{
+    (void)str;
+}
+
+static inline void ris_ktx2_init_stdio_stream(ktxStream *stream, FILE *file)
+{
+    memset(stream, 0, sizeof(*stream));
+    stream->read = ris_ktx2_stdio_stream_read;
+    stream->skip = ris_ktx2_stdio_stream_skip;
+    stream->write = ris_ktx2_stdio_stream_write;
+    stream->getpos = ris_ktx2_stdio_stream_getpos;
+    stream->setpos = ris_ktx2_stdio_stream_setpos;
+    stream->getsize = ris_ktx2_stdio_stream_getsize;
+    stream->destruct = ris_ktx2_stdio_stream_destruct;
+    stream->type = eStreamTypeCustom;
+    stream->data.custom_ptr.address = file;
+}
+
+static inline KTX_error_code ris_ktxTexture2_CreateFromStdioStream(
+    FILE *stdioStream,
+    ktxTextureCreateFlags createFlags,
+    ktxTexture2 **newTex)
+{
+    ktxStream stream;
+    if (stdioStream == NULL || newTex == NULL)
+    {
+        if (newTex != NULL) *newTex = NULL;
+        return KTX_INVALID_VALUE;
+    }
+    ris_ktx2_init_stdio_stream(&stream, stdioStream);
+    return ris_ktxTexture2_CreateFromStream(&stream, createFlags, newTex);
+}
+
+static inline KTX_error_code ris_ktxTexture2_WriteToStdioStream(
+    ktxTexture2 *This,
+    FILE *dstsstr)
+{
+    ktxStream stream;
+    if (This == NULL || dstsstr == NULL)
+    {
+        return KTX_INVALID_VALUE;
+    }
+    ris_ktx2_init_stdio_stream(&stream, dstsstr);
+    return ris_ktxTexture2_WriteToStream(This, &stream);
+}
+
+static inline KTX_error_code ris_ktxTexture2_SetImageFromStdioStream(
+    ktxTexture2 *This,
+    uint32_t level,
+    uint32_t layer,
+    uint32_t faceSlice,
+    FILE *src,
+    size_t srcSize)
+{
+    uint8_t *bytes;
+    KTX_error_code result;
+    if (This == NULL || src == NULL)
+    {
+        return KTX_INVALID_VALUE;
+    }
+    bytes = (uint8_t *)malloc(srcSize == 0 ? 1 : srcSize);
+    if (bytes == NULL)
+    {
+        return KTX_OUT_OF_MEMORY;
+    }
+    if (srcSize > 0 && fread(bytes, 1, srcSize, src) != srcSize)
+    {
+        free(bytes);
+        return feof(src) ? KTX_FILE_UNEXPECTED_EOF : KTX_FILE_READ_ERROR;
+    }
+    result = ris_ktxTexture2_SetImageFromMemory(
+        This, level, layer, faceSlice, bytes, srcSize);
+    free(bytes);
+    return result;
+}
+#endif
 #ifdef __cplusplus
 } // extern "C"
 #endif

@@ -8,6 +8,7 @@
 - C++ API (`include/ris-ktx2/`, namespace `ris_ktx2`) with the RAII class `Ktx2Texture`.
 - WebAssembly builds with Embind: single-threaded `ris_ktx2` and multi-threaded `ris_ktx2_mt`, with TypeScript declarations, WebGL `glUpload()` and WebGPU `wgpuUpload()`.
 - Stream and stdio I/O, deferred loading, level/face iterators, DFD setters, video texture info and name strings for supercompression schemes and transcode formats.
+- Windows shared-library consumers perform FILE* I/O in the caller so the static-CRT DLL does not use a consumer-owned stdio stream.
 
 ## [0.1.0] - 2026-12-12
 

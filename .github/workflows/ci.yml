@@ -31,6 +31,40 @@ jobs:
           cd build
           if [ -f Release/ris_ktx2_tests.exe ]; then cd Release; cp -r ../test_files .; ./ris_ktx2_tests.exe --order decl; else ./ris_ktx2_tests --order decl; fi
 
+  # Publish builds the Windows DLL with the static CRT and *-windows-static dependencies.
+  # Default CI uses the dynamic CRT, so this job keeps that configuration covered.
+  windows-publish-config:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, triplet: x64-windows-static }
+          - { os: windows-11-arm, triplet: arm64-windows-static }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up vcpkg
+        shell: bash
+        run: |
+          git clone --depth 1 https://github.com/microsoft/vcpkg "$RUNNER_TEMP/vcpkg"
+          "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.bat" -disableMetrics
+          echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
+      - name: Configure
+        shell: bash
+        run: |
+          cmake -B build -S . -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_SHARED_LIBS=ON -DRIS_KTX2_BUILD_TESTS=ON \
+            -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_TARGET_TRIPLET=${{ matrix.triplet }}
+      - name: Build
+        run: cmake --build build --config Release
+      - name: Test
+        shell: bash
+        run: |
+          cd build
+          ./Release/ris_ktx2_tests.exe --order decl
+
   # WebAssembly (Emscripten): single-threaded ris_ktx2 and multi-threaded ris_ktx2_mt.
   wasm:
     runs-on: ubuntu-24.04
