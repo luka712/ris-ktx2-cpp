@@ -68,8 +68,7 @@ Install them via `vcpkg install` or let the build scripts handle it.
 Prebuilt shared libraries for Linux (x64, ARM64), Windows (x64, ARM64), macOS (Apple Silicon), iOS/iPadOS and Android are attached to every
 [GitHub release](https://github.com/luka712/ris-ktx2-cpp/releases). See [RELEASING.md](./RELEASING.md) for the contents and layout of each archive.
 
-The Windows DLL requires the Microsoft Visual C++ Redistributable for Visual Studio 2015-2022 (x64 or ARM64):
-https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
+The Windows DLL requires the latest [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) (x64 or ARM64).
 
 ## Build
 
