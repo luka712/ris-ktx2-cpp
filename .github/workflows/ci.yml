@@ -22,14 +22,19 @@ jobs:
           echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
       - name: Configure
         shell: bash
-        run: cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
+        run: |
+          # Windows CI matches Publish: static dependencies, dynamic CRT (/MD).
+          TRIPLET=""
+          if [ "$RUNNER_OS" = Windows ]; then TRIPLET="-DVCPKG_TARGET_TRIPLET=x64-windows-static-md"; fi
+          cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" $TRIPLET
       - name: Build
         run: cmake --build build --config Release
       - name: Test
         shell: bash
         run: |
           cd build
-          if [ -f Release/ris_ktx2_tests.exe ]; then cd Release; cp -r ../test_files .; ./ris_ktx2_tests.exe --order decl; else ./ris_ktx2_tests --order decl; fi
+          if [ -f Release/ris_ktx2_tests.exe ]; then ./Release/ris_ktx2_tests.exe --order decl; else ./ris_ktx2_tests --order decl; fi
 
   # WebAssembly (Emscripten): single-threaded ris_ktx2 and multi-threaded ris_ktx2_mt.
   wasm:
