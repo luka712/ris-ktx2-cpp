@@ -36,6 +36,32 @@ jobs:
           cd build
           if [ -f Release/ris_ktx2_tests.exe ]; then ./Release/ris_ktx2_tests.exe --order decl; else ./ris_ktx2_tests --order decl; fi
 
+  # Temporary one-shot check of the Publish win-arm64 configuration. Remove after it passes.
+  windows-arm64-publish-config:
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up vcpkg
+        shell: bash
+        run: |
+          git clone --depth 1 https://github.com/microsoft/vcpkg "$RUNNER_TEMP/vcpkg"
+          "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.bat" -disableMetrics
+          echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
+      - name: Configure
+        shell: bash
+        run: |
+          cmake -B build -S . -DCMAKE_BUILD_TYPE=Release \
+            -DBUILD_SHARED_LIBS=ON -DRIS_KTX2_BUILD_TESTS=ON \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_TARGET_TRIPLET=arm64-windows-static-md
+      - name: Build
+        run: cmake --build build --config Release
+      - name: Test
+        shell: bash
+        run: |
+          cd build
+          ./Release/ris_ktx2_tests.exe --order decl
+
   # WebAssembly (Emscripten): single-threaded ris_ktx2 and multi-threaded ris_ktx2_mt.
   wasm:
     runs-on: ubuntu-24.04
